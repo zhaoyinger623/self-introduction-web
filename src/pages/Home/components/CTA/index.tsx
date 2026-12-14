@@ -3,11 +3,13 @@ import { motion } from "framer-motion";
 import {
   Phone,
   MessageCircle,
+  Mail,
   Copy,
   Check,
   FileText,
   ArrowUpRight,
 } from "lucide-react";
+import illusCoffee from "../../../../assets/illus-coffee.jpg";
 import styles from "./index.module.less";
 import {
   springSnappy,
@@ -17,12 +19,18 @@ import {
 
 const PHONE = "13018269809";
 const WECHAT = "zhaoyingerya";
+const EMAIL = "374270864@qq.com";
 const RESUME_URL = `${process.env.PUBLIC_URL || "/self-introduction-web/"}resume.html`;
 
 const CTA: React.FC = () => {
-  const [copied, setCopied] = useState<"phone" | "wechat" | null>(null);
+  const [copied, setCopied] = useState<"phone" | "wechat" | "email" | null>(
+    null,
+  );
 
-  const handleCopy = async (type: "phone" | "wechat", value: string) => {
+  const handleCopy = async (
+    type: "phone" | "wechat" | "email",
+    value: string,
+  ) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(type);
@@ -44,29 +52,28 @@ const CTA: React.FC = () => {
           transition={transitionSilkySlow}
           className={styles.cardWrap}
         >
-          <img
-            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=1400"
-            alt=""
-            className={styles.bgImg}
-            referrerPolicy="no-referrer"
-          />
-          <div className={styles.gradient1} aria-hidden />
+          <div className={styles.gridOverlay} aria-hidden />
           <div className={styles.gradient2} aria-hidden />
 
           <div className={styles.content}>
             <div className={styles.panel}>
+              <img
+                src={illusCoffee}
+                alt="两杯手冲咖啡的极简手绘插画"
+                className={styles.coffeeIllus}
+              />
               <span className={styles.eyebrow}>
-                Let&apos;s Connect · Open to Opportunities
+                Open to Opportunities · AI 应用 / 全栈 / 前端开发工程师
               </span>
               <h2 className={styles.title}>
-                当产品视野遇见工程与 AI 实践
+                期待加入重视 AI 落地与工程质量的团队
                 <span className={styles.titleSub}>
-                  Product vision meets AI &amp; front-end craft
+                  Product vision meets AI &amp; full-stack engineering craft
                 </span>
               </h2>
 
               <p className={styles.body}>
-                作为兼具产品思维与 AI 实战经验的前端负责人，我习惯从问题定义一路交付到可观测、可复用的生产结果。期待加入重视战略思考与高质量落地的团队，欢迎随时联系聊聊。
+                6 年研发与产研融合经验，具备多 Agent 投研系统、非递归 AI 知识引擎与企业级低代码平台 0→1 落地能力。欢迎通过邮箱、电话或微信直接联系约面，也可一键查阅完整简历。
               </p>
 
               <div className={styles.actions}>
@@ -86,6 +93,30 @@ const CTA: React.FC = () => {
               </div>
 
               <div className={styles.contact} aria-label="联系方式">
+                <button
+                  type="button"
+                  className={styles.contactPill}
+                  onClick={() => handleCopy("email", EMAIL)}
+                  aria-label="复制联系邮箱"
+                >
+                  <Mail className={styles.icon} strokeWidth={2} aria-hidden />
+                  <span className={styles.contactLabel}>邮箱</span>
+                  <span className={styles.contactVal}>{EMAIL}</span>
+                  <span className={styles.copyTag}>
+                    {copied === "email" ? (
+                      <>
+                        <Check className={styles.copyIcon} strokeWidth={2.4} />
+                        已复制
+                      </>
+                    ) : (
+                      <>
+                        <Copy className={styles.copyIcon} strokeWidth={2} />
+                        复制
+                      </>
+                    )}
+                  </span>
+                </button>
+
                 <button
                   type="button"
                   className={styles.contactPill}

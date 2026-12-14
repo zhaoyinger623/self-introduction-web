@@ -12,16 +12,16 @@ import { easeSilky, springSnappy } from "../../../../motion/config";
 
 const PHONE = "13018269809";
 const WECHAT = "zhaoyingerya";
+const EMAIL = "374270864@qq.com";
 const RESUME_URL = `${process.env.PUBLIC_URL || "/self-introduction-web/"}resume.html`;
 
 const NAV_ITEMS = [
-  { id: "about", label: "关于" },
+  { id: "portfolio", label: "代表作品" },
   { id: "ai-thinking", label: "AI 认知" },
-  { id: "skills", label: "技能" },
-  { id: "roles", label: "角色" },
-  { id: "portfolio", label: "作品" },
-  { id: "team", label: "团队" },
-  { id: "experience", label: "经历" },
+  { id: "experience", label: "履历" },
+  { id: "first-90", label: "前 90 天" },
+  { id: "skills", label: "技术栈" },
+  { id: "desk", label: "桌面" },
 ] as const;
 
 const Navbar: React.FC = () => {
@@ -29,7 +29,9 @@ const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
-  const [copied, setCopied] = useState<"phone" | "wechat" | null>(null);
+  const [copied, setCopied] = useState<"phone" | "wechat" | "email" | null>(
+    null,
+  );
   const modalRef = useRef<HTMLDivElement>(null);
 
   const { scrollY, scrollYProgress } = useScroll();
@@ -89,7 +91,10 @@ const Navbar: React.FC = () => {
     };
   }, [showContact]);
 
-  const handleCopy = async (type: "phone" | "wechat", value: string) => {
+  const handleCopy = async (
+    type: "phone" | "wechat" | "email",
+    value: string,
+  ) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(type);
@@ -247,6 +252,29 @@ const Navbar: React.FC = () => {
             </button>
             <h3 className={styles.modalTitle}>联系方式</h3>
             <div className={styles.contactInfo}>
+              <div className={styles.contactItem}>
+                <span className={styles.contactLabel}>邮箱</span>
+                <div className={styles.contactRow}>
+                  <span className={styles.contactValue}>{EMAIL}</span>
+                  <button
+                    type="button"
+                    className={styles.copyBtn}
+                    onClick={() => handleCopy("email", EMAIL)}
+                  >
+                    {copied === "email" ? (
+                      <>
+                        <Check className={styles.copyIcon} strokeWidth={2.4} />
+                        已复制
+                      </>
+                    ) : (
+                      <>
+                        <Copy className={styles.copyIcon} strokeWidth={2} />
+                        复制
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
               <div className={styles.contactItem}>
                 <span className={styles.contactLabel}>电话</span>
                 <div className={styles.contactRow}>

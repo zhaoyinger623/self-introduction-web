@@ -27,31 +27,31 @@ export const aiThinkingIntro = {
 
 export const aiPrinciples: AIPrinciple[] = [
   {
-    id: "intent-orchestration",
+    id: "non-recursive-memory",
     index: "01",
-    title: "意图分层与编排权衡",
-    subtitle: "不是所有场景都要上复杂 Agent",
+    title: "非递归记忆与抗模型坍塌",
+    subtitle: "解决 AI 知识库“易腐烂”的根本机制",
     insight:
-      "借鉴 Claude / Claude Code「意图优先」的设计哲学：入口先做意图识别与复杂度分流——简单问题直出降延迟，复杂长链路再根据可审计性在 ReAct 与 Plan-and-Execute 间做取舍，避免过度编排带来的延迟与失控。",
-    practice: "已落地于价值投资多 Agent 投研系统（主 Agent 汇总 + 质疑校准 Agent 纠偏）",
+      "无约束的 AI 摘要回流会导致幻觉累积与知识失真。通过「Raw Vault → 情景账本 → 人机隔离语义层 → 元简报」四层非递归记忆，配合半星异常门控与 Git 双栏 Diff 复核，在保证 0 递归污染的同时大幅降低人工评审疲劳。",
+    practice: "已落地于 Alaya 团队外部大脑与 AI 投研知识引擎（配套 58 套自动化测试）",
   },
   {
-    id: "observability-trust",
+    id: "observable-runtime",
     index: "02",
-    title: "从「黑盒生成」到「过程可观测」",
-    subtitle: "AI 产品的核心壁垒是用户信任",
+    title: "可观测多 Agent 运行时与容灾",
+    subtitle: "把概率性的推理包裹在确定性工程之中",
     insight:
-      "大模型长链路天然存在输出波动，前端与产品设计的关键是把推理过程、工具调用和分段结果通过统一 SSE 协议可视化，并结合状态机落库与人机审核节点（Human-in-the-loop），让每一步可解释、可中断、可复盘。",
-    practice: "统一 SSE 事件语义与 PC/iOS 双端进度视图，显著降低分析任务黑盒感",
+      "复杂长链路投研天然面临超时、波动与黑盒痛点。基于 Python/FastAPI + LangChain/Agno 构建可观测调度引擎，落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级，让每一步推理与工具调用可审计、可恢复。",
+    practice: "已落地于 Alpha Insight 多 Agent 投研系统（50+ 垂直 Agent 稳定编排）",
   },
   {
-    id: "context-engineering",
+    id: "mcp-and-ai-delivery",
     index: "03",
-    title: "上下文工程与人机协作重构",
-    subtitle: "代码生成廉价化后，规范与上下文即护城河",
+    title: "MCP 协议生态与 AI 全链路闭环",
+    subtitle: "以协议解耦系统，用 AI 重构产研交付效率",
     insight:
-      "AI Coding 普及后，工程瓶颈从“写代码的速度”转向“上下文质量、架构边界与验收口径”。通过 Spec 驱动、组件契约与自动化文档，让人与 AI 共享同一份精确上下文，才能实现稳定可持续的团队级提效。",
-    practice: "落地 Rspress 自动化组件文档与 AI 研发提效实践，获 2024 年度 AI 创新一等奖",
+      "通过 MCP 协议将内部知识库与 Agent 能力暴露给外部 AI 客户端（如 Historian 溯源与 Red Team 压测）；同时在研发侧打通「需求 → 原型 → UI → 全栈开发 → 运维 → 复盘」闭环，用自动化文档与回归测试守住质量门禁。",
+    practice: "主导喜马拉雅前端 + AI 提效落地，获 2024 AI 创新一等奖，2026 晋升 AI 产品负责人",
   },
 ];
 

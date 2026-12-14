@@ -1,10 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Layers, ShieldCheck, X } from "lucide-react";
 import { Modal } from "antd";
 import employeePromotion from "../../../../assets/employee-promotion.png";
 import employeeTransfer from "../../../../assets/employee-transfer.png";
-import versionManagement from "../../../../assets/version-management.png";
 import valueInvestMission from "../../../../assets/133cca2ec2a1953d2265782c609021a1.png";
 import valueInvestSkills from "../../../../assets/fba9ce4985b1aeafc3cd42df70b921e8.png";
 import styles from "./index.module.less";
@@ -22,18 +21,17 @@ import {
 } from "../../../../motion/config";
 
 type Project = {
-  id: string;
+  id: ProjectOutcome["projectId"];
   title: string;
   category: string;
   featured?: boolean;
   architectureSteps?: string[];
-  image: string;
-  /** 详情弹窗中紧随主图展示的补充截图（卡片封面仍使用 image） */
+  visualType?: "image" | "alaya-arch" | "flyblock-arch";
+  image?: string;
   gallery?: string[];
   desc: string;
   detailParagraphs: string[];
   tags: string[];
-  link: string;
 };
 
 type MergedProject = Project &
@@ -41,93 +39,170 @@ type MergedProject = Project &
     displayTags: string[];
   };
 
+/** Alaya 四层非递归记忆 + MCP 架构蓝图（用于卡片封面与弹窗顶部） */
+function AlayaArchitectureVisual() {
+  return (
+    <div className={styles.archCanvas} aria-label="Alaya 四层非递归记忆与 MCP 架构图">
+      <div className={styles.archCanvasHead}>
+        <span className={styles.archCanvasBadge}>
+          <ShieldCheck className={styles.archBadgeIcon} aria-hidden />
+          0-Recursion Memory Architecture
+        </span>
+        <span className={styles.archCanvasMeta}>58 Automated Tests</span>
+      </div>
+
+      <div className={styles.archLayers}>
+        <div className={styles.archLayerNode}>
+          <span className={styles.archLayerNum}>L1</span>
+          <div>
+            <div className={styles.archLayerName}>Raw Vault（不可变原始仓）</div>
+            <div className={styles.archLayerDesc}>音视频 / 文档异步解析 · UUIDv7 双链</div>
+          </div>
+        </div>
+        <div className={styles.archLayerNode}>
+          <span className={styles.archLayerNum}>L2</span>
+          <div>
+            <div className={styles.archLayerName}>情景账本（Episodic Ledger）</div>
+            <div className={styles.archLayerDesc}>时间线事实记录 · 阻断摘要回流致幻</div>
+          </div>
+        </div>
+        <div className={styles.archLayerNode}>
+          <span className={styles.archLayerNum}>L3</span>
+          <div>
+            <div className={styles.archLayerName}>人机隔离语义层 + 异常门控</div>
+            <div className={styles.archLayerDesc}>半星异常拦截 · Git 双栏 Diff 复核</div>
+          </div>
+        </div>
+        <div className={styles.archLayerNode}>
+          <span className={styles.archLayerNum}>L4</span>
+          <div>
+            <div className={styles.archLayerName}>元简报 &amp; MCP 外部伙伴</div>
+            <div className={styles.archLayerDesc}>Historian（溯源） · Red Team（压测）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** 飞块低代码平台模块化架构蓝图 */
+function FlyblockArchitectureVisual() {
+  return (
+    <div className={styles.archCanvasLight} aria-label="飞块低代码平台模块化架构图">
+      <div className={styles.archCanvasHeadLight}>
+        <span className={styles.archCanvasBadgeLight}>
+          <Layers className={styles.archBadgeIcon} aria-hidden />
+          Modular Low-Code Engine
+        </span>
+        <span className={styles.archCanvasMetaLight}>500+ Apps · 1600+ Pages</span>
+      </div>
+
+      <div className={styles.flyblockGrid}>
+        <div className={styles.flyblockBlock}>
+          <span className={styles.flyblockLabel}>可视化编排层</span>
+          <p className={styles.flyblockDesc}>拖拽画布 · Schema 配置 · 实时预览</p>
+        </div>
+        <div className={styles.flyblockBlock}>
+          <span className={styles.flyblockLabel}>标准化组件底座</span>
+          <p className={styles.flyblockDesc}>统一设计语言 · 扩展插槽 · 模板市场</p>
+        </div>
+        <div className={styles.flyblockMetricRow}>
+          <div className={styles.flyblockMetric}>
+            <strong>500+</strong>
+            <span>线上应用</span>
+          </div>
+          <div className={styles.flyblockMetric}>
+            <strong>天 → 小时</strong>
+            <span>单页搭建效率</span>
+          </div>
+          <div className={styles.flyblockMetric}>
+            <strong>~400w</strong>
+            <span>节约人力成本</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const projects: Project[] = [
   {
-    id: "value-invest",
-    title: "价值投资项目 · 多智能体投研系统",
-    category: "AI Flagship · Multi-Agent",
+    id: "alaya",
+    title: "Alaya（阿赖耶）· 团队外部大脑与 AI 投研知识引擎",
+    category: "AI Flagship · Memory & MCP",
     featured: true,
+    visualType: "alaya-arch",
+    architectureSteps: [
+      "Raw Vault 原始仓",
+      "情景账本",
+      "人机隔离语义层",
+      "半星门控 + Git Diff",
+      "MCP Historian / Red Team",
+    ],
+    desc: "针对团队知识库易腐烂与 AI 摘要递归污染（模型坍塌）痛点，独立主导四层非递归记忆架构、四阶段多 Agent 夜间流水线与 MCP 溯源/压测伙伴，配套 58 套自动化测试。",
+    detailParagraphs: [
+      "架构核心：设计「Raw Vault → 情景账本 → 人机隔离语义层 → 元简报」四层非递归记忆，彻底隔离原始事实与 AI 派生语义，避免多轮摘要回流导致的模型坍塌与幻觉累积。",
+      "人机协作闭环：落地四阶段多 Agent 夜间流水线，并引入半星异常门控与 Git 双栏 Diff 复核机制，让专家只审高风险变更，平衡知识保真度与评审成本（配套 58 套自动化测试）。",
+      "全栈与协议生态：独立完成产品/UI 与零构建全栈工作台（知识图谱、UUIDv7 双链、音视频/文档异步解析、双语对照与 Passkeys 认证），并通过 MCP 协议向外部 AI 客户端暴露 Historian（溯源）与 Red Team（压测）能力。",
+    ],
+    tags: ["非递归记忆", "MCP 协议", "多 Agent 流水线", "全栈自研"],
+  },
+  {
+    id: "value-invest",
+    title: "Alpha Insight · 多 Agent 价值投资与智能投研系统",
+    category: "AI Flagship · 50+ Agents",
+    featured: true,
+    visualType: "image",
     architectureSteps: [
       "意图识别与分流",
-      "主 Agent + 质疑校准",
-      "Plan-and-Execute 状态机",
-      "SSE 过程可观测",
-      "PC + iOS 复盘闭环",
+      "50+ 垂直 Agent 编排",
+      "SSE 可观测 & 节点断点",
+      "多模型路由容灾",
+      "40+ 页面治理台 & MCP",
     ],
     image: valueInvestMission,
     gallery: [valueInvestSkills],
-    desc: "价值投资场景多智能体投研：借鉴 Claude / Claude Code 做意图识别与简单/复杂分流，ReAct 与 Plan-ReSolve 调研选型后落地多 Agent 编排（主 Agent 汇总、质疑校准）+ SSE 可观测；PC+iOS 覆盖分析—任务—复盘闭环。",
+    desc: "在团队零 AI 经验下从 0→1 落地覆盖美/港/A 股的多智能体投研平台：基于 Python/FastAPI + LangChain/Agno 编排 50+ 垂直 Agent，交付 40+ 页面工作台并 100% 按期上线 PC + iOS 双端。",
     detailParagraphs: [
-      "产品与技术方案借鉴 Claude / Claude Code：意图识别区分简单与复杂任务；调研 ReAct 与 Plan-ReSolve 后选型，落地多 Agent 编排（主 Agent 汇总、质疑 Agent 校准）。后端以 FastAPI 承载：统一入口按意图分流到股票分析、Mission、模型工坊等，SSE 输出推理、工具与分段结果，降低黑盒感。",
-      "长任务用 Plan-and-Execute + 状态机固化“规划确认 → 分步执行 → 落库沉淀”，并支持周期再跑，让过程可解释、可审计、可复盘。",
-      "前端主导 PC/iOS：抽象任务状态与事件映射，统一信息架构与关键页面（列表/进度/结果/复盘），让移动场景也能跟进过程与结论。",
+      "产品与架构拍板：澄清模糊需求、制定大模型决策与编排范式（意图分流 + 主 Agent 汇总 + 质疑 Agent 校准），输出高保真原型与 UI 设计，统筹敏捷分工实现 PC + iOS 100% 按期交付。",
+      "可观测运行时：基于 Python/FastAPI + LangChain/Agno 构建可观测调度引擎，落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级及 MCP Server，解决长链路投研易超时与黑盒痛点。",
+      "治理中心与质量保障：统筹 React 18 + TS + Rsbuild + ECharts/ReactFlow 交付 40+ 页面全栈工作台与 Agent 可视化配置/轨迹观测体系，配套单元测试与 Playwright 回归测试。",
     ],
-    tags: ["多Agent", "PC+iOS 双端", "SSE 流式", "任务编排"],
-    link: "#",
+    tags: ["50+ Agents", "FastAPI/Agno", "SSE 流式", "ReactFlow", "PC+iOS"],
   },
   {
-    id: "promotion",
-    title: "晋升系统",
-    category: "System Architecture",
+    id: "hr-workbench",
+    title: "HR 工作台 0→1（晋升系统 & 异动系统）",
+    category: "Enterprise 0→1 · UX & Tech",
+    visualType: "image",
     image: employeePromotion,
-    desc: "无专职设计师场景下，以前端负责人兼 UI/产品补位推进 0→1；二期一次性全量上线，缺陷修复及时率 100%，稳定支撑公司晋升评审。",
+    gallery: [employeeTransfer],
+    desc: "缺专职 UX 且工期紧背景下，兼任技术、UX 与产品三重角色：新版晋升系统获评“公司历史最佳”，1 个月盘活停滞半年的异动系统并完成 PC/移动端上线。",
     detailParagraphs: [
-      "工程侧以评审主链路为中心拆分模块边界：围绕评分、候选人信息港、富文本等高风险交互做组件化抽象，统一状态管理与异常兜底策略，降低联调返工。",
-      "建立可复用的页面级交互规范与组件契约（Props/事件/埋点字段），配合走查清单与灰度开关，保障高峰期评审体验与数据一致性。",
-      "在 HR 工作台多人协作背景下，落地 Rspress 组件文档生成脚本，让公共组件在提交阶段持续可发现、可检索，减少重复封装与命名漂移。",
+      "晋升系统：自学 UX 独立产出 20+ 高保真设计图，统一评审主链路交互语言并沉淀高复用组件库，二期一次性全量验收当日上线，获评“公司历史最佳”。",
+      "异动系统救场：在团队与业务方双重变动下 1 个月内梳理跨部门口径、拆解最小上线包，打通 PC/移动端核心审批链路并恢复持续迭代。",
+      "工程协作治理：落地 Rspress 自动化组件文档脚本，提交代码同步生成可检索组件文档，解决多人并行下的重复封装与风格漂移。",
     ],
-    tags: ["流程治理", "跨部门协作", "高质量交付"],
-    link: "#",
-  },
-  {
-    id: "transfer",
-    title: "异动系统",
-    category: "Mobile Development",
-    image: employeeTransfer,
-    desc: "团队与业务方双重变动下 1 个月救场：先对齐口径与上线标准，再落地移动端核心链路，保障业务连续并形成可复用推进模板。",
-    detailParagraphs: [
-      "交接期先完成“口径—范围—验收”三角对齐：把高频链路拆成最小上线包，明确接口契约与回归边界，避免范围膨胀拖垮窗口。",
-      "移动端围绕申请、审批、通知做信息架构收敛：统一状态表达与异常兜底，让一线效率与合规要求同时可预期。",
-      "上线后持续消化线上反馈，抽象富文本等通用能力沉淀到 HR/DSTE 场景，降低后续需求重复建设成本。",
-    ],
-    tags: ["快速接手", "移动端重构", "复杂协同"],
-    link: "#",
-  },
-  {
-    id: "version",
-    title: "版本管理系统",
-    category: "Product Management",
-    image: versionManagement,
-    desc: "作为前端技术负责人搭建多业务线版本/项目统一底座：双端协同、发布治理可审计，首年故障率 < 0.5%。",
-    detailParagraphs: [
-      "用统一版本模型承载规划、节奏、变更与回滚策略，并把“发布节点—责任人—验收口径”固化成可执行流程，减少跨团队口头对齐。",
-      "双端采用“统一能力底座 + 差异化展示”，在权限同步与数据一致性上优先保障关键路径可观测、可回滚。",
-      "以双周会/月刊机制推进协同，同时把组件库、脚手架与规范落到日常交付，让迭代节奏可预测、风险可前置。",
-    ],
-    tags: ["多端协同", "产品化建设", "稳定上线"],
-    link: "#",
+    tags: ["公司历史最佳", "20+ UX 设计", "PC+移动端", "Rspress"],
   },
   {
     id: "flyblock",
-    title: "飞块低代码平台 3.0",
-    category: "Low-Code Platform",
-    image:
-      "https://images.unsplash.com/photo-1518773553398-650c184e0bb3?auto=format&fit=crop&q=80&w=1400",
-    desc: "Owner 全闭环主导自研低代码平台：模块化 + 可视化配置落地，结合推广与模板化赋能，规模化支撑业务搭建并显著降本。",
+    title: "飞块企业级低代码平台",
+    category: "Platform Architecture",
+    visualType: "flyblock-arch",
+    desc: "针对既有低代码组件残缺与定制难痛点，独立提出「模块化 + 可视化配置」架构并推动跨团队落地，累计支撑 500+ 应用与 1600+ 页面，节约约 400w 人力成本。",
     detailParagraphs: [
-      "从竞品与外采约束反推 MVP：用“通用能力 + 扩展插槽”平衡定制与维护成本，并完成关键技术验证与前端架构落地。",
-      "把搭建体验产品化：沉淀指引、案例模板与组件标准，让业务同学能自助搭建复杂页面，同时保持风格与交互一致。",
-      "通过宣讲、答疑与持续迭代建立推广闭环，把平台能力从“能用”推进到“多团队日常深度使用”。",
+      "架构选型：独立完成竞品与差距分析，提出「模块化 + 可视化配置」架构并预留扩展插槽，平衡平台通用性与复杂业务定制需求。",
+      "规模化落地：完成 MVP 核心研发与模板体系建设，通过宣讲答疑推动多业务线从“提需求排期”转为“自助搭建”，单页开发耗时由天级缩至小时级，累计搭建 500+ 应用与 1600+ 页面。",
     ],
-    tags: ["低代码", "平台架构", "MVP 规划"],
-    link: "#",
+    tags: ["低代码架构", "500+ 应用", "1600+ 页面", "降本 400w"],
   },
 ];
 
 function mergeProjects(list: Project[]): MergedProject[] {
   const map = new Map(projectOutcomes.map((o) => [o.projectId, o] as const));
   return list.map((p) => {
-    const o = map.get(p.id as ProjectOutcome["projectId"]);
+    const o = map.get(p.id);
     if (!o) {
       return { ...p, displayTags: [...p.tags] };
     }
@@ -145,6 +220,22 @@ const Portfolio: React.FC = () => {
   const close = useCallback(() => setActive(null), []);
 
   const hasOutcome = (p: MergedProject) => Boolean(p.goal && p.outcome);
+
+  const renderCardVisual = (project: MergedProject) => {
+    if (project.visualType === "alaya-arch") {
+      return <AlayaArchitectureVisual />;
+    }
+    if (project.visualType === "flyblock-arch") {
+      return <FlyblockArchitectureVisual />;
+    }
+    return (
+      <img
+        src={project.image}
+        alt={project.title}
+        referrerPolicy="no-referrer"
+      />
+    );
+  };
 
   return (
     <section id="portfolio" className={`portfolio-section ${styles.section}`}>
@@ -218,11 +309,7 @@ const Portfolio: React.FC = () => {
                 onClick={() => setActive(project)}
               >
                 <div className="portfolio-card-media">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    referrerPolicy="no-referrer"
-                  />
+                  {renderCardVisual(project)}
                   <span
                     className={`portfolio-card-cat ${
                       project.featured ? styles.featuredCat : ""
@@ -245,7 +332,7 @@ const Portfolio: React.FC = () => {
                   {project.featured && !!project.architectureSteps?.length && (
                     <div
                       className={styles.archFlow}
-                      aria-label="多智能体核心链路"
+                      aria-label="系统核心架构链路"
                     >
                       {project.architectureSteps.map((step, idx) => (
                         <span key={step} className={styles.archStepWrap}>
@@ -269,11 +356,11 @@ const Portfolio: React.FC = () => {
                     </div>
                   )}
                   <div className={styles.cardFooter}>
-                    <span className={styles.cardCtaText}>查看完整案例与复盘</span>
+                    <span className={styles.cardCtaText}>查看完整案例与架构复盘</span>
                     <ArrowUpRight className={styles.cardCtaIcon} strokeWidth={2} aria-hidden />
                   </div>
                 </div>
-            </article>
+              </article>
             </motion.div>
           ))}
         </motion.div>
@@ -308,7 +395,11 @@ const Portfolio: React.FC = () => {
               </button>
             </div>
             <div className="portfolio-detail-shot">
-              {(active.gallery?.length ?? 0) > 0 ? (
+              {active.visualType === "alaya-arch" ? (
+                <AlayaArchitectureVisual />
+              ) : active.visualType === "flyblock-arch" ? (
+                <FlyblockArchitectureVisual />
+              ) : (active.gallery?.length ?? 0) > 0 ? (
                 <>
                   <div className={styles.detailShotFrame}>
                     <img
@@ -357,7 +448,7 @@ const Portfolio: React.FC = () => {
 
               <div className={styles.modalDetailSection}>
                 <div className={styles.modalCaseCard}>
-                  <h4 className={styles.modalCaseCardTitle}>实现与验证</h4>
+                  <h4 className={styles.modalCaseCardTitle}>架构设计与工程验证</h4>
                   <div className={styles.modalCaseRows}>
                     {active.detailParagraphs.map((p, i) => (
                       <p key={i} className={styles.modalCaseItem}>
