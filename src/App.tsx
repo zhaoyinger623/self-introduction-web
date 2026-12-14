@@ -9,7 +9,7 @@ const App: React.FC = () => {
     <BrowserRouter basename="/self-introduction-web">
       <MotionConfig
         reducedMotion="user"
-        transition={{ duration: 0.72, ease: easeSilky }}
+        transition={{ duration: 0.48, ease: easeSilky }}
       >
         <AppRouter />
       </MotionConfig>

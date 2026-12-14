@@ -39,10 +39,10 @@ const About: React.FC = () => {
       <div className={styles.container}>
         <div className="about-main-grid">
           <motion.div
-            initial={{ opacity: 0, x: -32 }}
+            initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={viewportSection}
-            transition={{ ...transitionSilky, duration: 0.82 }}
+            transition={transitionSilky}
             className="about-photo-group"
           >
             <img
@@ -60,10 +60,10 @@ const About: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 32 }}
+            initial={{ opacity: 0, x: 18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={viewportSection}
-            transition={{ ...transitionSilky, duration: 0.82, delay: 0.08 }}
+            transition={{ ...transitionSilky, delay: 0.06 }}
             className="about-copy"
           >
             <span className="about-eyebrow">Why Me</span>
@@ -85,10 +85,10 @@ const About: React.FC = () => {
 
         <div className="about-capability">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSection}
-            transition={{ ...transitionSilky, duration: 0.8 }}
+            transition={transitionSilky}
             className="about-capability-media"
           >
             <img

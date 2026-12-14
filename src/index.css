@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap");
 
 :root {
-  --ease-silky: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-ui: 0.45s;
+  --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 0.26s;
 
   --font-serif: "Instrument Serif", serif;
   --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
@@ -90,14 +90,15 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: #f6f8f6;
+  background-color: #f7f8f5;
   color: var(--color-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   margin: 0;
   padding: 0;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 h1,
@@ -1275,16 +1276,18 @@ img {
 }
 
 .home-hero-media h1 {
-  color: #ffffff;
-  font-size: clamp(2.35rem, 7vw, 4.25rem);
+  color: #132518;
+  font-size: clamp(2.35rem, 6.2vw, 4rem);
 }
 
 .home-hero-line2 {
-  color: rgba(255, 255, 255, 0.9);
+  color: #2d5a27;
+  font-weight: 500;
+  font-style: normal;
 }
 
 .home-hero-lead {
-  color: rgba(255, 255, 255, 0.92);
+  color: #2a3b2e;
 }
 
 .stats-overlap-wrap {
@@ -1327,16 +1330,14 @@ img {
   }
 }
 
-/* 装饰性舌片：无交互，事件穿透 */
+/* 装饰性波浪凸起：无交互，事件穿透 */
 .stats-scroll-notch {
   position: absolute;
   left: 50%;
   top: 0;
-  /* 下移：减轻向上叠盖；具体尺寸由 landing 模块覆盖 */
-  transform: translate(-50%, -56%);
-  /* 与 viewBox 168×114 同比例，配合 SVG meet 等比缩放，避免弧被拉斜 */
-  width: 11.875rem;
-  aspect-ratio: 168 / 114;
+  transform: translate(-50%, -94%);
+  width: min(76vw, 23.5rem);
+  aspect-ratio: 360 / 76;
   height: auto;
   display: block;
   color: #8a9a88;
@@ -1403,6 +1404,23 @@ img {
     flex: 1 1 0;
     min-width: 0;
     max-width: none;
+    position: relative;
+  }
+
+  .stats-grid-ref > .stats-flip-wrap:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -0.625rem;
+    top: 22%;
+    bottom: 22%;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(15, 23, 42, 0.08) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
   }
 }
 
@@ -1419,12 +1437,12 @@ img {
   width: 100%;
   min-height: 11.5rem;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.34, 1.05, 0.4, 1);
-  will-change: transform;
+  transition: transform 0.48s var(--ease-silky);
 }
 
 .stats-flip-root:hover .stats-flip-inner,
 .stats-flip-root:focus-within .stats-flip-inner {
+  will-change: transform;
   transform: rotateY(180deg);
 }
 
@@ -1474,8 +1492,9 @@ img {
   font-family: var(--font-sans);
   font-size: clamp(1.65rem, 3.2vw, 2.35rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  color: #111827;
   line-height: 1.1;
   margin-bottom: 0.5rem;
 }
@@ -1662,9 +1681,37 @@ img {
 
 @media (min-width: 900px) {
   .portfolio-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
   }
+
+  .portfolio-card-featured-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .portfolio-card-featured {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .portfolio-card-featured .portfolio-card-media {
+    flex: 0 0 46%;
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+
+  .portfolio-card-featured .portfolio-card-body {
+    padding: 1.75rem 1.85rem 1.75rem;
+    justify-content: center;
+  }
+
+  .portfolio-card-featured .portfolio-card-title {
+    font-size: 1.75rem;
+  }
+}
+
+.portfolio-card-motion-wrap {
+  height: 100%;
 }
 
 .portfolio-card {
@@ -1676,17 +1723,18 @@ img {
   border-radius: 1.75rem;
   overflow: hidden;
   box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+  contain: layout style;
   transition:
-    box-shadow var(--duration-ui) var(--ease-silky),
-    transform var(--duration-ui) var(--ease-silky),
-    border-color var(--duration-ui) var(--ease-silky);
+    transform 0.28s var(--ease-silky),
+    border-color 0.24s var(--ease-silky),
+    box-shadow 0.28s var(--ease-silky);
   cursor: pointer;
 }
 
 .portfolio-card:hover {
-  box-shadow: 0 24px 48px rgba(27, 94, 32, 0.1);
-  border-color: rgba(45, 90, 39, 0.14);
-  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(27, 94, 32, 0.1);
+  border-color: rgba(45, 90, 39, 0.16);
+  transform: translateY(-4px);
 }
 
 .portfolio-card-media {
@@ -1700,11 +1748,11 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s var(--ease-silky);
 }
 
 .portfolio-card:hover .portfolio-card-media img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .portfolio-card-cat {
@@ -1725,85 +1773,23 @@ img {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
-.portfolio-card-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(
-    185deg,
-    rgba(0, 0, 0, 0) 35%,
-    rgba(0, 0, 0, 0.5) 100%
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  padding: 1.1rem;
-}
-
-.portfolio-card:hover .portfolio-card-overlay {
-  opacity: 1;
-}
-
-.portfolio-card-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.portfolio-card-iconbtn {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.2s ease;
-}
-
-.portfolio-card-iconbtn--light {
-  background: #ffffff;
-  color: var(--color-primary);
-}
-
-.portfolio-card-iconbtn--light:hover {
-  background: var(--color-accent);
-  color: #ffffff;
-}
-
-.portfolio-card-iconbtn--ghost {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  backdrop-filter: blur(8px);
-}
-
-.portfolio-card-iconbtn--ghost:hover {
-  background: #ffffff;
-  color: var(--color-primary);
-}
-
 .portfolio-card-body {
-  padding: 1.35rem 1.35rem 1.5rem;
+  padding: 1.5rem 1.6rem 1.45rem;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .portfolio-card-title {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #101828;
   margin: 0;
-  line-height: 1.25;
-  transition: color 0.25s ease;
+  line-height: 1.3;
+  transition: color 0.24s ease;
 }
 
 .portfolio-card:hover .portfolio-card-title {
@@ -1812,13 +1798,11 @@ img {
 
 .portfolio-card-desc {
   font-family: var(--font-sans);
-  /* 与卡片内 outcome 摘要（summaryText）同档，避免上大下小 */
-  font-size: 0.78rem;
-  line-height: 1.52;
+  font-size: 0.875rem;
+  line-height: 1.65;
   color: #4b5563;
-  font-weight: 500;
+  font-weight: 400;
   margin: 0;
-  flex: 1;
 }
 
 .portfolio-card-tags {
@@ -1911,15 +1895,18 @@ img {
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
+/* 作品详情弹窗：统一画布尺寸，避免多张截图因比例不同而高度参差不齐 */
 .portfolio-detail-shot-img {
   display: block;
   width: 100%;
-  max-height: min(52vh, 520px);
+  height: min(48vh, 480px);
+  min-height: 220px;
   object-fit: contain;
-  object-position: top center;
+  object-position: center center;
   border-radius: 0.75rem;
   border: 1px solid rgba(0, 0, 0, 0.06);
   background: #fff;
+  box-sizing: border-box;
 }
 
 .portfolio-detail-copy {
@@ -1960,7 +1947,7 @@ img {
 
 /* —— About: 系统化双区块设计 —— */
 .about-section {
-  background: #f6f8f6;
+  background: #f7f8f5;
 }
 
 .about-main-grid {
@@ -2120,32 +2107,59 @@ img {
 .about-capability-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .about-capability-card {
-  border-radius: 1.25rem;
-  background: #2f6c77;
+  border-radius: 1.35rem;
+  background: #ffffff;
+  color: #101828;
+  padding: 1.3rem 1.2rem 1.35rem;
+  border: 1px solid rgba(45, 90, 39, 0.11);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 10px 28px -8px rgba(15, 35, 21, 0.07);
+  transition:
+    border-color var(--duration-ui) var(--ease-silky),
+    box-shadow var(--duration-ui) var(--ease-silky);
+}
+
+.about-capability-card:hover {
+  border-color: rgba(45, 90, 39, 0.25);
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.04),
+    0 16px 34px -10px rgba(27, 94, 32, 0.12);
+}
+
+.about-capability-card:first-child {
+  background: linear-gradient(150deg, #17301e 0%, #234729 100%);
   color: #f8fafc;
-  padding: 1rem 0.95rem 1.1rem;
-  box-shadow: 0 14px 36px rgba(47, 108, 119, 0.24);
+  border-color: rgba(134, 239, 172, 0.18);
 }
 
 .about-capability-card h3 {
   font-family: var(--font-sans);
-  color: #ffffff;
-  margin: 0 0 0.45rem;
+  color: #101828;
+  margin: 0 0 0.5rem;
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .about-capability-card p {
   margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: rgba(248, 250, 252, 0.9);
+  font-size: 0.825rem;
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+.about-capability-card:first-child h3 {
+  color: #ffffff;
+}
+
+.about-capability-card:first-child p {
+  color: rgba(226, 232, 240, 0.86);
 }
 
 @media (max-width: 640px) {
@@ -2218,14 +2232,13 @@ img {
   border-radius: 1.45rem;
   padding: 1.25rem 1.1rem 1.1rem;
   box-shadow: 0 12px 26px rgba(30, 52, 34, 0.08);
+  contain: layout style;
   transition:
     box-shadow var(--duration-ui) var(--ease-silky),
-    transform var(--duration-ui) var(--ease-silky),
     border-color var(--duration-ui) var(--ease-silky);
 }
 
 .experience-panel:hover {
-  transform: translateY(-2px);
   border-color: rgba(45, 90, 39, 0.22);
   box-shadow: 0 18px 34px rgba(30, 52, 34, 0.12);
 }

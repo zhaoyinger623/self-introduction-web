@@ -17,10 +17,10 @@ const RoleBoundaries: React.FC = () => {
     <section id="roles" className={styles.section}>
       <div className={styles.container}>
         <motion.header
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSection}
-          transition={{ ...transitionSilky, duration: 0.75 }}
+          transition={transitionSilky}
         >
           <span className={styles.eyebrow}>{roleBoundariesIntro.eyebrow}</span>
           <h2 className={styles.title}>{roleBoundariesIntro.title}</h2>

@@ -6,6 +6,7 @@ import ximaLogo from "../../../../assets/ximalogo.png";
 import styles from "./index.module.less";
 import {
   fadeUpItem,
+  springSnappy,
   staggerContainer,
   transitionSilky,
   viewportSection,
@@ -60,10 +61,10 @@ const Experience: React.FC = () => {
     >
       <div className={styles.container}>
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSection}
-          transition={{ ...transitionSilky, duration: 0.82 }}
+          transition={transitionSilky}
           className="experience-heading"
         >
           <span>Career Journey</span>
@@ -82,6 +83,7 @@ const Experience: React.FC = () => {
             <motion.article
               key={item.role}
               variants={fadeUpItem}
+              whileHover={{ y: -3, transition: springSnappy }}
               className={`experience-panel ${index === 0 ? "experience-panel-featured" : ""}`}
             >
               <div className="experience-panel-head">

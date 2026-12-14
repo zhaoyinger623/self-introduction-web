@@ -26,9 +26,9 @@ const Hero: React.FC = () => {
         <div className={`home-hero-inner ${styles.inner}`}>
           <div className={styles.innerCenter}>
             <motion.div
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ ...transitionHero, delay: 0.05 }}
+              transition={{ ...transitionHero, delay: 0.04 }}
             >
               <span className={styles.eyebrow}>
                 HELLO · I AM ZHAO YINGYUE
@@ -36,30 +36,31 @@ const Hero: React.FC = () => {
               <h1 className={styles.title}>
                 你好，我是赵莹玥
                 <br />
-                <span className={`italic home-hero-line2`}>
+                <span className="home-hero-line2">
                   前端工程师 · 产品负责人
                 </span>
               </h1>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: transitionHero.duration,
                 ease: easeSilky,
-                delay: 0.22,
+                delay: 0.14,
               }}
               className={styles.content}
             >
               <div className={styles.badgeRow}>
                 <div className={styles.badge}>懂产品的前端</div>
                 <div className={styles.badge}>懂交付的负责人</div>
+                <div className={styles.badge}>AI-Native 实践者</div>
               </div>
 
               <p className={`${styles.lead} home-hero-lead`}>
-                擅长用技术与产品思维连接用户价值和业务目标，负责的不只是页面，
-                而是从想法到结果的完整闭环，在复杂协作中持续推动高质量上线。
+                擅长用技术、产品与 AI 工程思维连接用户价值和业务目标，负责的不只是页面，
+                而是从意图定义、多智能体协作到高质量上线的完整闭环。
               </p>
             </motion.div>
           </div>

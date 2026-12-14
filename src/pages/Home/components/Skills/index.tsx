@@ -14,10 +14,10 @@ const Skills: React.FC = () => {
       <div className={styles.container}>
         <motion.header
           className={styles.header}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSection}
-          transition={{ ...transitionSilky, duration: 0.75 }}
+          transition={transitionSilky}
         >
           <span className={styles.eyebrow}>{skillsIntro.eyebrow}</span>
           <h2 className={styles.title}>{skillsIntro.title}</h2>
@@ -31,11 +31,11 @@ const Skills: React.FC = () => {
           whileInView="visible"
           viewport={viewportSection}
         >
-          {skillGroups.map((group) => (
+          {skillGroups.map((group, idx) => (
             <motion.article
               key={group.id}
               variants={fadeUpItem}
-              className={styles.card}
+              className={`${styles.card} ${idx === 0 ? styles.cardFeatured : ""}`}
             >
               <h3 className={styles.cardTitle}>{group.title}</h3>
               <p className={styles.cardSubtitle}>{group.subtitle}</p>

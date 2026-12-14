@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { Modal } from "antd";
 import employeePromotion from "../../../../assets/employee-promotion.png";
 import employeeTransfer from "../../../../assets/employee-transfer.png";
 import versionManagement from "../../../../assets/version-management.png";
+import valueInvestMission from "../../../../assets/133cca2ec2a1953d2265782c609021a1.png";
+import valueInvestSkills from "../../../../assets/fba9ce4985b1aeafc3cd42df70b921e8.png";
 import styles from "./index.module.less";
 import {
   eraNarrative,
@@ -12,13 +14,22 @@ import {
   projectOutcomes,
   type ProjectOutcome,
 } from "./outcomes.mock";
-import { transitionSilky, viewportSection } from "../../../../motion/config";
+import {
+  fadeUpItem,
+  staggerContainerTight,
+  transitionSilky,
+  viewportSection,
+} from "../../../../motion/config";
 
 type Project = {
   id: string;
   title: string;
   category: string;
+  featured?: boolean;
+  architectureSteps?: string[];
   image: string;
+  /** 详情弹窗中紧随主图展示的补充截图（卡片封面仍使用 image） */
+  gallery?: string[];
   desc: string;
   detailParagraphs: string[];
   tags: string[];
@@ -31,6 +42,29 @@ type MergedProject = Project &
   };
 
 const projects: Project[] = [
+  {
+    id: "value-invest",
+    title: "价值投资项目 · 多智能体投研系统",
+    category: "AI Flagship · Multi-Agent",
+    featured: true,
+    architectureSteps: [
+      "意图识别与分流",
+      "主 Agent + 质疑校准",
+      "Plan-and-Execute 状态机",
+      "SSE 过程可观测",
+      "PC + iOS 复盘闭环",
+    ],
+    image: valueInvestMission,
+    gallery: [valueInvestSkills],
+    desc: "价值投资场景多智能体投研：借鉴 Claude / Claude Code 做意图识别与简单/复杂分流，ReAct 与 Plan-ReSolve 调研选型后落地多 Agent 编排（主 Agent 汇总、质疑校准）+ SSE 可观测；PC+iOS 覆盖分析—任务—复盘闭环。",
+    detailParagraphs: [
+      "产品与技术方案借鉴 Claude / Claude Code：意图识别区分简单与复杂任务；调研 ReAct 与 Plan-ReSolve 后选型，落地多 Agent 编排（主 Agent 汇总、质疑 Agent 校准）。后端以 FastAPI 承载：统一入口按意图分流到股票分析、Mission、模型工坊等，SSE 输出推理、工具与分段结果，降低黑盒感。",
+      "长任务用 Plan-and-Execute + 状态机固化“规划确认 → 分步执行 → 落库沉淀”，并支持周期再跑，让过程可解释、可审计、可复盘。",
+      "前端主导 PC/iOS：抽象任务状态与事件映射，统一信息架构与关键页面（列表/进度/结果/复盘），让移动场景也能跟进过程与结论。",
+    ],
+    tags: ["多Agent", "PC+iOS 双端", "SSE 流式", "任务编排"],
+    link: "#",
+  },
   {
     id: "promotion",
     title: "晋升系统",
@@ -88,21 +122,6 @@ const projects: Project[] = [
     tags: ["低代码", "平台架构", "MVP 规划"],
     link: "#",
   },
-  {
-    id: "value-invest",
-    title: "价值投资项目",
-    category: "Multi-Agent Architecture",
-    image:
-      "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=80&w=1400",
-    desc: "价值投资场景多智能体投研：借鉴 Claude / Claude Code 做意图识别与简单/复杂分流，ReAct 与 Plan-ReSolve 调研选型后落地多 Agent 编排（主 Agent 汇总、质疑校准）+ SSE 可观测；PC+iOS 覆盖分析—任务—复盘闭环。",
-    detailParagraphs: [
-      "产品与技术方案借鉴 Claude / Claude Code：意图识别区分简单与复杂任务；调研 ReAct 与 Plan-ReSolve 后选型，落地多 Agent 编排（主 Agent 汇总、质疑 Agent 校准）。后端以 FastAPI 承载：统一入口按意图分流到股票分析、Mission、模型工坊等，SSE 输出推理、工具与分段结果，降低黑盒感。",
-      "长任务用 Plan-and-Execute + 状态机固化“规划确认 → 分步执行 → 落库沉淀”，并支持周期再跑，让过程可解释、可审计、可复盘。",
-      "前端主导 PC/iOS：抽象任务状态与事件映射，统一信息架构与关键页面（列表/进度/结果/复盘），让移动场景也能跟进过程与结论。",
-    ],
-    tags: ["多Agent", "PC+iOS 双端", "SSE 流式", "任务编排"],
-    link: "#",
-  },
 ];
 
 function mergeProjects(list: Project[]): MergedProject[] {
@@ -136,10 +155,10 @@ const Portfolio: React.FC = () => {
 
       <div className={styles.container}>
         <motion.header
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSection}
-          transition={{ ...transitionSilky, duration: 0.8 }}
+          transition={transitionSilky}
           className="portfolio-intro-head"
         >
           <div className="portfolio-intro-head-main">
@@ -159,10 +178,10 @@ const Portfolio: React.FC = () => {
 
         <motion.div
           className={styles.eraWrap}
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSection}
-          transition={{ ...transitionSilky, duration: 0.78 }}
+          transition={transitionSilky}
         >
           <div className={styles.eraBlock}>
             <h3 className={styles.eraTitle}>{eraNarrative.title}</h3>
@@ -177,98 +196,87 @@ const Portfolio: React.FC = () => {
           </div>
         </motion.div>
 
-        <div className="portfolio-cards">
+        <motion.div
+          className="portfolio-cards"
+          variants={staggerContainerTight}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportSection}
+        >
           {mergedProjects.map((project) => (
-            <article
+            <motion.div
               key={project.id}
-              className="portfolio-card"
-              onClick={() => setActive(project)}
+              variants={fadeUpItem}
+              className={`portfolio-card-motion-wrap ${
+                project.featured ? "portfolio-card-featured-wrap" : ""
+              }`}
             >
-              <div className="portfolio-card-media">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  referrerPolicy="no-referrer"
-                />
-                <span className="portfolio-card-cat">{project.category}</span>
-                <div className="portfolio-card-overlay">
-                  <div className="portfolio-card-actions">
-                    <button
-                      type="button"
-                      className="portfolio-card-iconbtn portfolio-card-iconbtn--light"
-                      aria-label={`查看 ${project.title} 详情`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActive(project);
-                      }}
-                    >
-                      <ExternalLink className={styles.iconSm} strokeWidth={2} />
-                    </button>
-                    <button
-                      type="button"
-                      className="portfolio-card-iconbtn portfolio-card-iconbtn--ghost"
-                      aria-label="代码仓库（示例）"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Github className={styles.iconSm} strokeWidth={2} />
-                    </button>
-                  </div>
+              <article
+                className={`portfolio-card ${
+                  project.featured ? "portfolio-card-featured" : ""
+                }`}
+                onClick={() => setActive(project)}
+              >
+                <div className="portfolio-card-media">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    referrerPolicy="no-referrer"
+                  />
+                  <span
+                    className={`portfolio-card-cat ${
+                      project.featured ? styles.featuredCat : ""
+                    }`}
+                  >
+                    {project.category}
+                  </span>
                 </div>
-              </div>
 
-              <div className="portfolio-card-body">
-                <h3 className="portfolio-card-title">{project.title}</h3>
-                {hasOutcome(project) && (
-                  <p className={styles.phaseLine}>
-                    {project.phase} · {project.timeline}
-                  </p>
-                )}
-                {hasOutcome(project) && !!project.highlights?.length && (
-                  <div className={styles.highlightRow}>
-                    {project.highlights.slice(0, 3).map((h) => (
-                      <span key={h} className={styles.highlightTag}>
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                <div className={styles.cardGrow}>
+                <div className="portfolio-card-body">
+                  {hasOutcome(project) && (
+                    <p className={styles.phaseLine}>
+                      {project.phase} · {project.timeline}
+                    </p>
+                  )}
+                  <h3 className="portfolio-card-title">{project.title}</h3>
                   <p className={`portfolio-card-desc ${styles.mergedDesc}`}>
                     {project.desc}
                   </p>
-                  {hasOutcome(project) && (
-                    <div className={styles.outcomeCompact}>
-                      <div
-                        className={`${styles.summaryBlock} ${styles.goalBlock}`}
-                      >
-                        <span className={styles.miniLabel}>目标</span>
-                        <p className={styles.summaryText}>{project.goal}</p>
-                      </div>
-                      <div
-                        className={`${styles.summaryBlock} ${styles.resultBlock}`}
-                      >
-                        <span
-                          className={`${styles.miniLabel} ${styles.resultLabel}`}
-                        >
-                          结果
+                  {project.featured && !!project.architectureSteps?.length && (
+                    <div
+                      className={styles.archFlow}
+                      aria-label="多智能体核心链路"
+                    >
+                      {project.architectureSteps.map((step, idx) => (
+                        <span key={step} className={styles.archStepWrap}>
+                          <span className={styles.archStep}>{step}</span>
+                          {idx < (project.architectureSteps?.length ?? 0) - 1 && (
+                            <span className={styles.archArrow} aria-hidden>
+                              →
+                            </span>
+                          )}
                         </span>
-                        <p className={styles.summaryText}>{project.outcome}</p>
-                      </div>
-                      <div
-                        className={`${styles.summaryBlock} ${styles.actionBlock}`}
-                      >
-                        <span className={styles.miniLabel}>关键动作</span>
-                        <p className={styles.summaryText}>
-                          {project.actions?.[0] ?? "——"}
-                        </p>
-                      </div>
+                      ))}
                     </div>
                   )}
+                  {hasOutcome(project) && !!project.highlights?.length && (
+                    <div className={styles.highlightRow}>
+                      {project.highlights.slice(0, 3).map((h) => (
+                        <span key={h} className={styles.highlightTag}>
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className={styles.cardFooter}>
+                    <span className={styles.cardCtaText}>查看完整案例与复盘</span>
+                    <ArrowUpRight className={styles.cardCtaIcon} strokeWidth={2} aria-hidden />
+                  </div>
                 </div>
-              </div>
             </article>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       <Modal
@@ -300,12 +308,38 @@ const Portfolio: React.FC = () => {
               </button>
             </div>
             <div className="portfolio-detail-shot">
-              <img
-                src={active.image}
-                alt={`${active.title} 完整截图`}
-                className="portfolio-detail-shot-img"
-                referrerPolicy="no-referrer"
-              />
+              {(active.gallery?.length ?? 0) > 0 ? (
+                <>
+                  <div className={styles.detailShotFrame}>
+                    <img
+                      src={active.image}
+                      alt={`${active.title} 界面截图 1`}
+                      className={styles.detailShotFrameImg}
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  {(active.gallery ?? []).map((src, i) => (
+                    <div
+                      key={src}
+                      className={`${styles.detailShotFrame} ${styles.detailShotFollow}`}
+                    >
+                      <img
+                        src={src}
+                        alt={`${active.title} 界面截图 ${i + 2}`}
+                        className={styles.detailShotFrameImg}
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <img
+                  src={active.image}
+                  alt={`${active.title} 完整截图`}
+                  className="portfolio-detail-shot-img"
+                  referrerPolicy="no-referrer"
+                />
+              )}
             </div>
             <div className="portfolio-detail-copy">
               {hasOutcome(active) && !!active.highlights?.length && (

@@ -25,13 +25,32 @@
   color: var(--color-accent);
 }
 
-.iconSm {
-  width: 1rem;
-  height: 1rem;
-}
-
 .modalTitle {
   margin: 0;
+}
+
+.detailShotFollow {
+  margin-top: 0.85rem;
+}
+
+/**
+ * 多图详情（如价值投资）：两张图统一为容器满宽（100%），避免「定高 + contain」时
+ * 矮长宽比截图先触顶高度导致两侧留白、看起来比上一张窄。
+ */
+.detailShotFrame {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.detailShotFrameImg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* 阶段叙事（独立一条，在合并卡片上方） */
@@ -89,10 +108,10 @@
 
 /* 合并卡片：结果摘要叠在案例简介下 */
 .phaseLine {
-  margin: -0.15rem 0 0.15rem;
-  font-size: 0.72rem;
+  margin: 0;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-accent);
 }
@@ -100,19 +119,94 @@
 .highlightRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.1rem 0 0.25rem;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0;
 }
 
 .highlightTag {
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: #1f4f2f;
-  background: rgba(45, 90, 39, 0.1);
-  border: 1px solid rgba(45, 90, 39, 0.16);
+  background: rgba(45, 90, 39, 0.07);
+  border: 1px solid rgba(45, 90, 39, 0.13);
   border-radius: 999px;
-  padding: 0.2rem 0.5rem;
+  padding: 0.24rem 0.62rem;
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: color var(--duration-ui) var(--ease-silky);
+}
+
+.cardCtaText {
+  letter-spacing: 0.01em;
+}
+
+.cardCtaIcon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-ui) var(--ease-silky);
+}
+
+:global(.portfolio-card:hover) .cardFooter {
+  color: var(--color-accent);
+}
+
+:global(.portfolio-card:hover) .cardCtaIcon {
+  transform: translate(2px, -2px);
+}
+
+.featuredCat {
+  background: #132518 !important;
+  color: #bbf7d0 !important;
+  border-color: rgba(134, 239, 172, 0.28) !important;
+}
+
+.archFlow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.25rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 245, 233, 0.75) 0%,
+    rgba(246, 250, 246, 0.9) 100%
+  );
+  border: 1px solid rgba(45, 90, 39, 0.14);
+}
+
+.archStepWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.archStep {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #1a3d16;
+  background: #ffffff;
+  border: 1px solid rgba(45, 90, 39, 0.14);
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.archArrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-accent-light);
 }
 
 .cardGrow {
@@ -129,7 +223,7 @@
 
 .mergedDesc {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

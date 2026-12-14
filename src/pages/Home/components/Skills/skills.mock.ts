@@ -2,7 +2,7 @@ export const skillsIntro = {
   eyebrow: "技术栈",
   title: "我会的技术与工具",
   lead:
-    "以下与当前项目栈及喜马拉雅任职期间的交付实践一致：React / Vue 双栈经验，工程化与可协作文档，并覆盖多端与 AI 相关场景。",
+    "覆盖 React / Vue 双栈前端、工程化与组件文档治理，并具备 Multi-Agent 编排、SSE 过程可观测与 AI 辅助研发等前沿实践。",
 };
 
 export type SkillGroup = {
@@ -13,6 +13,20 @@ export type SkillGroup = {
 };
 
 export const skillGroups: SkillGroup[] = [
+  {
+    id: "ai-engineering",
+    title: "AI 工程与 Agent 实践",
+    subtitle: "多智能体编排、流式交互与前沿范式",
+    tags: [
+      "Multi-Agent 编排",
+      "Plan-and-Execute / ReAct",
+      "意图识别与任务分流",
+      "SSE 流式与过程可观测",
+      "Context / Prompt Engineering",
+      "MCP & Tool Use 认知",
+      "AI Coding Workflow 提效",
+    ],
+  },
   {
     id: "core",
     title: "前端核心",
@@ -54,13 +68,12 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: "domain",
-    title: "业务与扩展",
-    subtitle: "平台化、多端与 AI 场景",
+    title: "平台与多端扩展",
+    subtitle: "低代码平台与跨端交付",
     tags: [
       "低代码 / 可视化搭建",
-      "PC + 移动端双端交付",
-      "SSE 流式与过程可观测（多 Agent 协作）",
-      "AI 辅助研发与提效实践",
+      "PC + 移动端 / iOS 双端交付",
+      "状态机与发布治理",
     ],
   },
 ];

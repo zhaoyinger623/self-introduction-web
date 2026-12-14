@@ -18,10 +18,10 @@ const TeamLeadership: React.FC = () => {
       <div className={styles.container}>
         <motion.header
           className={styles.header}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSection}
-          transition={{ ...transitionSilky, duration: 0.75 }}
+          transition={transitionSilky}
         >
           <span className={styles.eyebrow}>{teamLeadershipIntro.eyebrow}</span>
           <h2 className={styles.title}>{teamLeadershipIntro.title}</h2>
@@ -31,10 +31,10 @@ const TeamLeadership: React.FC = () => {
         <div className={styles.layout}>
           <motion.figure
             className={styles.figure}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSection}
-            transition={{ ...transitionSilky, duration: 0.78, delay: 0.06 }}
+            transition={{ ...transitionSilky, delay: 0.04 }}
           >
             <div className={styles.shotFrame}>
               <img

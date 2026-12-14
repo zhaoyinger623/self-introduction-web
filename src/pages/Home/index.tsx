@@ -2,6 +2,7 @@ import React from "react";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
 import About from "./components/About";
+import AIThinking from "./components/AIThinking";
 import Skills from "./components/Skills";
 import RoleBoundaries from "./components/RoleBoundaries";
 import Portfolio from "./components/Portfolio";
@@ -21,6 +22,7 @@ const Home: React.FC = () => {
         <Stats />
       </div>
       <About />
+      <AIThinking />
       <Skills />
       <RoleBoundaries />
       <Portfolio />

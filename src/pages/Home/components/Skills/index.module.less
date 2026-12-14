@@ -58,14 +58,31 @@
 
 .card {
   margin: 0;
-  padding: 1.35rem 1.2rem 1.25rem;
-  border-radius: 1.1rem;
-  background: #fafbfc;
+  padding: 1.45rem 1.35rem 1.35rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.025),
+    0 10px 26px -10px rgba(15, 35, 21, 0.06);
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  transition:
+    border-color var(--duration-ui) var(--ease-silky),
+    box-shadow var(--duration-ui) var(--ease-silky);
+
+  &:hover {
+    border-color: rgba(45, 90, 39, 0.22);
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      0 16px 32px -10px rgba(27, 94, 32, 0.1);
+  }
+}
+
+.cardFeatured {
+  background: linear-gradient(160deg, #f5fbf5 0%, #ffffff 65%);
+  border-color: rgba(45, 90, 39, 0.2);
 }
 
 .cardTitle {
@@ -96,13 +113,13 @@
 
 .tag {
   margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 500;
   line-height: 1.35;
   color: #334155;
-  background: #fff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8faf8;
+  border: 1px solid rgba(15, 23, 42, 0.07);
   border-radius: 999px;
-  padding: 0.32rem 0.65rem;
+  padding: 0.3rem 0.68rem;
   letter-spacing: 0.01em;
 }

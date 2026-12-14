@@ -1,0 +1,454 @@
+@import (reference) "../../../../styles/mixins.less";
+
+.section {
+  position: relative;
+  padding: 5.5rem 1.5rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f5faf5 100%);
+  overflow: hidden;
+}
+
+.bgGlow {
+  pointer-events: none;
+  position: absolute;
+  top: -8rem;
+  right: -6rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(45, 90, 39, 0.08) 0%,
+    rgba(45, 90, 39, 0.02) 45%,
+    transparent 72%
+  );
+}
+
+.container {
+  .page-container();
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 2.75rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: rgba(45, 90, 39, 0.08);
+  border: 1px solid rgba(45, 90, 39, 0.14);
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.eyebrowIcon {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #101828;
+  margin: 0 0 1rem;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+/* —— 核心理解 3 栏卡片 —— */
+.principleGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .principleGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+.principleCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem 1.4rem 1.35rem;
+  border-radius: 1.35rem;
+  background: #ffffff;
+  border: 1px solid rgba(45, 90, 39, 0.11);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+  contain: layout style;
+  transition:
+    border-color var(--duration-ui) var(--ease-silky),
+    box-shadow var(--duration-ui) var(--ease-silky);
+
+  &:hover {
+    border-color: rgba(45, 90, 39, 0.24);
+    box-shadow: 0 16px 34px rgba(27, 94, 32, 0.08);
+  }
+}
+
+.principleTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.principleIndex {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  background: rgba(45, 90, 39, 0.08);
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+}
+
+.principleIconWrap {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #edf6ed 0%, #e1f0e2 100%);
+  color: var(--color-accent-dark);
+}
+
+.principleIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.principleTitle {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #101828;
+  letter-spacing: -0.02em;
+}
+
+.principleSubtitle {
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.principleInsight {
+  margin: 0 0 1.15rem;
+  font-size: 0.875rem;
+  line-height: 1.68;
+  color: #374151;
+  flex: 1;
+}
+
+.principlePractice {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(45, 90, 39, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.practiceLabel {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.practiceText {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #1f4f2f;
+}
+
+/* —— AI 前沿动态雷达区 —— */
+.radarBox {
+  border-radius: 1.6rem;
+  padding: 1.75rem 1.35rem 1.6rem;
+  background: #132518;
+  color: #f8fafc;
+  border: 1px solid rgba(167, 243, 208, 0.14);
+  box-shadow: 0 22px 52px rgba(15, 35, 21, 0.16);
+
+  @media (min-width: 768px) {
+    padding: 2.15rem 2rem 2rem;
+  }
+}
+
+.radarHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+
+  @media (min-width: 960px) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.radarHeadingGroup {
+  max-width: 38rem;
+}
+
+.radarTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.radarIconWrap {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.24);
+  color: #86efac;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.radarIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.radarTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #bbf7d0;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.24);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.liveDot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+  animation: radar-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes radar-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+}
+
+.radarSubtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+/* 分类筛选 Tabs */
+.filterTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  align-self: flex-start;
+}
+
+.filterTab {
+  position: relative;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.76);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+.filterTabActive {
+  color: #0f2414;
+
+  &:hover {
+    color: #0f2414;
+  }
+}
+
+.filterTabPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #dcfce7;
+  z-index: 0;
+}
+
+.filterTabLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* 雷达卡片网格 */
+.radarGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.radarCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.15rem 1.1rem;
+  border-radius: 1.05rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition:
+    background-color 0.24s var(--ease-silky),
+    border-color 0.24s var(--ease-silky);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(134, 239, 172, 0.28);
+  }
+}
+
+.radarCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.radarCategory {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(203, 213, 225, 0.72);
+}
+
+.radarStatus {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+}
+
+.statusDeep {
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+}
+
+.statusVerify {
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+}
+
+.statusTrack {
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+}
+
+.radarCardTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.radarCardTakeaway {
+  margin: 0 0 0.9rem;
+  font-size: 0.81rem;
+  line-height: 1.62;
+  color: rgba(226, 232, 240, 0.8);
+  flex: 1;
+}
+
+.radarKeywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.radarKeyword {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: #d1fae5;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.18rem 0.48rem;
+  border-radius: 0.4rem;
+}
