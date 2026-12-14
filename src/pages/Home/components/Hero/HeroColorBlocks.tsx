@@ -40,18 +40,18 @@ const HeroColorBlocks: React.FC = () => {
             />
           </filter>
           <linearGradient id="chrome-blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4285F4" />
-            <stop offset="100%" stopColor="#1A73E8" />
+            <stop offset="0%" stopColor="#DF5A84" />
+            <stop offset="100%" stopColor="#C83E6B" />
           </linearGradient>
         </defs>
 
-        {/* 柔和底层浅色几何光晕色块（轻盈通透） */}
+        {/* 柔和底层浅色几何光晕色块（覆盆子玫瑰 + 浅杏 + 柔薰衣草） */}
         <motion.circle
           cx="126"
           cy="112"
           r="74"
-          fill="#E8F0FE"
-          opacity="0.85"
+          fill="#FDF0F4"
+          opacity="0.95"
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -61,8 +61,8 @@ const HeroColorBlocks: React.FC = () => {
           width="146"
           height="112"
           rx="56"
-          fill="#E6F4EA"
-          opacity="0.85"
+          fill="#F3F0FF"
+          opacity="0.88"
           animate={{ y: [0, 5, 0] }}
           transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -70,13 +70,13 @@ const HeroColorBlocks: React.FC = () => {
           cx="322"
           cy="94"
           r="46"
-          fill="#FEF7E0"
+          fill="#FFF4EB"
           opacity="0.95"
           animate={{ x: [0, 4, 0] }}
           transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* 极细轨道与绕行四色小圆点 */}
+        {/* 极细轨道与绕行彩色小圆点 */}
         <circle
           cx="222"
           cy="170"
@@ -92,10 +92,10 @@ const HeroColorBlocks: React.FC = () => {
             transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
           >
             <circle cx="0" cy="0" r="128" fill="none" stroke="none" />
-            <circle cx="0" cy="-128" r="6" fill="#4285F4" />
-            <circle cx="128" cy="0" r="5" fill="#EA4335" />
-            <circle cx="0" cy="128" r="5.5" fill="#FBBC04" />
-            <circle cx="-128" cy="0" r="5" fill="#34A853" />
+            <circle cx="0" cy="-128" r="6" fill="#C83E6B" />
+            <circle cx="128" cy="0" r="5" fill="#F27A54" />
+            <circle cx="0" cy="128" r="5.5" fill="#F4B942" />
+            <circle cx="-128" cy="0" r="5" fill="#6E7BF2" />
           </motion.g>
         </g>
 
@@ -129,24 +129,24 @@ const HeroColorBlocks: React.FC = () => {
           <rect x="172" y="100" width="126" height="10" rx="5" fill="#F1F3F4" />
 
           {/* 内部模块化色块骨架 */}
-          <rect x="122" y="126" width="84" height="54" rx="12" fill="#E8F0FE" />
+          <rect x="122" y="126" width="84" height="54" rx="12" fill="#FDF0F4" />
           <circle cx="144" cy="153" r="11" fill="url(#chrome-blue-grad)" />
-          <rect x="163" y="146" width="32" height="5" rx="2.5" fill="#1A73E8" opacity="0.45" />
-          <rect x="163" y="156" width="22" height="5" rx="2.5" fill="#1A73E8" opacity="0.25" />
+          <rect x="163" y="146" width="32" height="5" rx="2.5" fill="#C83E6B" opacity="0.45" />
+          <rect x="163" y="156" width="22" height="5" rx="2.5" fill="#C83E6B" opacity="0.25" />
 
-          <rect x="216" y="126" width="84" height="24" rx="10" fill="#FCE8E6" />
-          <circle cx="230" cy="138" r="4.5" fill="#EA4335" />
-          <rect x="242" y="135.5" width="44" height="5" rx="2.5" fill="#EA4335" opacity="0.35" />
+          <rect x="216" y="126" width="84" height="24" rx="10" fill="#FFF4EB" />
+          <circle cx="230" cy="138" r="4.5" fill="#F27A54" />
+          <rect x="242" y="135.5" width="44" height="5" rx="2.5" fill="#F27A54" opacity="0.4" />
 
-          <rect x="216" y="156" width="84" height="24" rx="10" fill="#E6F4EA" />
-          <circle cx="230" cy="168" r="4.5" fill="#34A853" />
-          <rect x="242" y="165.5" width="40" height="5" rx="2.5" fill="#34A853" opacity="0.4" />
+          <rect x="216" y="156" width="84" height="24" rx="10" fill="#F3F0FF" />
+          <circle cx="230" cy="168" r="4.5" fill="#6E7BF2" />
+          <rect x="242" y="165.5" width="40" height="5" rx="2.5" fill="#6E7BF2" opacity="0.4" />
 
           {/* 底部进度条胶囊 */}
           <rect x="122" y="194" width="178" height="24" rx="12" fill="#F8F9FA" stroke="#E8EAED" strokeWidth="1" />
-          <rect x="132" y="203" width="66" height="6" rx="3" fill="#4285F4" />
-          <rect x="204" y="203" width="36" height="6" rx="3" fill="#FBBC04" />
-          <circle cx="282" cy="206" r="5" fill="#34A853" />
+          <rect x="132" y="203" width="66" height="6" rx="3" fill="#C83E6B" />
+          <rect x="204" y="203" width="36" height="6" rx="3" fill="#F4B942" />
+          <circle cx="282" cy="206" r="5" fill="#34A874" />
         </motion.g>
 
         {/* 左下悬浮小卡片：彩色数据胶囊 */}
@@ -201,10 +201,10 @@ const HeroColorBlocks: React.FC = () => {
             stroke="#E8EAED"
             strokeWidth="1.2"
           />
-          <circle cx="308" cy="116" r="8" fill="#E8F0FE" />
-          <circle cx="308" cy="116" r="4" fill="#1A73E8" />
+          <circle cx="308" cy="116" r="8" fill="#FDF0F4" />
+          <circle cx="308" cy="116" r="4" fill="#C83E6B" />
           <rect x="324" y="110" width="48" height="5" rx="2.5" fill="#202124" opacity="0.78" />
-          <rect x="324" y="119" width="30" height="4" rx="2" fill="#4285F4" opacity="0.55" />
+          <rect x="324" y="119" width="30" height="4" rx="2" fill="#DF5A84" opacity="0.55" />
         </motion.g>
 
         {/* 轻盈散落的彩色小圆点阵列 */}
@@ -212,24 +212,24 @@ const HeroColorBlocks: React.FC = () => {
           cx="66"
           cy="148"
           r="7"
-          fill="#4285F4"
+          fill="#C83E6B"
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
         />
-        <circle cx="82" cy="166" r="3.5" fill="#EA4335" opacity="0.8" />
+        <circle cx="82" cy="166" r="3.5" fill="#F27A54" opacity="0.85" />
         <motion.circle
           cx="364"
           cy="188"
           r="6.5"
-          fill="#34A853"
+          fill="#6E7BF2"
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
         />
-        <circle cx="344" cy="212" r="4" fill="#FBBC04" />
-        <circle cx="242" cy="274" r="5" fill="#EA4335" opacity="0.75" />
-        <circle cx="262" cy="284" r="3.5" fill="#4285F4" opacity="0.6" />
-        <circle cx="178" cy="56" r="4.5" fill="#34A853" opacity="0.75" />
-        <circle cx="198" cy="48" r="3" fill="#FBBC04" />
+        <circle cx="344" cy="212" r="4" fill="#F4B942" />
+        <circle cx="242" cy="274" r="5" fill="#F27A54" opacity="0.8" />
+        <circle cx="262" cy="284" r="3.5" fill="#C83E6B" opacity="0.65" />
+        <circle cx="178" cy="56" r="4.5" fill="#34A874" opacity="0.75" />
+        <circle cx="198" cy="48" r="3" fill="#F4B942" />
       </svg>
     </div>
   );

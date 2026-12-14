@@ -209,14 +209,14 @@ const Experience: React.FC = () => {
               >
                 <defs>
                   <radialGradient id="compass-center-glow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="rgba(26, 115, 232, 0.08)" />
-                    <stop offset="65%" stopColor="rgba(26, 115, 232, 0.02)" />
+                    <stop offset="0%" stopColor="rgba(200, 62, 107, 0.08)" />
+                    <stop offset="65%" stopColor="rgba(200, 62, 107, 0.02)" />
                     <stop offset="100%" stopColor="transparent" />
                   </radialGradient>
                   <linearGradient id="needle-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#1a73e8" />
-                    <stop offset="65%" stopColor="#4285f4" />
-                    <stop offset="100%" stopColor="rgba(26, 115, 232, 0.14)" />
+                    <stop offset="0%" stopColor="#c83e6b" />
+                    <stop offset="65%" stopColor="#df5a84" />
+                    <stop offset="100%" stopColor="rgba(200, 62, 107, 0.14)" />
                   </linearGradient>
                 </defs>
 
@@ -281,7 +281,7 @@ const Experience: React.FC = () => {
                     <circle cx="0" cy="0" r="146" fill="none" stroke="none" />
                     <path
                       d="M 0 0 L -22 -140 A 142 142 0 0 1 22 -140 Z"
-                      fill="rgba(26, 115, 232, 0.09)"
+                      fill="rgba(200, 62, 107, 0.09)"
                     />
                     <line
                       x1="0"
@@ -297,7 +297,7 @@ const Experience: React.FC = () => {
                       cy={-ORBIT_R}
                       r="19"
                       fill="none"
-                      stroke="rgba(26, 115, 232, 0.36)"
+                      stroke="rgba(200, 62, 107, 0.36)"
                       strokeWidth="1.2"
                     />
                   </motion.g>
@@ -330,10 +330,10 @@ const Experience: React.FC = () => {
                         cx={nx}
                         cy={ny}
                         r={isActive ? 14 : 11}
-                        fill={isActive ? "#1a73e8" : "#ffffff"}
+                        fill={isActive ? "#c83e6b" : "#ffffff"}
                         stroke={
                           isActive
-                            ? "#1a73e8"
+                            ? "#c83e6b"
                             : "rgba(32, 33, 36, 0.22)"
                         }
                         strokeWidth={isActive ? 1.8 : 1}

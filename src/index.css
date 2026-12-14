@@ -15,31 +15,31 @@
   --bg-surface-muted: #f8f9fa;
   --bg-surface-hover: #f1f3f4;
   --border-hairline: rgba(32, 33, 36, 0.09);
-  --border-hover: rgba(26, 115, 232, 0.28);
+  --border-hover: rgba(200, 62, 107, 0.28);
 
   --text-primary: #202124;
   --text-secondary: #5f6368;
   --text-muted: #80868b;
 
-  /* Chrome Brand Palette */
-  --chrome-blue: #1a73e8;
-  --chrome-blue-bright: #4285f4;
-  --chrome-blue-soft: #e8f0fe;
+  /* Raspberry Berry Theme Palette */
+  --chrome-blue: #c83e6b;
+  --chrome-blue-bright: #df5a84;
+  --chrome-blue-soft: #fdf0f4;
   --chrome-red: #ea4335;
   --chrome-yellow: #fbbc04;
   --chrome-green: #34a853;
 
-  --accent-pine: #1a73e8;
-  --accent-pine-soft: #e8f0fe;
-  --accent-pine-border: rgba(26, 115, 232, 0.22);
-  --accent-live: #34a853;
+  --accent-pine: #c83e6b;
+  --accent-pine-soft: #fdf0f4;
+  --accent-pine-border: rgba(200, 62, 107, 0.22);
+  --accent-live: #16a34a;
 
   /* 兼容旧变量引用 */
   --color-primary: #202124;
   --color-secondary: #5f6368;
-  --color-accent: #1a73e8;
-  --color-accent-light: #4285f4;
-  --color-accent-dark: #1557b0;
+  --color-accent: #c83e6b;
+  --color-accent-light: #df5a84;
+  --color-accent-dark: #a82d56;
   --color-cream: #ffffff;
   --color-mint: #e6f4ea;
   --color-sage: #d2e3fc;
@@ -143,7 +143,7 @@ h6 {
 }
 
 ::selection {
-  background-color: rgba(26, 115, 232, 0.16);
+  background-color: rgba(200, 62, 107, 0.16);
   color: #202124;
 }
 
@@ -1632,7 +1632,7 @@ img {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(66, 133, 244, 0.08) 0%,
+    rgba(200, 62, 107, 0.08) 0%,
     transparent 70%
   );
 }
@@ -1646,7 +1646,7 @@ img {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(52, 168, 83, 0.06) 0%,
+    rgba(242, 122, 84, 0.06) 0%,
     transparent 72%
   );
   opacity: 0.7;
