@@ -6,9 +6,9 @@ import employeePromotion from "../../../../assets/employee-promotion.png";
 import employeeTransfer from "../../../../assets/employee-transfer.png";
 import valueInvestMission from "../../../../assets/133cca2ec2a1953d2265782c609021a1.png";
 import valueInvestSkills from "../../../../assets/fba9ce4985b1aeafc3cd42df70b921e8.png";
+import alayaPreview from "../../../../assets/alaya-preview.png";
 import styles from "./index.module.less";
 import {
-  eraNarrative,
   portfolioOutcomesIntro,
   projectOutcomes,
   type ProjectOutcome,
@@ -131,7 +131,8 @@ const projects: Project[] = [
     title: "Alaya（阿赖耶）· 团队外部大脑与 AI 投研知识引擎",
     category: "AI Flagship · Memory & MCP",
     featured: true,
-    visualType: "alaya-arch",
+    visualType: "image",
+    image: alayaPreview,
     architectureSteps: [
       "Raw Vault 原始仓",
       "情景账本",
@@ -150,25 +151,25 @@ const projects: Project[] = [
   {
     id: "value-invest",
     title: "Alpha Insight · 多 Agent 价值投资与智能投研系统",
-    category: "AI Flagship · 50+ Agents",
+    category: "AI Flagship · 20+ Agents",
     featured: true,
     visualType: "image",
     architectureSteps: [
       "意图识别与分流",
-      "50+ 垂直 Agent 编排",
+      "20+ 垂直 Agent 编排",
       "SSE 可观测 & 节点断点",
       "多模型路由容灾",
       "40+ 页面治理台 & MCP",
     ],
     image: valueInvestMission,
     gallery: [valueInvestSkills],
-    desc: "在团队零 AI 经验下从 0→1 落地覆盖美/港/A 股的多智能体投研平台：基于 Python/FastAPI + LangChain/Agno 编排 50+ 垂直 Agent，交付 40+ 页面工作台并 100% 按期上线 PC + iOS 双端。",
+    desc: "在团队零 AI 经验下从 0→1 落地覆盖美/港/A 股的多智能体投研平台：基于 Python/FastAPI + LangChain/Agno 编排 20+ 垂直 Agent，交付 40+ 页面工作台并 100% 按期上线 PC + iOS 双端。",
     detailParagraphs: [
       "产品与架构拍板：澄清模糊需求、制定大模型决策与编排范式（意图分流 + 主 Agent 汇总 + 质疑 Agent 校准），输出高保真原型与 UI 设计，统筹敏捷分工实现 PC + iOS 100% 按期交付。",
       "可观测运行时：基于 Python/FastAPI + LangChain/Agno 构建可观测调度引擎，落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级及 MCP Server，解决长链路投研易超时与黑盒痛点。",
       "治理中心与质量保障：统筹 React 18 + TS + Rsbuild + ECharts/ReactFlow 交付 40+ 页面全栈工作台与 Agent 可视化配置/轨迹观测体系，配套单元测试与 Playwright 回归测试。",
     ],
-    tags: ["50+ Agents", "FastAPI/Agno", "SSE 流式", "ReactFlow", "PC+iOS"],
+    tags: ["20+ Agents", "FastAPI/Agno", "SSE 流式", "ReactFlow", "PC+iOS"],
   },
   {
     id: "hr-workbench",
@@ -193,7 +194,7 @@ const projects: Project[] = [
     desc: "针对既有低代码组件残缺与定制难痛点，独立提出「模块化 + 可视化配置」架构并推动跨团队落地，累计支撑 500+ 应用与 1600+ 页面，节约约 400w 人力成本。",
     detailParagraphs: [
       "架构选型：独立完成竞品与差距分析，提出「模块化 + 可视化配置」架构并预留扩展插槽，平衡平台通用性与复杂业务定制需求。",
-      "规模化落地：完成 MVP 核心研发与模板体系建设，通过宣讲答疑推动多业务线从“提需求排期”转为“自助搭建”，单页开发耗时由天级缩至小时级，累计搭建 500+ 应用与 1600+ 页面。",
+      "规模化落地：完成 MVP 核心研发与模板体系建设，通过宣讲答疑推动多业务线从“提需求排期”转为“自助搭建”，单页开发耗时由天级缩至小时级，赋能业务用户累计自助搭建 500+ 应用与 1600+ 页面。",
     ],
     tags: ["低代码架构", "500+ 应用", "1600+ 页面", "降本 400w"],
   },
@@ -266,26 +267,6 @@ const Portfolio: React.FC = () => {
           </div>
           <p className="portfolio-lead">{portfolioOutcomesIntro.lead}</p>
         </motion.header>
-
-        <motion.div
-          className={styles.eraWrap}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportSection}
-          transition={transitionSilky}
-        >
-          <div className={styles.eraBlock}>
-            <h3 className={styles.eraTitle}>{eraNarrative.title}</h3>
-            <div className={styles.eraRow}>
-              {eraNarrative.blocks.map((b) => (
-                <div key={b.label}>
-                  <p className={styles.eraItemLabel}>{b.label}</p>
-                  <p className={styles.eraItemBody}>{b.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
 
         <motion.div
           className="portfolio-cards"

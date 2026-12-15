@@ -22,6 +22,7 @@ type CompassMilestone = {
   year: string;
   shortLabel: string;
   angle: number;
+  stageId: number;
   role: string;
   org: string;
   logo: string;
@@ -31,12 +32,150 @@ type CompassMilestone = {
   badges: string[];
 };
 
+type RoleStage = {
+  id: number;
+  index: string;
+  period: string;
+  role: string;
+  quote: string;
+  body: string;
+  meta: string;
+  defaultMilestoneIndex: number;
+};
+
+const ROLE_STAGES: RoleStage[] = [
+  {
+    id: 0,
+    index: "01",
+    period: "2017 — 2023",
+    role: "前端开发工程师",
+    quote: "先把代码、交互与工程细节做到扎实可靠。",
+    body: "从双一流计算机科班起步，在招商银行与喜马拉雅核心业务中打磨 Web 前端底座与复杂交互体验，建立起对代码精度与用户体验的长期直觉。",
+    meta: "成都理工 · 招商银行 / 工程底座",
+    defaultMilestoneIndex: 1,
+  },
+  {
+    id: 1,
+    index: "02",
+    period: "2023 — 2024",
+    role: "前端技术负责人",
+    quote: "走出单点编码，用架构、设计与带队放大团队产能。",
+    body: "主导飞块低代码平台重构与 HR 核心工作台，在缺专职 UX 时自学设计并输出 20+ 高保真原型；带领前端团队与校招生实现全项目 100% 按期交付。",
+    meta: "架构治理 · 跨界 UX · 团队带教",
+    defaultMilestoneIndex: 3,
+  },
+  {
+    id: 2,
+    index: "03",
+    period: "2025 — 至今",
+    role: "AI 产品负责人",
+    quote: "AI 提速执行，我用广度、判断力与审美定义产品。",
+    body: "从「怎么实现」真正跃迁到「做什么值得」：以产品、审美与全栈双视角，从 0 落地 20+ 垂直 Agent 投研平台与 Alaya 非递归记忆知识引擎。",
+    meta: "需求判断 · 产品审美 · 全栈与 Multi-Agent",
+    defaultMilestoneIndex: 5,
+  },
+];
+
+/** Claude × Muse 风格有机极简动态插画：随角色阶段与时间罗盘联动形变 */
+function ClaudeEvolutionArtwork({ stage }: { stage: number }) {
+  return (
+    <svg viewBox="0 0 360 156" className={styles.claudeSvg} aria-hidden>
+      <line
+        x1="12"
+        y1="132"
+        x2="348"
+        y2="132"
+        stroke="rgba(24, 22, 43, 0.1)"
+        strokeWidth="1"
+      />
+      <motion.circle
+        cy="82"
+        fill="#FFDCC6"
+        animate={{
+          cx: stage === 0 ? 180 : stage === 1 ? 132 : 108,
+          r: stage === 0 ? 34 : stage === 1 ? 42 : 48,
+          opacity: stage === 0 ? 0.85 : 0.72,
+        }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.circle
+        cy="74"
+        fill="#DDD4FF"
+        animate={{
+          cx: stage === 0 ? 180 : stage === 1 ? 216 : 244,
+          r: stage === 0 ? 12 : stage === 1 ? 36 : 52,
+          opacity: stage === 0 ? 0 : 0.78,
+        }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.circle
+        cy="96"
+        fill="#C9F5E1"
+        animate={{
+          cx: stage === 2 ? 178 : 180,
+          r: stage === 2 ? 32 : 8,
+          opacity: stage === 2 ? 0.76 : 0,
+        }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.path
+        fill="none"
+        stroke="#18162B"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        animate={{
+          d:
+            stage === 0
+              ? "M 132 132 Q 180 54 228 132"
+              : stage === 1
+                ? "M 68 132 Q 134 32 186 96 T 292 132"
+                : "M 36 132 C 88 26, 152 26, 180 82 C 208 138, 272 20, 324 132",
+        }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.circle
+        r="4.5"
+        fill="#18162B"
+        animate={{
+          cx: stage === 0 ? 180 : stage === 1 ? 132 : 108,
+          cy: stage === 0 ? 92 : stage === 1 ? 74 : 68,
+        }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.circle
+        r="4"
+        fill="#6344F5"
+        animate={{
+          cx: stage === 0 ? 180 : stage === 1 ? 228 : 244,
+          cy: stage === 0 ? 92 : stage === 1 ? 82 : 66,
+          opacity: stage === 0 ? 0 : 1,
+        }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.circle
+        r="3.5"
+        fill="#18162B"
+        animate={{
+          cx: 180,
+          cy: stage === 2 ? 82 : 92,
+          opacity: stage === 2 ? 1 : 0,
+        }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <circle cx="108" cy="132" r="2" fill={stage >= 0 ? "#18162B" : "rgba(24,22,43,0.2)"} />
+      <circle cx="180" cy="132" r="2" fill={stage >= 1 ? "#18162B" : "rgba(24,22,43,0.2)"} />
+      <circle cx="252" cy="132" r="2" fill={stage >= 2 ? "#6344F5" : "rgba(24,22,43,0.2)"} />
+    </svg>
+  );
+}
+
 const milestones: CompassMilestone[] = [
   {
     id: "2017",
     year: "2017",
     shortLabel: "校园筑基",
     angle: 0,
+    stageId: 0,
     role: "计算机系 · 数字媒体技术（本科）",
     org: "成都理工大学（双一流）",
     logo: cdutLogo,
@@ -54,6 +193,7 @@ const milestones: CompassMilestone[] = [
     year: "2021",
     shortLabel: "招行深耕",
     angle: 60,
+    stageId: 0,
     role: "Web 前端开发工程师",
     org: "招商银行 · 招银网络科技",
     logo: cmbLogo,
@@ -71,6 +211,7 @@ const milestones: CompassMilestone[] = [
     year: "2023",
     shortLabel: "平台架构",
     angle: 120,
+    stageId: 1,
     role: "核心前端开发 · 平台架构",
     org: "喜马拉雅",
     logo: ximaLogo,
@@ -78,7 +219,7 @@ const milestones: CompassMilestone[] = [
     summary:
       "针对原低代码平台组件残缺、UI 不统一与定制难痛点，独立提出「模块化 + 可视化配置」架构并主导企业级重构。",
     outcomes: [
-      "飞块低代码平台稳定运行至今，累计搭建 500+ 应用与 1600+ 页面。",
+      "飞块低代码平台稳定运行至今，赋能业务用户累计自助搭建 500+ 应用与 1600+ 页面。",
       "单页开发耗时由天级缩至小时级，保守估计节约约 400w 人力成本。",
     ],
     badges: ["500+ 线上应用", "降本约 400w", "跨团队推广落地"],
@@ -88,6 +229,7 @@ const milestones: CompassMilestone[] = [
     year: "2024",
     shortLabel: "产研破界",
     angle: 180,
+    stageId: 1,
     role: "Web 前端技术负责人（兼 UX / 产品）",
     org: "喜马拉雅",
     logo: ximaLogo,
@@ -105,6 +247,7 @@ const milestones: CompassMilestone[] = [
     year: "2025",
     shortLabel: "多 Agent 落地",
     angle: 240,
+    stageId: 2,
     role: "晋升 P6 · 产品与 AI 架构统筹",
     org: "喜马拉雅",
     logo: ximaLogo,
@@ -112,16 +255,17 @@ const milestones: CompassMilestone[] = [
     summary:
       "在团队零 AI 经验背景下，从 0 到 1 搭建覆盖美/港/A 股的多智能体投研与价值投资系统（Alpha Insight）。",
     outcomes: [
-      "基于 Python/FastAPI + LangChain/Agno 实现 50+ 垂直投研 Agent 稳定编排与 MCP Server。",
+      "基于 Python/FastAPI + LangChain/Agno 实现 20+ 垂直投研 Agent 稳定编排与 MCP Server。",
       "交付 40+ 页面工作台与 ReactFlow 治理中心，推动团队 100% 按期完成 PC + iOS 双端上线。",
     ],
-    badges: ["2025 晋升 P6", "50+ 垂直 Agent", "PC + iOS 100% 按期交付"],
+    badges: ["2025 晋升 P6", "20+ 垂直 Agent", "PC + iOS 100% 按期交付"],
   },
   {
     id: "2026",
     year: "2026",
     shortLabel: "AI 产品负责人",
     angle: 300,
+    stageId: 2,
     role: "AI 产品负责人 · 架构与全栈设计",
     org: "喜马拉雅",
     logo: ximaLogo,
@@ -144,6 +288,7 @@ const Experience: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(milestones.length - 1);
 
   const active = milestones[activeIndex];
+  const activeStage = active.stageId;
 
   const ticks = useMemo(() => {
     return Array.from({ length: 60 }, (_, i) => {
@@ -183,13 +328,76 @@ const Experience: React.FC = () => {
         >
           <span className={styles.eyebrow}>
             <Compass className={styles.eyebrowIcon} aria-hidden />
-            Career Time Compass · 2017 — 2026
+            Personal Growth & Time Compass · 2017 — 2026
           </span>
-          <h2 className={styles.title}>职业时间罗盘</h2>
+          <h2 className={styles.title}>个人成长与职业时间罗盘</h2>
           <p className={styles.lead}>
-            点击罗盘上的任意时间刻度或切换节点，追溯从双一流计算机科班、招商银行前端深耕，到喜马拉雅低代码架构、P6 前端负责人与 AI 产品负责人的完整跃迁。
+            点击上方角色演进阶段，或转动下方职业时间罗盘，两者实时联动——追溯我从前端开发工程师、前端技术负责人到 AI 产品负责人的完整成长轨迹。
           </p>
         </motion.header>
+
+        {/* 上半部：Claude × Muse 角色演进跨页（与下方罗盘双向联动） */}
+        <motion.div
+          className={styles.claudeSpread}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewportSection}
+          transition={transitionSilky}
+        >
+          <div className={styles.claudeNav}>
+            <span className={styles.claudeEyebrow}>ROLE EVOLUTION · 联动罗盘</span>
+            <div className={styles.claudeChapters} role="tablist" aria-label="角色演进阶段">
+              {ROLE_STAGES.map((stage) => {
+                const isSelected = activeStage === stage.id;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveIndex(stage.defaultMilestoneIndex)}
+                    className={`${styles.claudeChapter} ${
+                      isSelected ? styles.claudeChapterActive : ""
+                    }`}
+                  >
+                    <span className={styles.claudeChapterIdx}>{stage.index}</span>
+                    <span className={styles.claudeChapterBody}>
+                      <span className={styles.claudeChapterRole}>{stage.role}</span>
+                      <span className={styles.claudeChapterPeriod}>{stage.period}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className={styles.claudeStage}>
+            <div className={styles.claudeArtWrap}>
+              <ClaudeEvolutionArtwork stage={activeStage} />
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStage}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className={styles.claudeNarrative}
+              >
+                <p className={styles.claudeQuote}>
+                  “{ROLE_STAGES[activeStage].quote}”
+                </p>
+                <p className={styles.claudeBody}>
+                  {ROLE_STAGES[activeStage].body}
+                </p>
+                <div className={styles.claudeMeta}>
+                  {ROLE_STAGES[activeStage].meta}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </motion.div>
 
         <motion.div
           className={styles.compassShell}
@@ -209,14 +417,14 @@ const Experience: React.FC = () => {
               >
                 <defs>
                   <radialGradient id="compass-center-glow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="rgba(200, 62, 107, 0.08)" />
-                    <stop offset="65%" stopColor="rgba(200, 62, 107, 0.02)" />
+                    <stop offset="0%" stopColor="rgba(99, 68, 245, 0.09)" />
+                    <stop offset="65%" stopColor="rgba(99, 68, 245, 0.02)" />
                     <stop offset="100%" stopColor="transparent" />
                   </radialGradient>
                   <linearGradient id="needle-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#c83e6b" />
-                    <stop offset="65%" stopColor="#df5a84" />
-                    <stop offset="100%" stopColor="rgba(200, 62, 107, 0.14)" />
+                    <stop offset="0%" stopColor="#6344f5" />
+                    <stop offset="65%" stopColor="#8a6dff" />
+                    <stop offset="100%" stopColor="rgba(99, 68, 245, 0.14)" />
                   </linearGradient>
                 </defs>
 
@@ -281,7 +489,7 @@ const Experience: React.FC = () => {
                     <circle cx="0" cy="0" r="146" fill="none" stroke="none" />
                     <path
                       d="M 0 0 L -22 -140 A 142 142 0 0 1 22 -140 Z"
-                      fill="rgba(200, 62, 107, 0.09)"
+                      fill="rgba(99, 68, 245, 0.09)"
                     />
                     <line
                       x1="0"
@@ -297,7 +505,7 @@ const Experience: React.FC = () => {
                       cy={-ORBIT_R}
                       r="19"
                       fill="none"
-                      stroke="rgba(200, 62, 107, 0.36)"
+                      stroke="rgba(99, 68, 245, 0.36)"
                       strokeWidth="1.2"
                     />
                   </motion.g>
@@ -330,10 +538,10 @@ const Experience: React.FC = () => {
                         cx={nx}
                         cy={ny}
                         r={isActive ? 14 : 11}
-                        fill={isActive ? "#c83e6b" : "#ffffff"}
+                        fill={isActive ? "#6344f5" : "#ffffff"}
                         stroke={
                           isActive
-                            ? "#c83e6b"
+                            ? "#6344f5"
                             : "rgba(32, 33, 36, 0.22)"
                         }
                         strokeWidth={isActive ? 1.8 : 1}

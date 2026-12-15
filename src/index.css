@@ -1,61 +1,70 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap");
 
 :root {
   --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-ui: 0.24s;
 
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
   --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Google Chrome Pure White + Cool Gray Tokens */
-  --bg-canvas: #ffffff;
+  /* Editorial AI (Muse-inspired) Warm Cream + Pastel Aura Tokens */
+  --bg-canvas: #fcfbf8;
   --bg-elevated: #ffffff;
   --bg-surface: #ffffff;
-  --bg-surface-muted: #f8f9fa;
-  --bg-surface-hover: #f1f3f4;
-  --border-hairline: rgba(32, 33, 36, 0.09);
-  --border-hover: rgba(200, 62, 107, 0.28);
+  --bg-surface-muted: #f7f5fb;
+  --bg-surface-hover: #f1edfa;
+  --border-hairline: rgba(24, 22, 43, 0.08);
+  --border-hover: rgba(99, 68, 245, 0.28);
 
-  --text-primary: #202124;
-  --text-secondary: #5f6368;
-  --text-muted: #80868b;
+  --text-primary: #18162b;
+  --text-secondary: #5a566e;
+  --text-muted: #8b869e;
 
-  /* Raspberry Berry Theme Palette */
-  --chrome-blue: #c83e6b;
-  --chrome-blue-bright: #df5a84;
-  --chrome-blue-soft: #fdf0f4;
-  --chrome-red: #ea4335;
-  --chrome-yellow: #fbbc04;
-  --chrome-green: #34a853;
+  /* Electric Violet & Pastel Aura Palette */
+  --aura-violet: #6344f5;
+  --aura-violet-bright: #7d62ff;
+  --aura-violet-dark: #4f31dc;
+  --aura-violet-soft: #f2eeff;
+  --aura-peach: #ffefe2;
+  --aura-lavender: #f0ebff;
+  --aura-mint: #dcfceb;
+  --aura-sky: #e6f4ff;
 
-  --accent-pine: #c83e6b;
-  --accent-pine-soft: #fdf0f4;
-  --accent-pine-border: rgba(200, 62, 107, 0.22);
+  --chrome-blue: #6344f5;
+  --chrome-blue-bright: #7d62ff;
+  --chrome-blue-soft: #f2eeff;
+  --chrome-red: #f97362;
+  --chrome-yellow: #f5b749;
+  --chrome-green: #22b573;
+
+  --accent-pine: #6344f5;
+  --accent-pine-soft: #f2eeff;
+  --accent-pine-border: rgba(99, 68, 245, 0.22);
   --accent-live: #16a34a;
 
   /* 兼容旧变量引用 */
-  --color-primary: #202124;
-  --color-secondary: #5f6368;
-  --color-accent: #c83e6b;
-  --color-accent-light: #df5a84;
-  --color-accent-dark: #a82d56;
-  --color-cream: #ffffff;
-  --color-mint: #e6f4ea;
-  --color-sage: #d2e3fc;
-  --color-forest: #34a853;
+  --color-primary: #18162b;
+  --color-secondary: #5a566e;
+  --color-accent: #6344f5;
+  --color-accent-light: #7d62ff;
+  --color-accent-dark: #4f31dc;
+  --color-cream: #fcfbf8;
+  --color-mint: #dcfceb;
+  --color-sage: #f0ebff;
+  --color-forest: #22b573;
   --color-white: #ffffff;
-  --color-black: #202124;
-  --color-gray-50: #f8f9fa;
-  --color-gray-100: #f1f3f4;
-  --color-gray-200: #e8eaed;
-  --color-gray-300: #dadce0;
-  --color-gray-400: #9aa0a6;
-  --color-gray-500: #80868b;
-  --color-gray-600: #5f6368;
-  --color-gray-700: #3c4043;
-  --color-gray-800: #202124;
-  --color-gray-900: #202124;
+  --color-black: #18162b;
+  --color-gray-50: #f8f7fc;
+  --color-gray-100: #f1eff8;
+  --color-gray-200: #e7e4f2;
+  --color-gray-300: #d8d3e8;
+  --color-gray-400: #a49eb8;
+  --color-gray-500: #8b869e;
+  --color-gray-600: #5a566e;
+  --color-gray-700: #3d3952;
+  --color-gray-800: #252238;
+  --color-gray-900: #18162b;
 }
 
 @keyframes fadeInUp {
@@ -131,20 +140,26 @@ body {
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
 h3,
 h4,
 h5,
 h6 {
   font-family: var(--font-sans);
   color: var(--text-primary);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 ::selection {
-  background-color: rgba(200, 62, 107, 0.16);
-  color: #202124;
+  background-color: rgba(99, 68, 245, 0.16);
+  color: #18162b;
 }
 
 * {

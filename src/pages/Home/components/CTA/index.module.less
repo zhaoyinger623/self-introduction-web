@@ -43,11 +43,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 70% 60% at 50% 0%,
-    rgba(200, 62, 107, 0.08) 0%,
-    transparent 70%
-  );
+  background:
+    radial-gradient(ellipse 52% 65% at 15% 15%, rgba(255, 206, 174, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 55% 65% at 50% 0%, rgba(196, 178, 255, 0.36) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 65% at 88% 20%, rgba(173, 244, 218, 0.38) 0%, transparent 72%);
 }
 
 .content {
@@ -136,15 +135,15 @@
   gap: 0.5rem;
   padding: 0.76rem 1.6rem;
   border-radius: 9999px;
-  background: #c83e6b;
+  background: #18162b;
   color: #ffffff;
   font-size: 0.86rem;
   font-weight: 600;
-  box-shadow: 0 8px 24px -8px rgba(200, 62, 107, 0.45);
+  box-shadow: 0 10px 24px -8px rgba(24, 22, 43, 0.38);
   transition: background-color 0.22s var(--ease-silky);
 
   &:hover {
-    background: #a82d56;
+    background: #6344f5;
     color: #ffffff;
   }
 }
@@ -181,7 +180,7 @@
 
   &:hover {
     background: #ffffff;
-    border-color: rgba(200, 62, 107, 0.3);
+    border-color: rgba(99, 68, 245, 0.3);
   }
 }
 
@@ -213,8 +212,8 @@
   border-radius: 999px;
   font-size: 0.68rem;
   font-weight: 600;
-  background: #fdf0f4;
-  color: #c83e6b;
+  background: #f2eeff;
+  color: #6344f5;
 }
 
 .copyIcon {

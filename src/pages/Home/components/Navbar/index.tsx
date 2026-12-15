@@ -6,7 +6,7 @@ import {
   useSpring,
   useMotionValueEvent,
 } from "framer-motion";
-import { Check, Copy, FileText, Menu, X } from "lucide-react";
+import { ArrowRight, Check, Copy, FileText, Menu, Sparkles, X } from "lucide-react";
 import styles from "./index.module.less";
 import { easeSilky, springSnappy } from "../../../../motion/config";
 
@@ -16,9 +16,9 @@ const EMAIL = "374270864@qq.com";
 const RESUME_URL = `${process.env.PUBLIC_URL || "/self-introduction-web/"}resume.html`;
 
 const NAV_ITEMS = [
+  { id: "experience", label: "成长履历" },
   { id: "portfolio", label: "代表作品" },
   { id: "ai-thinking", label: "AI 认知" },
-  { id: "experience", label: "履历" },
   { id: "first-90", label: "前 90 天" },
   { id: "skills", label: "技术栈" },
   { id: "desk", label: "桌面" },
@@ -124,7 +124,9 @@ const Navbar: React.FC = () => {
     >
       <div className={styles.inner}>
         <a href="#" className={styles.brand}>
-          赵莹玥
+          <Sparkles className={styles.brandSpark} strokeWidth={2.2} aria-hidden />
+          <span className={styles.brandText}>yingyue</span>
+          <span className={styles.brandCn}>赵莹玥</span>
         </a>
 
         <div className={styles.links}>
@@ -160,16 +162,100 @@ const Navbar: React.FC = () => {
             <span>简历</span>
           </a>
 
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
-            transition={springSnappy}
-            className={styles.cta}
-            onClick={handleContactClick}
-          >
-            联系我
-          </motion.button>
+          <div className={styles.contactWrap} ref={modalRef}>
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={springSnappy}
+              className={styles.cta}
+              onClick={handleContactClick}
+            >
+              <span>联系我</span>
+              <ArrowRight className={styles.ctaArrow} strokeWidth={2} aria-hidden />
+            </motion.button>
+
+            <AnimatePresence>
+              {showContact && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: -6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -4 }}
+                  transition={springSnappy}
+                  className={styles.modal}
+                >
+                  <button
+                    type="button"
+                    className={styles.closeBtn}
+                    onClick={handleClose}
+                    aria-label="关闭"
+                  >
+                    ×
+                  </button>
+                  <h3 className={styles.modalTitle}>联系方式</h3>
+                  <div className={styles.contactInfo}>
+                    <div className={styles.contactItem}>
+                      <span className={styles.contactLabel}>邮箱</span>
+                      <div className={styles.contactRow}>
+                        <span className={styles.contactValue}>{EMAIL}</span>
+                        <button
+                          type="button"
+                          className={`${styles.copyBtn} ${copied === "email" ? styles.copyBtnDone : ""}`}
+                          onClick={() => handleCopy("email", EMAIL)}
+                          aria-label={copied === "email" ? "已复制邮箱" : "复制邮箱"}
+                          title={copied === "email" ? "已复制" : "复制"}
+                        >
+                          {copied === "email" ? (
+                            <Check className={styles.copyIcon} strokeWidth={2.4} />
+                          ) : (
+                            <Copy className={styles.copyIcon} strokeWidth={2} />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                    <div className={styles.contactItem}>
+                      <span className={styles.contactLabel}>电话</span>
+                      <div className={styles.contactRow}>
+                        <span className={styles.contactValue}>{PHONE}</span>
+                        <button
+                          type="button"
+                          className={`${styles.copyBtn} ${copied === "phone" ? styles.copyBtnDone : ""}`}
+                          onClick={() => handleCopy("phone", PHONE)}
+                          aria-label={copied === "phone" ? "已复制电话" : "复制电话"}
+                          title={copied === "phone" ? "已复制" : "复制"}
+                        >
+                          {copied === "phone" ? (
+                            <Check className={styles.copyIcon} strokeWidth={2.4} />
+                          ) : (
+                            <Copy className={styles.copyIcon} strokeWidth={2} />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                    <div className={styles.contactItem}>
+                      <span className={styles.contactLabel}>微信</span>
+                      <div className={styles.contactRow}>
+                        <span className={styles.contactValue}>{WECHAT}</span>
+                        <button
+                          type="button"
+                          className={`${styles.copyBtn} ${copied === "wechat" ? styles.copyBtnDone : ""}`}
+                          onClick={() => handleCopy("wechat", WECHAT)}
+                          aria-label={copied === "wechat" ? "已复制微信" : "复制微信"}
+                          title={copied === "wechat" ? "已复制" : "复制"}
+                        >
+                          {copied === "wechat" ? (
+                            <Check className={styles.copyIcon} strokeWidth={2.4} />
+                          ) : (
+                            <Copy className={styles.copyIcon} strokeWidth={2} />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <button
             type="button"
@@ -227,100 +313,6 @@ const Navbar: React.FC = () => {
                 <FileText className={styles.resumeIcon} strokeWidth={2} aria-hidden />
                 <span>在线查看完整简历</span>
               </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {showContact && (
-          <motion.div
-            ref={modalRef}
-            initial={{ opacity: 0, scale: 0.94, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -6 }}
-            transition={springSnappy}
-            className={styles.modal}
-          >
-            <button
-              type="button"
-              className={styles.closeBtn}
-              onClick={handleClose}
-              aria-label="关闭"
-            >
-              ×
-            </button>
-            <h3 className={styles.modalTitle}>联系方式</h3>
-            <div className={styles.contactInfo}>
-              <div className={styles.contactItem}>
-                <span className={styles.contactLabel}>邮箱</span>
-                <div className={styles.contactRow}>
-                  <span className={styles.contactValue}>{EMAIL}</span>
-                  <button
-                    type="button"
-                    className={styles.copyBtn}
-                    onClick={() => handleCopy("email", EMAIL)}
-                  >
-                    {copied === "email" ? (
-                      <>
-                        <Check className={styles.copyIcon} strokeWidth={2.4} />
-                        已复制
-                      </>
-                    ) : (
-                      <>
-                        <Copy className={styles.copyIcon} strokeWidth={2} />
-                        复制
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-              <div className={styles.contactItem}>
-                <span className={styles.contactLabel}>电话</span>
-                <div className={styles.contactRow}>
-                  <span className={styles.contactValue}>{PHONE}</span>
-                  <button
-                    type="button"
-                    className={styles.copyBtn}
-                    onClick={() => handleCopy("phone", PHONE)}
-                  >
-                    {copied === "phone" ? (
-                      <>
-                        <Check className={styles.copyIcon} strokeWidth={2.4} />
-                        已复制
-                      </>
-                    ) : (
-                      <>
-                        <Copy className={styles.copyIcon} strokeWidth={2} />
-                        复制
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-              <div className={styles.contactItem}>
-                <span className={styles.contactLabel}>微信</span>
-                <div className={styles.contactRow}>
-                  <span className={styles.contactValue}>{WECHAT}</span>
-                  <button
-                    type="button"
-                    className={styles.copyBtn}
-                    onClick={() => handleCopy("wechat", WECHAT)}
-                  >
-                    {copied === "wechat" ? (
-                      <>
-                        <Check className={styles.copyIcon} strokeWidth={2.4} />
-                        已复制
-                      </>
-                    ) : (
-                      <>
-                        <Copy className={styles.copyIcon} strokeWidth={2} />
-                        复制
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
             </div>
           </motion.div>
         )}

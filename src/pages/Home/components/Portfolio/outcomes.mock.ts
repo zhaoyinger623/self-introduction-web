@@ -22,7 +22,7 @@ export const portfolioOutcomesIntro = {
   eyebrow: "Selected Work · Proof of Impact",
   titleLine1: "代表作品与架构落地，",
   titleAccent: "结果可量化、过程可复盘",
-  lead: "精选 2023–2026 年主导或核心负责的 4 个代表性项目：覆盖非递归 AI 知识引擎、50+ 多智能体投研平台、HR 工作台 0→1 与 500+ 应用级低代码平台。",
+  lead: "精选 2023–2026 年主导或核心负责的 4 个代表性项目：覆盖非递归 AI 知识引擎、20+ 多智能体投研平台、HR 工作台 0→1 与 500+ 应用级低代码平台。",
 };
 
 export const projectOutcomes: ProjectOutcome[] = [
@@ -59,7 +59,7 @@ export const projectOutcomes: ProjectOutcome[] = [
     phase: "多 Agent 投研平台 · 0→1",
     timeline: "2025.08 – 至今",
     highlights: [
-      "50+ 垂直投研 Agent 编排",
+      "20+ 垂直投研 Agent 编排",
       "40+ 页面与治理中心",
       "PC + iOS 100% 按期交付",
     ],
@@ -69,18 +69,18 @@ export const projectOutcomes: ProjectOutcome[] = [
     myRole: "产品负责人 / AI 架构与前端统筹",
     actions: [
       "主导澄清模糊需求、拍板大模型决策范式（意图识别分流 + 主/质疑 Agent 编排）并输出原型与 UI 设计，敏捷分工控期，实现 PC + iOS 双端 100% 按期交付。",
-      "基于 Python/FastAPI + LangChain/Agno 构建可观测调度运行时：落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级及 MCP Server，支撑 50+ 垂直投研 Agent 稳定编排。",
+      "基于 Python/FastAPI + LangChain/Agno 构建可观测调度运行时：落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级及 MCP Server，支撑 20+ 垂直投研 Agent 稳定编排。",
       "统筹 React 18 + TS + Rsbuild + ECharts/ReactFlow 交付 40+ 页面全栈工作台与 Agent 治理中心，建立轨迹观测体系与单测 / Playwright 回归保障。",
     ],
     outcome:
-      "推动零 AI 经验团队 100% 按期完成 PC + iOS 双端上线；稳定运行 50+ 垂直投研 Agent 与 40+ 页面治理工作台，实现跨业务复用。",
+      "推动零 AI 经验团队 100% 按期完成 PC + iOS 双端上线；稳定运行 20+ 垂直投研 Agent 与 40+ 页面治理工作台，实现跨业务复用。",
     ownership:
       "我拍板大模型编排范式、任务状态机与双端交付节奏；亲自输出原型/UI 与核心前端治理工作台架构；统筹后端、iOS 与业务团队协同落地。",
     tradeoff:
       "在“自动化速度 vs. 长链路稳定性”冲突下，优先落地节点级超时断点、多模型路由降级与 SSE 过程可观测，把不确定性收敛到可控边界内。",
     reusability:
       "沉淀可观测 Agent 运行时、SSE 事件规范、ReactFlow 编排治理台与 MCP Server 能力，支持快速复制到其他分析型业务场景。",
-    outcomeTags: ["50+ Agents", "FastAPI/Agno", "SSE 可观测", "PC+iOS"],
+    outcomeTags: ["20+ Agents", "FastAPI/Agno", "SSE 可观测", "PC+iOS"],
   },
   {
     projectId: "hr-workbench",
@@ -128,7 +128,7 @@ export const projectOutcomes: ProjectOutcome[] = [
       "编写搭建指引与案例模板并跨团队宣讲推广，推动业务团队从“提需求排期”转向“自主可视化搭建”。",
     ],
     outcome:
-      "平台稳定运行至今，累计搭建 500+ 应用与 1600+ 页面，单页开发耗时由天级缩至小时级，保守估计节约约 400w 人力成本。",
+      "平台稳定运行至今，赋能业务用户累计自助搭建 500+ 应用与 1600+ 页面，单页开发耗时由天级缩至小时级，保守估计节约约 400w 人力成本。",
     ownership:
       "独立提出架构方案并完成核心技术验证与前端落地，主导模板体系建设与跨团队推广赋能。",
     tradeoff:
@@ -148,7 +148,7 @@ export const eraNarrative = {
     },
     {
       label: "AI-Native 与多 Agent 负责人阶段（2025–至今）",
-      body: "晋升为 AI 产品负责人，以全栈 + 产品双视角带队从 0 落地 50+ 垂直 Agent 投研平台与非递归 AI 知识引擎，深度实践 MCP、SSE 可观测与 AI 研发提效。",
+      body: "晋升为 AI 产品负责人，以全栈 + 产品双视角带队从 0 落地 20+ 垂直 Agent 投研平台与非递归 AI 知识引擎，深度实践 MCP、SSE 可观测与 AI 研发提效。",
     },
   ],
 };

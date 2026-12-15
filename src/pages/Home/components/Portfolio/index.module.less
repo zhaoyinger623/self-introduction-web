@@ -57,52 +57,165 @@
   height: auto;
 }
 
-/* 阶段叙事（独立一条，在合并卡片上方） */
+/* Claude / Anthropic 风格暖纸杂志跨页（无 PPT 感，克制温暖） */
 .eraWrap {
-  margin-bottom: 2.75rem;
+  margin-bottom: 3.25rem;
 }
 
-.eraBlock {
-  padding: 1.5rem 1.5rem;
-  border-radius: 1.15rem;
-  background: #ffffff;
-  border: 1px solid rgba(20, 20, 19, 0.08);
-  box-shadow: 0 2px 10px rgba(20, 20, 19, 0.03);
-}
-
-.eraTitle {
-  margin: 0 0 1.1rem;
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: #141413;
-}
-
-.eraRow {
+.claudeSpread {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
+  gap: 2rem;
+  padding: 2rem 1.75rem;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse 52% 80% at 8% 12%, rgba(255, 222, 200, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 80% at 92% 18%, rgba(214, 202, 255, 0.38) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 70% at 62% 95%, rgba(198, 245, 224, 0.34) 0%, transparent 72%),
+    #ffffff;
+  border: 1px solid rgba(99, 68, 245, 0.1);
+  box-shadow:
+    0 2px 10px rgba(24, 22, 43, 0.025),
+    0 18px 44px -26px rgba(99, 68, 245, 0.14);
 
-@media (min-width: 720px) {
-  .eraRow {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+  @media (min-width: 860px) {
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+    gap: 3.5rem;
+    padding: 2.6rem 3rem;
+    align-items: center;
   }
 }
 
-.eraItemLabel {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--accent-pine);
+.claudeNav {
+  display: flex;
+  flex-direction: column;
 }
 
-.eraItemBody {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.65;
-  color: #5c5b57;
+.claudeEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #6344f5;
+  margin-bottom: 1.1rem;
+}
+
+.claudeChapters {
+  display: flex;
+  flex-direction: column;
+}
+
+.claudeChapter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(24, 22, 43, 0.08);
+  color: #8b869e;
+  transition: color 0.24s var(--ease-silky);
+
+  &:last-child {
+    border-bottom: 1px solid rgba(24, 22, 43, 0.08);
+  }
+
+  &:hover {
+    color: #18162b;
+  }
+}
+
+.claudeChapterActive {
+  color: #18162b;
+
+  .claudeChapterIdx {
+    color: #6344f5;
+  }
+
+  .claudeChapterRole {
+    color: #18162b;
+  }
+
+  .claudeChapterPeriod {
+    color: #5a566e;
+  }
+}
+
+.claudeChapterIdx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b4aec9;
+  transition: color 0.24s ease;
+}
+
+.claudeChapterBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.claudeChapterRole {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  transition: color 0.24s ease;
+}
+
+.claudeChapterPeriod {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  color: #9e98b5;
+}
+
+.claudeStage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.claudeArtWrap {
+  width: 100%;
+  max-width: 24rem;
+}
+
+.claudeSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.claudeNarrative {
+  max-width: 36rem;
+}
+
+.claudeQuote {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.15vw, 1.65rem);
+  line-height: 1.4;
+  font-weight: 500;
+  color: #18162b;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.claudeBody {
+  margin: 0 0 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.78;
+  color: #534e69;
+}
+
+.claudeMeta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #8b869e;
 }
 
 .phaseLine {
@@ -125,9 +238,9 @@
 .highlightTag {
   font-size: 0.71rem;
   font-weight: 500;
-  color: #c83e6b;
-  background: #fdf0f4;
-  border: 1px solid rgba(200, 62, 107, 0.2);
+  color: #6344f5;
+  background: #f2eeff;
+  border: 1px solid rgba(99, 68, 245, 0.2);
   border-radius: 999px;
   padding: 0.22rem 0.6rem;
 }
@@ -164,9 +277,9 @@
 }
 
 .featuredCat {
-  background: #c83e6b !important;
+  background: #6344f5 !important;
   color: #ffffff !important;
-  border-color: #c83e6b !important;
+  border-color: #6344f5 !important;
 }
 
 .archFlow {
@@ -236,9 +349,9 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: #c83e6b;
-  background: #fdf0f4;
-  border: 1px solid rgba(200, 62, 107, 0.2);
+  color: #6344f5;
+  background: #f2eeff;
+  border: 1px solid rgba(99, 68, 245, 0.2);
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
 }
@@ -327,9 +440,9 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: #c83e6b;
-  background: #fdf0f4;
-  border: 1px solid rgba(200, 62, 107, 0.2);
+  color: #6344f5;
+  background: #f2eeff;
+  border: 1px solid rgba(99, 68, 245, 0.2);
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
 }

@@ -42,7 +42,7 @@ export const aiPrinciples: AIPrinciple[] = [
     subtitle: "把概率性的推理包裹在确定性工程之中",
     insight:
       "复杂长链路投研天然面临超时、波动与黑盒痛点。基于 Python/FastAPI + LangChain/Agno 构建可观测调度引擎，落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级，让每一步推理与工具调用可审计、可恢复。",
-    practice: "已落地于 Alpha Insight 多 Agent 投研系统（50+ 垂直 Agent 稳定编排）",
+    practice: "已落地于 Alpha Insight 多 Agent 投研系统（20+ 垂直 Agent 稳定编排）",
   },
   {
     id: "mcp-and-ai-delivery",

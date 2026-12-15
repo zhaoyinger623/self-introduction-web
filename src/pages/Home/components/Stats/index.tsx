@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { Compass, Cpu, Layers, ShieldCheck, TrendingUp } from "lucide-react";
 import {
   fadeUpItem,
   staggerContainerTight,
@@ -8,6 +9,9 @@ import {
 import styles from "./index.module.less";
 
 type StatItem = {
+  index: string;
+  tone: "peach" | "lavender" | "mint" | "sky" | "rose";
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   value: string;
   label: string;
   desc: string;
@@ -16,50 +20,76 @@ type StatItem = {
 
 const stats: StatItem[] = [
   {
-    value: "6 年",
+    index: "01",
+    tone: "peach",
+    icon: Compass,
+    value: "6年",
     label: "产研融合经验",
     desc: "喜马拉雅 · 招商银行",
     detail: (
       <>
-        6 年研发与产研融合实践，从前端开发成长为{" "}
-        <span className="stats-detail-hit">AI 产品负责人</span>
+        从 Web 前端成长为{" "}
+        <span className={styles.hit}>AI 产品负责人</span>
         ，兼具全栈架构、产品/UI 设计与团队管理能力。
       </>
     ),
   },
   {
-    value: "50+",
+    index: "02",
+    tone: "lavender",
+    icon: Cpu,
+    value: "20+",
     label: "垂直投研 Agent",
-    desc: "多智能体稳定编排与 MCP",
+    desc: "多智能体编排与 MCP",
     detail: (
       <>
-        从 0 到 1 主导 Alpha Insight 多 Agent 投研系统，稳定编排{" "}
-        <span className="stats-detail-hit">50+ 垂直 Agent</span>
-        ，配套 SSE 可观测、节点级断点与多模型容灾。
+        0→1 主导 Alpha Insight，稳定编排{" "}
+        <span className={styles.hit}>20+ 垂直 Agent</span>
+        ，配套 SSE 可观测、节点断点与多模型容灾。
       </>
     ),
   },
   {
-    value: "500+",
-    label: "低代码应用落地",
-    desc: "1600+ 页面 · 降本约 400w",
+    index: "03",
+    tone: "mint",
+    icon: Layers,
+    value: "6个",
+    label: "从 0 到 1 产品落地",
+    desc: "产品 · UI · 项目管理 · 产研交付",
     detail: (
       <>
-        主导飞块低代码平台重构并稳定运行至今，累计搭建{" "}
-        <span className="stats-detail-hit">500+ 应用与 1600+ 页面</span>
-        ，单页开发由天级缩至小时级，节约约 400w 成本。
+        主导完成 <span className={styles.hit}>6 个从 0 到 1 的产品</span>
+        ，打通产品设计、UI 设计、项目管理、产研分工到交付上线的完整闭环。
       </>
     ),
   },
   {
+    index: "04",
+    tone: "rose",
+    icon: TrendingUp,
+    value: "400w+",
+    label: "低代码平台降本",
+    desc: "0→1 建设 · 用户自助搭建 500+ 应用",
+    detail: (
+      <>
+        从 0 到 1 主导低代码平台建设，赋能业务用户自助搭建{" "}
+        <span className={styles.hit}>500+ 应用与 1600+ 页面</span>
+        ，为公司节省 400w+ 研发成本。
+      </>
+    ),
+  },
+  {
+    index: "05",
+    tone: "sky",
+    icon: ShieldCheck,
     value: "100%",
     label: "按期交付与带教",
-    desc: "校招生全部独立扛核心任务",
+    desc: "校招生全员独立扛核心任务",
     detail: (
       <>
         带领前端团队实现全项目{" "}
-        <span className="stats-detail-hit">100% 按期交付</span>
-        ，所带校招生 100% 独立承担中高难度任务，推动前端 + AI 研发提效落地。
+        <span className={styles.hit}>100% 按期交付</span>
+        ，推动前端 + AI 工程提效体系落地。
       </>
     ),
   },
@@ -76,18 +106,27 @@ const Stats: React.FC = () => {
           whileInView="visible"
           viewport={viewportSection}
         >
-          {stats.map((stat) => (
-            <motion.article
-              key={stat.label}
-              variants={fadeUpItem}
-              className={styles.card}
-            >
-              <div className={styles.value}>{stat.value}</div>
-              <div className={styles.label}>{stat.label}</div>
-              <div className={styles.desc}>{stat.desc}</div>
-              <p className={styles.detail}>{stat.detail}</p>
-            </motion.article>
-          ))}
+          {stats.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <motion.article
+                key={stat.label}
+                variants={fadeUpItem}
+                className={`${styles.card} ${styles[`tone_${stat.tone}`]}`}
+              >
+                <div className={styles.cardTop}>
+                  <span className={styles.iconCircle} aria-hidden>
+                    <Icon className={styles.iconSvg} strokeWidth={1.9} />
+                  </span>
+                  <span className={styles.indexNum}>{stat.index}</span>
+                </div>
+                <div className={styles.value}>{stat.value}</div>
+                <div className={styles.label}>{stat.label}</div>
+                <div className={styles.desc}>{stat.desc}</div>
+                <p className={styles.detail}>{stat.detail}</p>
+              </motion.article>
+            );
+          })}
         </motion.div>
       </div>
     </section>
