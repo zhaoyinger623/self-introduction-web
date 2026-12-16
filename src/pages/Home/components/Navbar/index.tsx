@@ -16,11 +16,11 @@ const EMAIL = "374270864@qq.com";
 const RESUME_URL = `${process.env.PUBLIC_URL || "/self-introduction-web/"}resume.html`;
 
 const NAV_ITEMS = [
+  { id: "skills", label: "技能" },
   { id: "experience", label: "成长履历" },
   { id: "portfolio", label: "代表作品" },
   { id: "ai-thinking", label: "AI 认知" },
   { id: "first-90", label: "前 90 天" },
-  { id: "skills", label: "技术栈" },
   { id: "desk", label: "桌面" },
 ] as const;
 

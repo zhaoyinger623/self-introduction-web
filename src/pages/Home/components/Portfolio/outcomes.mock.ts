@@ -56,11 +56,11 @@ export const projectOutcomes: ProjectOutcome[] = [
   },
   {
     projectId: "value-invest",
-    phase: "多 Agent 投研平台 · 0→1",
-    timeline: "2025.08 – 至今",
+    phase: "多 Agent 投研平台 · v1.0 → v2.0",
+    timeline: "2025 年底 1.0 → 2026 年中旬 2.0",
     highlights: [
+      "v1.0 → v2.0 完整演进",
       "20+ 垂直投研 Agent 编排",
-      "40+ 页面与治理中心",
       "PC + iOS 100% 按期交付",
     ],
     goal: "在需求模糊且团队零 AI 经验背景下，从 0 到 1 搭建覆盖美/港/A 股的多智能体投研与价值投资系统，实现复杂分析可规划、可观测、可复盘。",
@@ -70,7 +70,7 @@ export const projectOutcomes: ProjectOutcome[] = [
     actions: [
       "主导澄清模糊需求、拍板大模型决策范式（意图识别分流 + 主/质疑 Agent 编排）并输出原型与 UI 设计，敏捷分工控期，实现 PC + iOS 双端 100% 按期交付。",
       "基于 Python/FastAPI + LangChain/Agno 构建可观测调度运行时：落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级及 MCP Server，支撑 20+ 垂直投研 Agent 稳定编排。",
-      "统筹 React 18 + TS + Rsbuild + ECharts/ReactFlow 交付 40+ 页面全栈工作台与 Agent 治理中心，建立轨迹观测体系与单测 / Playwright 回归保障。",
+      "统筹 React 18 + TS + Rsbuild + ECharts/ReactFlow 交付 40+ 页面全栈工作台与 Agent 治理中心，建立轨迹观测体系与单测回归保障。",
     ],
     outcome:
       "推动零 AI 经验团队 100% 按期完成 PC + iOS 双端上线；稳定运行 20+ 垂直投研 Agent 与 40+ 页面治理工作台，实现跨业务复用。",

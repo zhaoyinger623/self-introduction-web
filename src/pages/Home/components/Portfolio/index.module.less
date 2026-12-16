@@ -57,6 +57,390 @@
   height: auto;
 }
 
+/* —— Alpha Insight 1.0 → 2.0 卡片演进轨 —— */
+.evolutionTrack {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+  margin-top: 0.1rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
+}
+
+.evolutionUnit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.evolutionCard {
+  flex: 1;
+  min-width: 0;
+  padding: 0.58rem 0.72rem;
+  border-radius: 0.75rem;
+  background: #faf9f6;
+  border: 1px solid rgba(24, 22, 43, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.evolutionCardCurrent {
+  background: linear-gradient(135deg, rgba(242, 238, 255, 0.75) 0%, #ffffff 100%);
+  border-color: rgba(99, 68, 245, 0.24);
+}
+
+.evolutionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.evolutionVer {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #b45d2a;
+  background: rgba(230, 138, 92, 0.14);
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+}
+
+.evolutionVerCurrent {
+  color: #6344f5;
+  background: rgba(99, 68, 245, 0.13);
+}
+
+.evolutionTime {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #7c7694;
+}
+
+.evolutionTitle {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.3;
+}
+
+.evolutionSummary {
+  font-size: 0.69rem;
+  line-height: 1.4;
+  color: #5c5b57;
+}
+
+.evolutionArrow {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #9e98b5;
+  text-align: center;
+
+  @media (max-width: 640px) {
+    transform: rotate(90deg);
+  }
+}
+
+/* —— Alpha Insight 1.0 → 2.0 多视图交互展台 —— */
+.showcaseWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.showcaseEvolutionBar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
+}
+
+.showcaseEvoUnit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.showcaseEvoBtn {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.78rem;
+  border: 1px solid rgba(24, 22, 43, 0.1);
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(99, 68, 245, 0.34);
+    background: #faf9ff;
+  }
+}
+
+.showcaseEvoBtnActive {
+  border-color: #6344f5;
+  background: linear-gradient(135deg, rgba(242, 238, 255, 0.82) 0%, #ffffff 100%);
+  box-shadow: 0 0 0 2px rgba(99, 68, 245, 0.12);
+}
+
+.showcaseEvoTop {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.showcaseEvoBadge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.08rem 0.46rem;
+  border-radius: 999px;
+}
+
+.showcaseEvoBadgeV1 {
+  color: #b45d2a;
+  background: rgba(230, 138, 92, 0.16);
+}
+
+.showcaseEvoBadgeV2 {
+  color: #6344f5;
+  background: rgba(99, 68, 245, 0.14);
+}
+
+.showcaseEvoTime {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #534e69;
+}
+
+.showcaseEvoCount {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #8b869e;
+}
+
+.showcaseEvoTitle {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.3;
+}
+
+.showcaseEvoDesc {
+  font-size: 0.71rem;
+  color: #5c5b57;
+  line-height: 1.4;
+}
+
+.showcaseEvoArrow {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #9e98b5;
+  text-align: center;
+
+  @media (max-width: 640px) {
+    transform: rotate(90deg);
+  }
+}
+
+.showcaseVerPill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.showcaseVerPillV1 {
+  color: #b45d2a;
+  background: rgba(230, 138, 92, 0.14);
+  border: 1px solid rgba(230, 138, 92, 0.25);
+}
+
+.showcaseVerPillV2 {
+  color: #6344f5;
+  background: #f2eeff;
+  border: 1px solid rgba(99, 68, 245, 0.2);
+}
+
+.showcaseBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.showcaseMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.showcaseCounter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6344f5;
+  background: #f2eeff;
+  border: 1px solid rgba(99, 68, 245, 0.2);
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.showcaseLabel {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #18162b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.showcaseControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.showcaseNavBtn {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 20, 19, 0.1);
+  background: #ffffff;
+  color: #3d3c39;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(99, 68, 245, 0.35);
+    color: #6344f5;
+    background: #f7f5ff;
+  }
+}
+
+.showcaseStage {
+  width: 100%;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: #090c13;
+  border: 1px solid rgba(20, 20, 19, 0.1);
+  max-height: 540px;
+  overflow-y: auto;
+  line-height: 0;
+}
+
+.showcaseStageImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.showcaseCaption {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #5c5b57;
+}
+
+.showcaseThumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.showcaseThumb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.28rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(99, 68, 245, 0.32);
+    transform: translateY(-1px);
+  }
+}
+
+.showcaseThumbActive {
+  border-color: #6344f5;
+  background: #f6f3ff;
+  box-shadow: 0 0 0 2px rgba(99, 68, 245, 0.14);
+
+  .showcaseThumbLabel {
+    color: #6344f5;
+    font-weight: 600;
+  }
+}
+
+.showcaseThumbImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0.38rem;
+  background: #090c13;
+  display: block;
+}
+
+.showcaseThumbLabel {
+  font-size: 0.69rem;
+  line-height: 1.25;
+  color: #5c5b57;
+  padding: 0 0.18rem 0.08rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Claude / Anthropic 风格暖纸杂志跨页（无 PPT 感，克制温暖） */
 .eraWrap {
   margin-bottom: 3.25rem;

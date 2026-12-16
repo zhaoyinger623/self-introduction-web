@@ -4,7 +4,11 @@
   position: relative;
   padding: 5.5rem 1.5rem;
   background: var(--bg-canvas);
-  border-top: 1px solid rgba(20, 20, 19, 0.06);
+  border-top: 1px solid rgba(24, 22, 43, 0.06);
+
+  @media (min-width: 768px) {
+    padding: 5.5rem 2.25rem;
+  }
 }
 
 .container {
@@ -13,7 +17,7 @@
 
 .header {
   max-width: 44rem;
-  margin-bottom: 2.75rem;
+  margin-bottom: 2.25rem;
 }
 
 .eyebrow {
@@ -21,12 +25,12 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-pine);
-  margin-bottom: 0.9rem;
+  color: #6344f5;
+  margin-bottom: 0.8rem;
 }
 
 .eyebrowIcon {
@@ -35,282 +39,212 @@
 }
 
 .title {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-sans);
-  font-size: clamp(1.85rem, 3.5vw, 2.65rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: #141413;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.5vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #18162b;
 }
 
 .lead {
   margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.72;
+  font-size: 0.95rem;
+  line-height: 1.75;
   color: #5a566e;
 }
 
-/* 融合上方：Claude × Muse 风格角色演进跨页（与下方罗盘双向联动） */
-.claudeSpread {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding: 2rem 1.75rem;
-  margin-bottom: 1.65rem;
-  border-radius: 1.5rem;
+/* 统一单张柔光主画布 */
+.unifiedCanvas {
+  border-radius: 1.6rem;
+  padding: 1.5rem 1.35rem 1.85rem;
   background:
-    radial-gradient(ellipse 52% 80% at 8% 12%, rgba(255, 222, 200, 0.42) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 80% at 92% 18%, rgba(214, 202, 255, 0.38) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 70% at 62% 95%, rgba(198, 245, 224, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 12% 18%, rgba(255, 222, 200, 0.42) 0%, transparent 74%),
+    radial-gradient(ellipse 44% 50% at 50% 10%, rgba(201, 245, 225, 0.34) 0%, transparent 74%),
+    radial-gradient(ellipse 48% 55% at 88% 18%, rgba(214, 202, 255, 0.42) 0%, transparent 74%),
     #ffffff;
   border: 1px solid rgba(99, 68, 245, 0.1);
   box-shadow:
     0 2px 10px rgba(24, 22, 43, 0.025),
-    0 18px 44px -26px rgba(99, 68, 245, 0.14);
+    0 20px 48px -28px rgba(99, 68, 245, 0.16);
 
-  @media (min-width: 860px) {
-    grid-template-columns: 18.5rem minmax(0, 1fr);
-    gap: 3.5rem;
-    padding: 2.4rem 2.8rem;
-    align-items: center;
+  @media (min-width: 768px) {
+    padding: 2rem 2.5rem 2.35rem;
   }
 }
 
-.claudeNav {
+/* 顶部三段极简角色索引（编号+年份紧贴角色名，归属清晰） */
+.stageTabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  border-bottom: 1px solid rgba(24, 22, 43, 0.08);
+  margin-bottom: 1.25rem;
+
+  @media (min-width: 680px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+}
+
+.stageTab {
+  position: relative;
   display: flex;
   flex-direction: column;
-}
-
-.claudeEyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: #6344f5;
-  margin-bottom: 1rem;
-}
-
-.claudeChapters {
-  display: flex;
-  flex-direction: column;
-}
-
-.claudeChapter {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  width: 100%;
+  align-items: flex-start;
+  gap: 0.24rem;
+  padding: 0.45rem 0 0.95rem;
   text-align: left;
-  padding: 0.95rem 0;
-  border-top: 1px solid rgba(24, 22, 43, 0.08);
   color: #8b869e;
-  transition: color 0.24s var(--ease-silky);
-
-  &:last-child {
-    border-bottom: 1px solid rgba(24, 22, 43, 0.08);
-  }
+  transition: color 0.22s var(--ease-silky);
 
   &:hover {
     color: #18162b;
   }
 }
 
-.claudeChapterActive {
+.stageTabActive {
   color: #18162b;
-
-  .claudeChapterIdx {
-    color: #6344f5;
-  }
-
-  .claudeChapterRole {
-    color: #18162b;
-  }
-
-  .claudeChapterPeriod {
-    color: #5a566e;
-  }
 }
 
-.claudeChapterIdx {
+.stageTabTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stageTabIdx {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
   color: #b4aec9;
-  transition: color 0.24s ease;
+  transition: color 0.2s ease;
 }
 
-.claudeChapterBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.16rem;
-}
-
-.claudeChapterRole {
+.stageTabRole {
   font-family: var(--font-serif);
-  font-size: 1.32rem;
+  font-size: 1.24rem;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  transition: color 0.24s ease;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
-.claudeChapterPeriod {
+.stageTabPeriod {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  letter-spacing: 0.04em;
-  color: #9e98b5;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: #a49eb8;
 }
 
-.claudeStage {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.stageTabLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 999px;
 }
 
-.claudeArtWrap {
+/* 中央：半圆弧形有机时间罗盘 */
+.arcStage {
   width: 100%;
-  max-width: 24rem;
+  overflow-x: auto;
+  padding: 0.35rem 0 0.65rem;
 }
 
-.claudeSvg {
+.arcSvg {
   display: block;
   width: 100%;
+  min-width: 620px;
   height: auto;
   overflow: visible;
 }
 
-.claudeNarrative {
-  max-width: 36rem;
+.arcNode {
+  cursor: pointer;
+  outline: none;
+
+  circle:nth-of-type(2) {
+    transition:
+      r 0.18s var(--ease-silky),
+      stroke-width 0.18s ease,
+      fill 0.18s ease;
+  }
+
+  &:hover circle:nth-of-type(2) {
+    stroke-width: 2.6;
+  }
 }
 
-.claudeQuote {
-  margin: 0 0 0.8rem;
+/* 下半部：一体化叙事详情 */
+.detailSplit {
+  margin-top: 1.15rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid rgba(24, 22, 43, 0.08);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.8rem;
+
+  @media (min-width: 880px) {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 2.75rem;
+    align-items: start;
+  }
+}
+
+.quoteCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.quoteStageTag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+
+.quoteText {
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.15vw, 1.65rem);
-  line-height: 1.4;
+  font-size: clamp(1.32rem, 2.2vw, 1.68rem);
+  line-height: 1.42;
   font-weight: 500;
   color: #18162b;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.claudeBody {
-  margin: 0 0 1.05rem;
-  font-size: 0.9rem;
-  line-height: 1.78;
-  color: #534e69;
-}
-
-.claudeMeta {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: #8b869e;
-}
-
-.compassShell {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+.stepControls {
+  display: inline-flex;
   align-items: center;
-  padding: 1.75rem 1.35rem;
-  border-radius: 1.5rem;
-  background: #ffffff;
-  border: 1px solid rgba(20, 20, 19, 0.08);
-  box-shadow:
-    0 1px 2px rgba(20, 20, 19, 0.025),
-    0 16px 40px -18px rgba(20, 20, 19, 0.08);
-
-  @media (min-width: 960px) {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-    gap: 2.75rem;
-    padding: 2.5rem;
-  }
-}
-
-.dialStage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.35rem;
-}
-
-.dialWrap {
-  position: relative;
-  width: min(82vw, 22.5rem);
-  aspect-ratio: 1 / 1;
-}
-
-.dialSvg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-  filter: drop-shadow(0 10px 26px rgba(20, 20, 19, 0.05));
-}
-
-.dialNode {
-  cursor: pointer;
-  outline: none;
-
-  circle {
-    transition: stroke 0.2s ease, fill 0.2s ease;
-  }
-
-  &:hover circle:first-child {
-    stroke: var(--accent-pine);
-  }
-}
-
-.dialCenterReadout {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.dialYear {
-  font-family: var(--font-mono);
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #141413;
-  line-height: 1.1;
-}
-
-.dialPhase {
-  margin-top: 0.2rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--accent-pine);
-  letter-spacing: 0.04em;
-}
-
-.yearBar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
 .stepBtn {
   width: 2rem;
   height: 2rem;
-  border-radius: 999px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #faf9f6;
-  border: 1px solid rgba(20, 20, 19, 0.1);
-  color: #5c5b57;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(24, 22, 43, 0.12);
+  color: #4f4a66;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
 
   &:hover {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
+    border-color: #6344f5;
+    color: #6344f5;
+    background: #f2eeff;
   }
 }
 
@@ -319,180 +253,139 @@
   height: 0.95rem;
 }
 
-.yearPills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 0.22rem;
-  border-radius: 999px;
-  background: #f1f3f4;
-  border: 1px solid #e8eaed;
-}
-
-.yearPill {
-  padding: 0.28rem 0.62rem;
-  border-radius: 999px;
+.stepReadout {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #5c5b57;
-  transition: background-color 0.2s ease, color 0.2s ease;
-
-  &:hover {
-    color: #141413;
-  }
-}
-
-.yearPillActive {
-  background: #ffffff;
-  color: #141413;
+  font-size: 0.74rem;
   font-weight: 600;
-  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.08);
+  color: #6b6582;
+  letter-spacing: 0.04em;
 }
 
-/* —— 右侧详情卡 —— */
-.detailStage {
-  min-height: 21rem;
-  display: flex;
-  align-items: stretch;
-}
-
-.detailCard {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 1.65rem 1.6rem 1.5rem;
-  border-radius: 1.25rem;
-  background: #f8f9fa;
-  border: 1px solid #e8eaed;
-}
-
-.detailTop {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px solid rgba(20, 20, 19, 0.07);
-}
-
-.detailMeta {
+.milestoneCol {
   min-width: 0;
 }
 
-.detailIndex {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent-pine);
-  margin-bottom: 0.45rem;
-}
-
-.detailRole {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-sans);
-  font-size: 1.32rem;
-  font-weight: 600;
-  color: #141413;
-  letter-spacing: -0.02em;
-}
-
-.metaRow {
+.milestoneInner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.95rem;
 }
 
-.metaItem {
-  display: inline-flex;
+.milestoneHead {
+  display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: #5c5b57;
-  padding: 0.22rem 0.6rem;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid rgba(20, 20, 19, 0.08);
+  justify-content: space-between;
 }
 
-.metaIcon {
-  width: 0.8rem;
-  height: 0.8rem;
-  color: var(--accent-pine);
-  flex-shrink: 0;
+.orgRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
 }
 
-.orgLogoWrap {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.8rem;
+.logoFrame {
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 0.72rem;
   background: #ffffff;
-  border: 1px solid rgba(20, 20, 19, 0.08);
-  padding: 0.28rem;
+  border: 1px solid rgba(24, 22, 43, 0.08);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0.35rem;
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(24, 22, 43, 0.04);
 }
 
-.orgLogo {
+.logoImg {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 0.5rem;
+}
+
+.detailRole {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #18162b;
+  letter-spacing: -0.015em;
+}
+
+.orgMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.78rem;
+  color: #6b6582;
+}
+
+.orgItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.metaIcon {
+  width: 0.76rem;
+  height: 0.76rem;
+  color: #8b869e;
+}
+
+.orgSep {
+  color: #cbc6dc;
 }
 
 .detailSummary {
-  margin: 0 0 1.1rem;
-  font-size: 0.92rem;
+  margin: 0;
+  font-size: 0.89rem;
   line-height: 1.72;
-  color: #3d3c39;
+  color: #4f4a66;
+}
+
+.hitBold {
+  color: #18162b;
+  font-weight: 700;
 }
 
 .outcomeList {
-  margin: 0 0 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  margin: 0;
   padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.6rem;
+}
 
-  li {
-    position: relative;
-    padding-left: 1.15rem;
-    font-size: 0.86rem;
-    line-height: 1.65;
-    color: #5c5b57;
+.outcomeItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #36324a;
+}
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0.15rem;
-      top: 0.56rem;
-      width: 0.36rem;
-      height: 0.36rem;
-      border-radius: 999px;
-      background: var(--accent-pine);
-    }
-  }
+.outcomeDot {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  margin-top: 0.56rem;
+  flex-shrink: 0;
 }
 
 .badgeRow {
-  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+  padding-top: 0.2rem;
 }
 
 .badge {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #6344f5;
-  background: #f2eeff;
-  border: 1px solid rgba(99, 68, 245, 0.2);
   padding: 0.24rem 0.65rem;
-  border-radius: 999px;
+  border-radius: 0.5rem;
+  color: #5535e8;
+  background: rgba(99, 68, 245, 0.08);
+  border: 1px solid rgba(99, 68, 245, 0.14);
 }

@@ -19,11 +19,11 @@ const Home: React.FC = () => {
       <Navbar />
       <Hero />
       <Stats />
+      <Skills />
       <Experience />
       <Portfolio />
       <AIThinking />
       <First90Days illustrationSrc={illusRoadmap} />
-      <Skills />
       <TeamLeadership />
       <TactileDesk />
       <CTA />
