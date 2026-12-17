@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cpu, Eye, GitBranch, Layers, Radar, Sparkles } from "lucide-react";
+import { Compass, Cpu, Eye, Flame, Radar, Sparkles } from "lucide-react";
 import styles from "./index.module.less";
 import {
   aiPrinciples,
@@ -18,7 +18,7 @@ import {
   viewportSection,
 } from "../../../../motion/config";
 
-const principleIcons = [GitBranch, Eye, Layers] as const;
+const principleIcons = [Compass, Eye, Flame] as const;
 
 const AIThinking: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<RadarCategory>("all");

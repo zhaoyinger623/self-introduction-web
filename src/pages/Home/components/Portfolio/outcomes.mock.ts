@@ -22,7 +22,7 @@ export const portfolioOutcomesIntro = {
   eyebrow: "Selected Work · Proof of Impact",
   titleLine1: "代表作品与架构落地，",
   titleAccent: "结果可量化、过程可复盘",
-  lead: "精选 2023–2026 年主导或核心负责的 4 个代表性项目：覆盖非递归 AI 知识引擎、20+ 多智能体投研平台、HR 工作台 0→1 与 500+ 应用级低代码平台。",
+  lead: "精选 2023–2026 年主导或核心负责的 4 个代表性项目：覆盖 20+ 多智能体投研平台、LLM Wiki AI 知识引擎、HR 工作台 0→1 与飞块 1.0 × 2.0 企业级低代码平台。",
 };
 
 export const projectOutcomes: ProjectOutcome[] = [

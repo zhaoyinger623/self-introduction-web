@@ -29,6 +29,33 @@
   color: var(--accent-pine);
 }
 
+.introLeadWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+
+  @media (max-width: 860px) {
+    align-items: flex-start;
+  }
+}
+
+.desensitizeNote {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #8b869e;
+
+  svg {
+    color: #6344f5;
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+}
+
 .modalTitle {
   margin: 0;
 }
@@ -2269,4 +2296,608 @@ h4.modalCaseCardTitle {
   font-size: 0.74rem;
   color: #6344f5;
   line-height: 1.55;
+}
+
+
+/* ==========================================================================
+   横向手风琴画卷（Expanding Studio Accordion · 固定高度 · 零滚动条跳动）
+   ========================================================================== */
+.accordionDeck {
+  display: flex;
+  gap: 0.9rem;
+  height: 600px;
+  width: 100%;
+
+  @media (max-width: 960px) {
+    flex-direction: column;
+    height: auto;
+    gap: 0.85rem;
+  }
+}
+
+.accordionLeaf {
+  position: relative;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(24, 22, 43, 0.08);
+  transition:
+    flex 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.32s ease,
+    box-shadow 0.32s ease;
+
+  @media (max-width: 960px) {
+    flex: none !important;
+  }
+}
+
+.accordionLeafActive {
+  flex: 4.8 1 0%;
+  background: #ffffff;
+  border-color: rgba(99, 68, 245, 0.18);
+  box-shadow:
+    0 2px 12px rgba(24, 22, 43, 0.03),
+    0 20px 44px -28px rgba(99, 68, 245, 0.16);
+  cursor: default;
+}
+
+.accordionLeafSpine {
+  flex: 1 1 0%;
+  min-width: 9.25rem;
+  background: var(--leaf-tint, #f7f6fb);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--leaf-accent, #6344f5);
+    box-shadow: 0 12px 28px -20px rgba(24, 22, 43, 0.22);
+
+    .spineArrow {
+      transform: translate(2px, -2px);
+      color: var(--leaf-accent, #6344f5);
+    }
+
+    .spineTitle {
+      color: #18162b;
+    }
+  }
+
+  @media (max-width: 960px) {
+    min-width: 0;
+  }
+}
+
+/* —— 收拢态：高级杂志竖排书脊 —— */
+.spineView {
+  position: absolute;
+  inset: 0;
+  padding: 1.6rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 1;
+  transition: opacity 0.22s ease 0.16s;
+  pointer-events: auto;
+
+  .accordionLeafActive & {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+
+  @media (max-width: 960px) {
+    position: relative;
+    flex-direction: row;
+    padding: 1.1rem 1.25rem;
+    gap: 1rem;
+
+    .accordionLeafActive & {
+      display: none;
+    }
+  }
+}
+
+.spineTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  @media (max-width: 960px) {
+    flex-direction: row;
+    gap: 0.55rem;
+  }
+}
+
+.spineNum {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--leaf-accent, #6344f5);
+}
+
+.spineYear {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #7c7694;
+}
+
+.spineTitle {
+  margin: 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #2f2b42;
+  line-height: 1.3;
+  transition: color 0.22s ease;
+
+  @media (max-width: 960px) {
+    writing-mode: horizontal-tb;
+    letter-spacing: -0.01em;
+    font-size: 1.05rem;
+    flex: 1;
+  }
+}
+
+.spineBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+
+  @media (max-width: 960px) {
+    flex-direction: row;
+    gap: 0.55rem;
+  }
+}
+
+.spineMetric {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #534e69;
+  text-align: center;
+  line-height: 1.4;
+  max-width: 7.5rem;
+
+  @media (max-width: 960px) {
+    max-width: none;
+  }
+}
+
+.spineArrow {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(24, 22, 43, 0.08);
+  color: #534e69;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+/* —— 展开态：固定排版画卷内容（防推开时文字抖动） —— */
+.leafContent {
+  position: absolute;
+  inset: 0;
+  padding: 1.65rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 40rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  box-sizing: border-box;
+
+  .accordionLeafActive & {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.34s ease 0.2s;
+  }
+
+  @media (max-width: 960px) {
+    position: relative;
+    min-width: 0;
+    padding: 1.25rem 1.15rem;
+    display: none;
+
+    .accordionLeafActive & {
+      display: flex;
+    }
+  }
+}
+
+.leafHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.leafHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.leafMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #7c7694;
+  flex-wrap: wrap;
+}
+
+.leafNum {
+  font-weight: 700;
+  color: var(--leaf-accent, #6344f5);
+}
+
+.leafTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.leafGalleryTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.leafGalleryTab {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 22, 43, 0.1);
+  background: #ffffff;
+  color: #534e69;
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--leaf-accent, #6344f5);
+    color: var(--leaf-accent, #6344f5);
+  }
+}
+
+.leafGalleryTabActive {
+  background: var(--leaf-tint, #f2eeff);
+  border-color: var(--leaf-accent, #6344f5);
+  color: var(--leaf-accent, #6344f5);
+  font-weight: 600;
+}
+
+.leafVisual {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  /* 让飞块低代码架构蓝图在画卷中部舒展适配 */
+  .archCanvasLight {
+    min-height: 0;
+    height: 100%;
+    padding: 1.15rem 1.25rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(24, 22, 43, 0.08);
+  }
+
+  @media (max-width: 960px) {
+    flex: none;
+    height: 240px;
+  }
+}
+
+.leafImgFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(24, 22, 43, 0.08);
+  background: #f8f7fb;
+  cursor: zoom-in;
+}
+
+.leafImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.leafZoomPill {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(24, 22, 43, 0.74);
+  color: #ffffff;
+  font-size: 0.7rem;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+}
+
+/* —— 展开态底部 3 列极简破局（零多余盒子） —— */
+.leafInsights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(24, 22, 43, 0.08);
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.leafInsightItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
+}
+
+.leafInsightHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.42rem;
+}
+
+.leafInsightIdx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--leaf-accent, #6344f5);
+  flex-shrink: 0;
+}
+
+.leafInsightTitle {
+  margin: 0;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.35;
+}
+
+.leafInsightText {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.56;
+  color: #534e69;
+}
+
+
+/* ==========================================================================
+   方案 3 · Apple 官网式吸顶叠卡（Sticky Stacking Showcase · 零点击打断）
+   ========================================================================== */
+.stickyStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-bottom: 1.5rem;
+}
+
+.stickySlot {
+  position: sticky;
+  top: var(--stack-top, 5.2rem);
+  z-index: var(--stack-z, 1);
+
+  @media (max-width: 900px) {
+    position: static;
+  }
+}
+
+.stickyCard {
+  transform-origin: top center;
+  padding: 2rem 2.25rem;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse 46% 65% at 100% 0%, var(--leaf-tint, rgba(242, 238, 255, 0.5)) 0%, transparent 72%),
+    #ffffff;
+  border: 1px solid rgba(24, 22, 43, 0.09);
+  box-shadow:
+    0 2px 10px rgba(24, 22, 43, 0.03),
+    0 24px 48px -28px rgba(24, 22, 43, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+  will-change: transform;
+
+  @media (max-width: 768px) {
+    padding: 1.35rem 1.15rem;
+    border-radius: 1.15rem;
+    gap: 1.1rem;
+  }
+}
+
+.stickyCardHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.stickyHeadLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
+}
+
+.stickyMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #7c7694;
+  flex-wrap: wrap;
+}
+
+.stickyNum {
+  font-weight: 700;
+  color: var(--leaf-accent, #6344f5);
+}
+
+.stickyTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2vw, 1.68rem);
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.stickyHeadRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stickyHighlight {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--leaf-accent, #6344f5);
+}
+
+.stickyBody {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+
+  @media (max-width: 920px) {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+}
+
+.stickyVisual {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  .archCanvasLight {
+    min-height: 20rem;
+    height: 100%;
+    padding: 1.4rem 1.45rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(24, 22, 43, 0.08);
+  }
+}
+
+.stickyImgFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(24, 22, 43, 0.08);
+  background: #f8f7fb;
+  cursor: zoom-in;
+  flex: 1;
+}
+
+.stickyImg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.stickyNarrative {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.stickyDesc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: #534e69;
+}
+
+.stickyPoints {
+  display: flex;
+  flex-direction: column;
+}
+
+.stickyPoint {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.72rem 0;
+  border-top: 1px solid rgba(24, 22, 43, 0.07);
+  align-items: baseline;
+}
+
+.stickyPointIdx {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--leaf-accent, #6344f5);
+}
+
+.stickyPointBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.stickyPointTitle {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.35;
+}
+
+.stickyPointText {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.58;
+  color: #534e69;
+}
+
+.stickyFooter {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(24, 22, 43, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--leaf-accent, #6344f5);
+  line-height: 1.5;
 }

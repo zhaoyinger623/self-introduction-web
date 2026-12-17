@@ -20,38 +20,41 @@ export type AIRadarItem = {
 };
 
 export const aiThinkingIntro = {
-  eyebrow: "AI Thinking & Frontier Radar",
-  title: "我对 AI 的理解，与持续追踪的前沿动向",
-  lead: "不只把 AI 当作提效工具，而是从产品定义、Agent 架构到前端交互重新思考软件形态——持续跟踪行业最新范式演进，并在真实业务中验证落地边界。",
+  eyebrow: "AI Thinking · Judgment & Taste",
+  title: "我对 AI 的理解：判断力与品味，才是核心壁垒",
+  lead: "大模型让写代码、画原型、做总结的成本一降再降。真正拉开差距的，不再是谁接了最新的模型，而是看清什么值得做的判断力，以及把产品打磨到让人愿意用下去的品味。",
 };
 
 export const aiPrinciples: AIPrinciple[] = [
   {
-    id: "non-recursive-memory",
+    id: "ai-judgment",
     index: "01",
-    title: "非递归记忆与抗模型坍塌",
-    subtitle: "解决 AI 知识库“易腐烂”的根本机制",
+    title: "判断力：划清“确定”与“自由”的边界",
+    subtitle: "好的 AI 产品不是全自动黑盒，而是边界清晰的协作",
     insight:
-      "无约束的 AI 摘要回流会导致幻觉累积与知识失真。通过「Raw Vault → 情景账本 → 人机隔离语义层 → 元简报」四层非递归记忆，配合半星异常门控与 Git 双栏 Diff 复核，在保证 0 递归污染的同时大幅降低人工评审疲劳。",
-    practice: "已落地于 Alaya 团队外部大脑与 AI 投研知识引擎（配套 58 套自动化测试）",
+      "大模型越来越强，一味追捧通用拆解反而容易做出同质化套壳。真正考验判断力的，是看清哪些核心主干必须用确定性流程守住底线，哪些节点留给 AI 自由发挥——既不跑偏，又能放大人的决策视野。",
+    practice:
+      "Alpha Insight 2.0：用固定审查流（DAG）锁住投资主干，节点内嵌 AI 自主推理，每一步清晰可追溯",
   },
   {
-    id: "observable-runtime",
+    id: "ai-taste",
     index: "02",
-    title: "可观测多 Agent 运行时与容灾",
-    subtitle: "把概率性的推理包裹在确定性工程之中",
+    title: "品味：拒绝“聊天框懒政”，为真实场景做减法",
+    subtitle: "模型能力决定下限，产品品味决定用户愿不愿意留下来",
     insight:
-      "复杂长链路投研天然面临超时、波动与黑盒痛点。基于 Python/FastAPI + LangChain/Agno 构建可观测调度引擎，落地 SSE 流式进度、节点级超时断点、多模型路由与搜索自动降级，让每一步推理与工具调用可审计、可恢复。",
-    practice: "已落地于 Alpha Insight 多 Agent 投研系统（20+ 垂直 Agent 稳定编排）",
+      "把所有能力都塞进聊天框，让用户在满屏文字里自己找重点，其实是偷懒的设计。我对 AI 产品的挑剔在于克制与直觉：该用全景图表一眼看懂的，绝不让人读三千字；该帮人聚焦关键风险的，绝不制造阅读负担。",
+    practice:
+      "从对话流演进为 2.0 专业金融终端；Alaya 隔离原文与 AI 笔记，只让人复核高风险改动",
   },
   {
-    id: "mcp-and-ai-delivery",
+    id: "ai-evolution",
     index: "03",
-    title: "MCP 协议生态与 AI 全链路闭环",
-    subtitle: "以协议解耦系统，用 AI 重构产研交付效率",
+    title: "进化感：保持嗅觉，在实战里把前沿内化成手艺",
+    subtitle: "不复述概念，而是第一时间上手试水、验证真伪",
     insight:
-      "通过 MCP 协议将内部知识库与 Agent 能力暴露给外部 AI 客户端（如 Historian 溯源与 Red Team 压测）；同时在研发侧打通「需求 → 原型 → UI → 全栈开发 → 运维 → 复盘」闭环，用自动化文档与回归测试守住质量门禁。",
-    practice: "主导喜马拉雅前端 + AI 提效落地，获 2024 AI 创新一等奖，2026 晋升 AI 产品负责人",
+      "AI 领域半年就是一个时代，很多最佳实践刚出现时并没有标准答案。我习惯紧盯一线动态并立刻在真实项目里验证——从多角色辩论、质疑校准到 LLM Wiki 与 MCP，有用的迅速内化，过时的果断迭代。",
+    practice:
+      "业余自研 Alaya 落地 LLM Wiki 与 MCP；主导前端 + AI 提效获 2024 AI 创新一等奖",
   },
 ];
 
@@ -65,7 +68,7 @@ export const radarCategories: { id: RadarCategory; label: string }[] = [
 export const aiRadarMeta = {
   title: "AI 前沿动态追踪 · Frontier Radar",
   updatedAt: "Updated 2026.12",
-  subtitle: "长期关注一线模型能力演进、Agent 工程实践与 AI-Native 交互创新，形成一手判断而非概念复述。",
+  subtitle: "长期追踪一线模型演进、Agent 实践与 AI 交互创新，过滤概念噪音，沉淀能直接用在产品里的一手判断。",
 };
 
 export const aiRadarItems: AIRadarItem[] = [

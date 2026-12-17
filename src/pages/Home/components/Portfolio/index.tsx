@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
   ChevronDown,
   ChevronLeft,
@@ -33,8 +33,6 @@ import {
 } from "./outcomes.mock";
 import {
   easeSilky,
-  fadeUpItem,
-  staggerContainerTight,
   transitionSilky,
   viewportSection,
 } from "../../../../motion/config";
@@ -75,6 +73,10 @@ type ProjectBrief = {
 type Project = {
   id: ProjectOutcome["projectId"];
   title: string;
+  shortTitle?: string;
+  spineMetric?: string;
+  accent?: string;
+  spineTint?: string;
   category: string;
   featured?: boolean;
   evolution?: VersionEvolutionStep[];
@@ -140,39 +142,39 @@ function AlayaArchitectureVisual() {
   );
 }
 
-/** 飞块低代码平台模块化架构蓝图 */
+/** 飞块低代码双轨体系架构蓝图（1.0 面向业务数据表单 × 2.0 拖拽组件高自定义） */
 function FlyblockArchitectureVisual() {
   return (
-    <div className={styles.archCanvasLight} aria-label="飞块低代码平台模块化架构图">
+    <div className={styles.archCanvasLight} aria-label="飞块低代码双轨产品体系架构图">
       <div className={styles.archCanvasHeadLight}>
         <span className={styles.archCanvasBadgeLight}>
           <Layers className={styles.archBadgeIcon} aria-hidden />
-          Modular Low-Code Engine
+          Feikuai 1.0 × 2.0 · Dual-Track Low-Code
         </span>
-        <span className={styles.archCanvasMetaLight}>500+ Apps · 1600+ Pages</span>
+        <span className={styles.archCanvasMetaLight}>拖拽组件编排 · 面向不同用户互补</span>
       </div>
 
       <div className={styles.flyblockGrid}>
         <div className={styles.flyblockBlock}>
-          <span className={styles.flyblockLabel}>可视化编排层</span>
-          <p className={styles.flyblockDesc}>拖拽画布 · Schema 配置 · 实时预览</p>
+          <span className={styles.flyblockLabel}>飞块 1.0 · 面向业务人员（数据驱动）</span>
+          <p className={styles.flyblockDesc}>自带数据管理与维护 · 轻松搭出列表/表单页 · 满足大部分业务需求</p>
         </div>
         <div className={styles.flyblockBlock}>
-          <span className={styles.flyblockLabel}>标准化组件底座</span>
-          <p className={styles.flyblockDesc}>统一设计语言 · 扩展插槽 · 模板市场</p>
+          <span className={styles.flyblockLabel}>飞块 2.0 · 面向高自定义需求（拖拽组件编排）</span>
+          <p className={styles.flyblockDesc}>引入拖拽式组件与可视化配置 · 填补公司空白 · 与 1.0 能力互补</p>
         </div>
         <div className={styles.flyblockMetricRow}>
           <div className={styles.flyblockMetric}>
-            <strong>500+</strong>
-            <span>线上应用</span>
+            <strong>胜出「鹊搭」</strong>
+            <span>公司内真正用起来</span>
           </div>
           <div className={styles.flyblockMetric}>
-            <strong>天 → 小时</strong>
-            <span>单页搭建效率</span>
+            <strong>50+ 页面</strong>
+            <span>2.0 多团队持续在用</span>
           </div>
           <div className={styles.flyblockMetric}>
-            <strong>~400w</strong>
-            <span>节约人力成本</span>
+            <strong>双轨互补</strong>
+            <span>业务常规 + 高自定义</span>
           </div>
         </div>
       </div>
@@ -345,43 +347,47 @@ const projects: Project[] = [
   },
   {
     id: "alaya",
-    title: "Alaya · 业余自研 AI 外部大脑与知识引擎",
-    category: "Independent AI Build · Memory & MCP",
+    title: "Alaya · 业余自研 LLM Wiki 个人/团队知识引擎",
+    shortTitle: "Alaya · LLM Wiki",
+    spineMetric: "LLM Wiki 实践 · MCP",
+    accent: "#6344f5",
+    spineTint: "rgba(242, 238, 255, 0.62)",
+    category: "Independent AI Build · LLM Wiki & MCP",
     featured: true,
     visualType: "image",
     image: alayaPreview,
     architectureSteps: [
-      "Raw Vault 原始仓",
-      "情景账本",
-      "人机隔离语义层",
-      "半星门控 + Git Diff",
-      "MCP Historian / Red Team",
+      "原始资料归档",
+      "AI 夜间编织 Wiki",
+      "原文与笔记隔离",
+      "高风险 Diff 复核",
+      "MCP 跨工具调用",
     ],
-    desc: "工作空闲时间独立构思与全栈打磨的 AI 知识引擎：针对知识库易腐烂与 AI 摘要递归污染（模型坍塌）痛点，落地四层非递归记忆架构、四阶段多 Agent 夜间流水线与 MCP 溯源/压测伙伴。",
+    desc: "工作空闲时间基于前沿 LLM Wiki 理念独立构思与全栈打磨的 AI 知识引擎：让大模型像维护维基百科一样持续整理音视频与文档资料，同时解决 AI 知识库“越总结越失真”与“人工校对太累”两大痛点。",
     brief: {
-      heading: "3 个核心架构设计",
-      subtitle: "工作之余独立完成产品、UI 与全栈验证",
+      heading: "把前沿 LLM Wiki 理念真正工程化落地",
+      subtitle: "工作之余独立完成产品、UI 与全栈实践",
       insights: [
         {
           index: "01",
-          title: "四层非递归记忆，阻断幻觉回流",
-          before: "传统 RAG 与自由摘要在多轮迭代后易产生信息失真与模型坍塌。",
-          after: "用 Raw Vault → 情景账本 → 人机隔离语义层 → 元简报，物理隔离原始事实与 AI 派生结论。",
+          title: "原文与 AI 笔记隔离，防止“越总结越跑偏”",
+          before: "普通 AI 知识库把摘要反复喂回大模型，几轮之后幻觉滚雪球、原文丢失。",
+          after: "严格区分不可变的原始资料与 AI 生成的 Wiki 笔记，每条结论都能一键溯源到原文，彻底杜绝幻觉累积。",
         },
         {
           index: "02",
-          title: "半星异常门控 + Git 双栏 Diff",
-          before: "全量人工审核知识库成本太高，全自动写入又不敢保证保真度。",
-          after: "引入夜间多 Agent 流水线与异常门控，让专家只复核高风险变更，配套 58 套自动化测试。",
+          title: "AI 自动夜间整理 + 只审高风险改动",
+          before: "全靠人工维护知识库太耗精力，全交给 AI 自动改写又不敢放心。",
+          after: "后台多 Agent 自动将新资料编织进 Wiki，遇到矛盾或高风险变动自动拦截，人只需像看双栏对比一样快速复核。",
         },
         {
           index: "03",
-          title: "用 MCP 协议连接外部 AI 客户端",
-          before: "知识库往往沦为孤岛，无法直接赋能日常对话与研究工具。",
-          after: "通过 MCP 暴露 Historian（溯源）与 Red Team（压测）能力，打通多模态解析与跨端协作。",
+          title: "接入 MCP，让外部 AI 直接调用你的 Wiki",
+          before: "知识库往往沦为孤岛，日常用其他 AI 工具时依然要手动复制粘贴。",
+          after: "通过 MCP 协议开放历史溯源与反方挑刺能力，把沉淀好的 LLM Wiki 直接接入日常 AI 客户端协同工作。",
         },
       ],
-      bottomLine: "我的角色：独立发起人（产品定义 · UI/UX 设计 · 四层记忆架构 · 零构建全栈与 MCP 协议实现）",
+      bottomLine: "我的角色：独立发起人（LLM Wiki 理念落地 · 产品与 UI 设计 · 全栈工作台与 MCP 协议实现）",
     },
     detailParagraphs: [
       "架构核心：设计「Raw Vault → 情景账本 → 人机隔离语义层 → 元简报」四层非递归记忆，彻底隔离原始事实与 AI 派生语义，避免多轮摘要回流导致的模型坍塌与幻觉累积。",
@@ -392,83 +398,91 @@ const projects: Project[] = [
   },
   {
     id: "hr-workbench",
-    title: "HR 工作台 0→1（晋升系统 & 异动系统）",
-    category: "Enterprise 0→1 · UX & Tech",
+    title: "HR 工作台 0→1（晋升系统 · 异动系统 · 组织架构）",
+    shortTitle: "HR 工作台 0→1",
+    spineMetric: "公司历史最佳 · 故障率 < 0.5%",
+    accent: "#d97745",
+    spineTint: "rgba(255, 239, 228, 0.66)",
+    category: "Enterprise 0→1 · UX & Frontend Lead",
     visualType: "image",
     image: employeePromotion,
     gallery: [
       { src: employeePromotion, label: "新版晋升系统" },
       { src: employeeTransfer, label: "异动审批系统" },
     ],
-    desc: "缺专职 UX 且工期紧背景下，兼任技术、UX 与产品三重角色：新版晋升系统获评“公司历史最佳”，1 个月盘活停滞半年的异动系统并完成 PC/移动端上线。",
+    desc: "作为前端技术负责人，统筹 HR 工作台与 DSTE 战略工作台从 0 到 1 架构设计与全链路交付，覆盖晋升、异动、组织架构等核心模块，首年故障率 < 0.5%，新版晋升系统获评“公司历史最佳”。",
     brief: {
-      heading: "无专职 UX 下的 3 次破局",
-      subtitle: "兼任前端负责人、UX 设计与产品方案",
+      heading: "前端负责人视角下的 0→1 跨职能交付",
+      subtitle: "架构统筹 · UI/产品补位 · AI 提效闭环",
       insights: [
         {
           index: "01",
-          title: "自学 UX 补位，获评“公司历史最佳”",
-          before: "晋升系统模块复杂且缺专职设计师，极易体验割裂与联调返工。",
-          after: "独立产出 20+ 高保真设计稿并沉淀复用组件库，二期一次性全量验收当日上线。",
+          title: "跨职能承担 UI 与产品设计，界面美观度提升 70%",
+          before: "核心系统模块复杂且缺专职设计师，极易体验割裂与联调返工。",
+          after: "独立产出 20+ 高保真设计稿并沉淀复用组件库，新版晋升系统获评“公司历史最佳”，1 个月盘活停滞半年的异动系统并上线 PC/移动端。",
         },
         {
           index: "02",
-          title: "1 个月盘活停滞半年的异动系统",
-          before: "团队与业务方双重变动导致项目停摆半年，口径混乱。",
-          after: "兼任产品梳理跨部门高频链路，拆解最小上线包，1 个月打通 PC / 移动端核心审批。",
+          title: "统筹双工作台架构，首年故障率 < 0.5%",
+          before: "多业务线并行推进，HR 数字化与战略管理口径复杂、交付风险高。",
+          after: "主导前端架构设计与用户故事地图梳理，严格把控节奏与 Code Review，实现全项目 100% 按期高质量交付，支撑人才全生命周期数字化管理。",
         },
         {
           index: "03",
-          title: "Rspress 自动化文档治理多人协作",
-          before: "并行研发阶段公共组件重复封装、命名与风格持续漂移。",
-          after: "落地代码提交即自动生成可检索组件文档的工程脚本，在 HR / DSTE 业务线持续复用。",
+          title: "落地前端 + AI 提效闭环与团队工程沉淀",
+          before: "多人并行开发下组件易重复封装、基础页面开发耗时占比高。",
+          after: "打通「原型 → 设计稿 → 前端代码」AI 提效闭环（提效 10%+），落地 Rspress 自动化组件文档、双周例会与校招生带教体系。",
         },
       ],
-      bottomLine: "成果与认可：新版晋升系统获评“公司历史最佳” · 本阶段晋升 P6 · 全项目 100% 按期交付",
+      bottomLine: "我的角色：前端技术负责人（架构与风险把控 · UI/UX 与产品补位 · AI 提效与团队赋能 · 本阶段晋升 P6）",
     },
     detailParagraphs: [
-      "晋升系统：自学 UX 独立产出 20+ 高保真设计图，统一评审主链路交互语言并沉淀高复用组件库，二期一次性全量验收当日上线，获评“公司历史最佳”。",
-      "异动系统救场：在团队与业务方双重变动下 1 个月内梳理跨部门口径、拆解最小上线包，打通 PC/移动端核心审批链路并恢复持续迭代。",
-      "工程协作治理：落地 Rspress 自动化组件文档脚本，提交代码同步生成可检索组件文档，解决多人并行下的重复封装与风格漂移。",
+      "跨职能补位：主动承担 UI 设计与产品方案设计，独立产出 20+ 高保真设计图，界面美观度提升 70%，新版晋升系统获评“公司历史最佳”，1 个月盘活停滞半年的异动系统。",
+      "双工作台 0→1 架构：统筹 HR 工作台与 DSTE 战略工作台前端架构落地，覆盖晋升、异动、组织架构与内容项目管理等核心模块，首年故障率 < 0.5%，实现全项目 100% 按期交付。",
+      "提效与团队赋能：探索「原型 → 设计图 → 前端代码」AI 提效闭环（前端提效 10%+），沉淀组件库与 Rspress 自动化文档，通过双周例会、前端月刊与校招生带教提升团队能力。",
     ],
-    tags: ["公司历史最佳", "20+ UX 设计", "PC+移动端", "Rspress"],
+    tags: ["公司历史最佳", "故障率 < 0.5%", "AI 提效 10%+", "晋升 P6"],
   },
   {
     id: "flyblock",
-    title: "飞块企业级低代码平台",
-    category: "Platform Architecture",
+    title: "飞块 1.0 × 2.0 企业级低代码平台",
+    shortTitle: "飞块低代码平台",
+    spineMetric: "胜出「鹊搭」真正落地 · 50+ 页面持续在用",
+    accent: "#1b9c6b",
+    spineTint: "rgba(226, 248, 238, 0.66)",
+    category: "Platform Architecture · 0→1 Innovation",
     visualType: "flyblock-arch",
-    desc: "针对既有低代码组件残缺与定制难痛点，独立提出「模块化 + 可视化配置」架构并推动跨团队落地，累计支撑 500+ 应用与 1600+ 页面，节约约 400w 人力成本。",
+    desc: "主导飞块 1.0 与 2.0 双轨低代码体系建设：1.0 自带数据管理与维护，能轻松搭建列表与表单页、满足绝大多数业务人员需求；2.0 面向更高自定义需求引入拖拽组件架构，在公司内部竞品「鹊搭」的竞争中胜出并真正落地用起来。",
     brief: {
-      heading: "从工具重构到规模化降本",
-      subtitle: "独立提出架构方案并推动跨业务线落地",
+      heading: "1.0 × 2.0 双轨体系，胜出「鹊搭」真正落地",
+      subtitle: "双轨差异化定位 · 拖拽组件架构 · 宣讲答疑推广",
       insights: [
         {
           index: "01",
-          title: "「模块化 + 可视化」平衡通用与定制",
-          before: "既有平台组件残缺、UI 割裂，复杂业务依然只能回到硬编码。",
-          after: "独立调研竞品并抽象渲染与 Schema 配置底座，预留扩展插槽覆盖长尾定制需求。",
+          title: "主导 1.0 与 2.0 面向不同用户，构建互补双轨体系",
+          before: "飞块 1.0 具备数据管理维护能力，可极速搭建列表与表单页、覆盖大部分业务人员日常需求；高自定义复杂页面需要独立产品形态承接。",
+          after: "主导飞块 1.0 稳固服务业务人员日常数据与列表/表单搭建；同时调研业界标杆并独自设计飞块 2.0 拖拽组件架构，填补公司高自定义低代码空白。",
         },
         {
           index: "02",
-          title: "从“提需求排期”转为“业务自助搭建”",
-          before: "中后台页面高度依赖研发排期，单页交付周期按天计算。",
-          after: "沉淀模板体系并跨团队宣讲答疑，将单页搭建效率由天级压缩至小时级。",
+          title: "业余自驱技术验证，胜出「鹊搭」真正用起来",
+          before: "公司内部存在另一低代码项目「鹊搭」，平台能否真正被业务接受并跑起来是关键考验。",
+          after: "利用业余时间攻克拖拽画布与 Schema 渲染验证并推出试用版，推动飞块 2.0 正式落地；凭借更贴合业务的体验与自定义灵活度，战胜「鹊搭」实现在公司真正用起来。",
         },
         {
           index: "03",
-          title: "长期稳定运行的规模化业务价值",
-          before: "外采低代码受限于信息安全与长期采购成本。",
-          after: "自研平台稳定运行至今，累计支撑 500+ 应用与 1600+ 页面，保守节约约 400w 人力成本。",
+          title: "组织宣讲会、答疑会与文档体系，多团队持续在用",
+          before: "平台工具不仅要做得出来，更要让一线业务与研发真正会用、爱用。",
+          after: "亲自组织宣讲会与答疑会，配套编写系统指引文档与搭建案例赋能自主搭建；飞块 2.0 已累计搭建 50+ 页面，即使不再亲自维护至今仍被多个团队稳定使用。",
         },
       ],
-      bottomLine: "我的角色：核心前端开发与架构提出者（方案选型 · MVP 引擎落地 · 模板建设与跨团队推广）",
+      bottomLine: "我的角色：飞块 1.0 & 2.0 前端技术负责人（双轨架构设计与 MVP 规划 · 业余技术验证 · 宣讲会/答疑会与文档推广）",
     },
     detailParagraphs: [
-      "架构选型：独立完成竞品与差距分析，提出「模块化 + 可视化配置」架构并预留扩展插槽，平衡平台通用性与复杂业务定制需求。",
-      "规模化落地：完成 MVP 核心研发与模板体系建设，通过宣讲答疑推动多业务线从“提需求排期”转为“自助搭建”，单页开发耗时由天级缩至小时级，赋能业务用户累计自助搭建 500+ 应用与 1600+ 页面。",
+      "双轨差异化定位：主导飞块 1.0 与 2.0 体系建设——1.0 具备数据管理与维护能力，能轻松搭出列表/表单页并满足大部分业务人员需求；2.0 面向更高自定义需求，独自设计拖拽组件架构，与 1.0 形成能力互补。",
+      "自驱落地与内部胜出：利用业余时间完成技术验证并推出试用版，战胜公司内另一低代码项目「鹊搭」真正落地用起来；亲自组织宣讲会、答疑会并编写指引文档与案例，累计搭建 50+ 页面且至今仍被多团队持续使用。",
     ],
-    tags: ["低代码架构", "500+ 应用", "1600+ 页面", "降本 400w"],
+    tags: ["飞块 1.0 & 2.0 主导", "拖拽组件编排", "胜出鹊搭", "50+ 页面"],
   },
 ];
 
@@ -526,6 +540,197 @@ function EditorialCaseStudy({ project }: { project: MergedProject }) {
   );
 }
 
+/** Apple 官网式单张吸顶叠卡（随滚动自然吸顶并轻微缩放退后） */
+function StickyProjectCard({
+  project,
+  index,
+  total,
+  onZoom,
+}: {
+  project: MergedProject;
+  index: number;
+  total: number;
+  onZoom: (payload: { src: string; label: string; caption?: string }) => void;
+}) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [shotIdx, setShotIdx] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start start", "end start"],
+  });
+
+  // 最后一张保持 1.0 不缩放；前面几张在被后续卡片覆盖时平滑微缩退后
+  const isLast = index === total - 1;
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isLast ? [1, 1] : [1, 0.96]
+  );
+
+  const num = String(index + 1).padStart(2, "0");
+  const accent = project.accent ?? "#6344f5";
+  const gallery = project.gallery ?? [];
+  const currentShot = gallery[shotIdx] ?? gallery[0];
+
+  return (
+    <div
+      ref={cardRef}
+      className={styles.stickySlot}
+      style={
+        {
+          "--stack-top": `${5.1 + index * 1.45}rem`,
+          "--stack-z": index + 1,
+          "--leaf-accent": accent,
+          "--leaf-tint": project.spineTint ?? "rgba(242, 238, 255, 0.5)",
+        } as React.CSSProperties
+      }
+    >
+      <motion.article className={styles.stickyCard} style={{ scale }}>
+        <div className={styles.stickyCardHead}>
+          <div className={styles.stickyHeadLeft}>
+            <span className={styles.stickyMeta}>
+              <span className={styles.stickyNum}>{num}</span>
+              <span>{project.category}</span>
+              {project.timeline && (
+                <>
+                  <span aria-hidden>·</span>
+                  <span>{project.timeline}</span>
+                </>
+              )}
+            </span>
+            <h3 className={styles.stickyTitle}>{project.title}</h3>
+          </div>
+
+          <div className={styles.stickyHeadRight}>
+            {project.spineMetric && (
+              <span className={styles.stickyHighlight}>
+                {project.spineMetric}
+              </span>
+            )}
+            {gallery.length > 0 && (
+              <div className={styles.leafGalleryTabs}>
+                {gallery.map((g, gIdx) => (
+                  <button
+                    key={g.src}
+                    type="button"
+                    onClick={() => setShotIdx(gIdx)}
+                    className={`${styles.leafGalleryTab} ${
+                      gIdx === shotIdx ? styles.leafGalleryTabActive : ""
+                    }`}
+                  >
+                    {g.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className={styles.stickyBody}>
+          {/* 左侧：宽幅高清视觉画幅 */}
+          <div className={styles.stickyVisual}>
+            {project.visualType === "alaya-arch" ? (
+              <AlayaArchitectureVisual />
+            ) : project.visualType === "flyblock-arch" ? (
+              <FlyblockArchitectureVisual />
+            ) : gallery.length > 0 && currentShot ? (
+              <div
+                className={styles.stickyImgFrame}
+                onClick={() =>
+                  onZoom({
+                    src: currentShot.src,
+                    label: `${project.title} · ${currentShot.label}`,
+                  })
+                }
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onZoom({
+                      src: currentShot.src,
+                      label: `${project.title} · ${currentShot.label}`,
+                    });
+                  }
+                }}
+              >
+                <AnimatePresence initial={false}>
+                  <motion.img
+                    key={currentShot.src}
+                    src={currentShot.src}
+                    alt={currentShot.label}
+                    className={styles.stickyImg}
+                    referrerPolicy="no-referrer"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                  />
+                </AnimatePresence>
+                <span className={styles.leafZoomPill}>
+                  <Maximize2 size={12} aria-hidden />
+                  放大预览
+                </span>
+              </div>
+            ) : project.image ? (
+              <div
+                className={styles.stickyImgFrame}
+                onClick={() =>
+                  onZoom({
+                    src: project.image!,
+                    label: project.title,
+                  })
+                }
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onZoom({
+                      src: project.image!,
+                      label: project.title,
+                    });
+                  }
+                }}
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className={styles.stickyImg}
+                  referrerPolicy="no-referrer"
+                />
+                <span className={styles.leafZoomPill}>
+                  <Maximize2 size={12} aria-hidden />
+                  放大预览
+                </span>
+              </div>
+            ) : null}
+          </div>
+
+          {/* 右侧：极简无框 3 点核心破局 */}
+          <div className={styles.stickyNarrative}>
+            <p className={styles.stickyDesc}>{project.desc}</p>
+
+            <div className={styles.stickyPoints}>
+              {project.brief.insights.map((item) => (
+                <div key={item.index} className={styles.stickyPoint}>
+                  <span className={styles.stickyPointIdx}>{item.index}</span>
+                  <div className={styles.stickyPointBody}>
+                    <h4 className={styles.stickyPointTitle}>{item.title}</h4>
+                    <p className={styles.stickyPointText}>{item.after}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className={styles.stickyFooter}>{project.brief.bottomLine}</div>
+          </div>
+        </div>
+      </motion.article>
+    </div>
+  );
+}
+
 const Portfolio: React.FC = () => {
   const mergedProjects = useMemo(() => mergeProjects(projects), []);
   const flagshipProject = mergedProjects[0];
@@ -538,13 +743,6 @@ const Portfolio: React.FC = () => {
   const [alphaVersion, setAlphaVersion] = useState<AlphaVersion>("v2.0");
   const [alphaShotIdx, setAlphaShotIdx] = useState(0);
   const [flagshipReviewOpen, setFlagshipReviewOpen] = useState(false);
-
-  // 其余代表作品：零弹窗原位展开
-  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(
-    null
-  );
-  const [secondaryShotIdx, setSecondaryShotIdx] = useState(0);
-  const inlinePanelRef = useRef<HTMLDivElement | null>(null);
 
   // 极简纯图片全屏灯箱（仅看高清图，非文字弹窗）
   const [lightbox, setLightbox] = useState<{
@@ -586,43 +784,6 @@ const Portfolio: React.FC = () => {
     setAlphaShotIdx(0);
   }, []);
 
-  const toggleSecondaryProject = useCallback((id: string) => {
-    setSecondaryShotIdx(0);
-    setExpandedProjectId((prev) => {
-      const next = prev === id ? null : id;
-      if (next) {
-        requestAnimationFrame(() => {
-          inlinePanelRef.current?.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-          });
-        });
-      }
-      return next;
-    });
-  }, []);
-
-  const expandedProject = useMemo(
-    () => secondaryProjects.find((p) => p.id === expandedProjectId) ?? null,
-    [secondaryProjects, expandedProjectId]
-  );
-
-  const renderCardVisual = (project: MergedProject) => {
-    if (project.visualType === "alaya-arch") {
-      return <AlayaArchitectureVisual />;
-    }
-    if (project.visualType === "flyblock-arch") {
-      return <FlyblockArchitectureVisual />;
-    }
-    return (
-      <img
-        src={project.image}
-        alt={project.title}
-        referrerPolicy="no-referrer"
-      />
-    );
-  };
-
   return (
     <section id="portfolio" className={`portfolio-section ${styles.section}`}>
       <div className="portfolio-section-deco" aria-hidden>
@@ -650,7 +811,15 @@ const Portfolio: React.FC = () => {
               </span>
             </h2>
           </div>
-          <p className="portfolio-lead">{portfolioOutcomesIntro.lead}</p>
+          <div className={styles.introLeadWrap}>
+            <p className="portfolio-lead">{portfolioOutcomesIntro.lead}</p>
+            <p className={styles.desensitizeNote}>
+              <ShieldCheck size={13} aria-hidden />
+              <span>
+                注：出于信息安全与合规要求，本页展示的所有项目界面与数据均已做脱敏处理。
+              </span>
+            </p>
+          </div>
         </motion.header>
 
         {/* ========== 1. 旗舰作品直展区：Alpha Insight（极简无框杂志排版 · 1.0 / 2.0 彻底隔离） ========== */}
@@ -920,233 +1089,27 @@ const Portfolio: React.FC = () => {
           </AnimatePresence>
         </motion.article>
 
-        {/* ========== 2. 其余 3 个代表作品：3 列网格 + 原位平滑展开（零弹窗） ========== */}
+        {/* ========== 2. 其余 3 个代表作品：Apple 官网式吸顶叠卡（零点击 · 顺滑滚动） ========== */}
         <div className={styles.secondarySection}>
           <div className={styles.secondaryHeader}>
             <span className={styles.secondaryEyebrow}>
               MORE SELECTED WORK · 更多代表作品
             </span>
             <span className={styles.secondaryHint}>
-              点击任意项目卡片，在下方原位展开完整架构与复盘
+              向下滚动逐张展开 · 零点击打断
             </span>
           </div>
 
-          <motion.div
-            className={styles.secondaryGrid}
-            variants={staggerContainerTight}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportSection}
-          >
-            {secondaryProjects.map((project) => {
-              const isExpanded = expandedProjectId === project.id;
-              return (
-                <motion.div key={project.id} variants={fadeUpItem}>
-                  <article
-                    className={`portfolio-card ${styles.secondaryCard} ${
-                      isExpanded ? styles.secondaryCardActive : ""
-                    }`}
-                    onClick={() => toggleSecondaryProject(project.id)}
-                  >
-                    <div className="portfolio-card-media">
-                      {renderCardVisual(project)}
-                      <span
-                        className={`portfolio-card-cat ${
-                          project.featured ? styles.featuredCat : ""
-                        }`}
-                      >
-                        {project.category}
-                      </span>
-                    </div>
-
-                    <div className="portfolio-card-body">
-                      {project.phase && (
-                        <p className={styles.phaseLine}>
-                          {project.phase} · {project.timeline}
-                        </p>
-                      )}
-                      <h3 className="portfolio-card-title">{project.title}</h3>
-                      <p className={`portfolio-card-desc ${styles.mergedDesc}`}>
-                        {project.desc}
-                      </p>
-
-                      {!!project.highlights?.length && (
-                        <div className={styles.highlightRow}>
-                          {project.highlights.slice(0, 3).map((h) => (
-                            <span key={h} className={styles.highlightTag}>
-                              {h}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <div className={styles.cardFooter}>
-                        <span className={styles.cardCtaText}>
-                          {isExpanded
-                            ? "收起案例与架构复盘"
-                            : "原位展开案例与复盘"}
-                        </span>
-                        {isExpanded ? (
-                          <ChevronUp
-                            className={styles.cardCtaIcon}
-                            strokeWidth={2}
-                            aria-hidden
-                          />
-                        ) : (
-                          <ChevronDown
-                            className={styles.cardCtaIcon}
-                            strokeWidth={2}
-                            aria-hidden
-                          />
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-
-          {/* 其余作品的原位通栏详情展板 */}
-          <div ref={inlinePanelRef}>
-            <AnimatePresence mode="wait">
-              {expandedProject && (
-                <motion.article
-                  key={expandedProject.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3, ease: easeSilky }}
-                  className={styles.inlineCasePanel}
-                >
-                  <div className={styles.inlinePanelHead}>
-                    <div>
-                      <span className={styles.inlinePanelPhase}>
-                        {expandedProject.category} · {expandedProject.timeline}
-                      </span>
-                      <h3 className={styles.inlinePanelTitle}>
-                        {expandedProject.title}
-                      </h3>
-                    </div>
-                    <button
-                      type="button"
-                      className={styles.inlinePanelClose}
-                      onClick={() => setExpandedProjectId(null)}
-                      aria-label="收起案例详情"
-                    >
-                      <X size={16} aria-hidden />
-                      <span>收起</span>
-                    </button>
-                  </div>
-
-                  {/* 视觉展示区（单图 / 双图切换 / 架构蓝图） */}
-                  <div className={styles.inlinePanelVisual}>
-                    {expandedProject.visualType === "alaya-arch" ? (
-                      <AlayaArchitectureVisual />
-                    ) : expandedProject.visualType === "flyblock-arch" ? (
-                      <FlyblockArchitectureVisual />
-                    ) : (expandedProject.gallery?.length ?? 0) > 0 ? (
-                      (() => {
-                        const items = expandedProject.gallery ?? [];
-                        const current = items[secondaryShotIdx] ?? items[0];
-                        return (
-                          <div className={styles.inlineGallery}>
-                            <div className={styles.inlineGalleryTabs}>
-                              {items.map((item, idx) => (
-                                <button
-                                  key={item.src}
-                                  type="button"
-                                  onClick={() => setSecondaryShotIdx(idx)}
-                                  className={`${styles.inlineGalleryTab} ${
-                                    idx === secondaryShotIdx
-                                      ? styles.inlineGalleryTabActive
-                                      : ""
-                                  }`}
-                                >
-                                  {item.label}
-                                </button>
-                              ))}
-                              <button
-                                type="button"
-                                className={styles.inlineGalleryZoom}
-                                onClick={() =>
-                                  setLightbox({
-                                    src: current.src,
-                                    label: `${expandedProject.title} · ${current.label}`,
-                                  })
-                                }
-                              >
-                                <Maximize2 size={13} aria-hidden />
-                                <span>放大</span>
-                              </button>
-                            </div>
-                            <div
-                              className={styles.inlineSingleFrame}
-                              onClick={() =>
-                                setLightbox({
-                                  src: current.src,
-                                  label: `${expandedProject.title} · ${current.label}`,
-                                })
-                              }
-                            >
-                              <img
-                                src={current.src}
-                                alt={current.label}
-                                className={styles.inlineSingleImg}
-                                referrerPolicy="no-referrer"
-                              />
-                            </div>
-                          </div>
-                        );
-                      })()
-                    ) : expandedProject.image ? (
-                      <div
-                        className={styles.inlineSingleFrame}
-                        onClick={() =>
-                          setLightbox({
-                            src: expandedProject.image!,
-                            label: expandedProject.title,
-                          })
-                        }
-                      >
-                        <img
-                          src={expandedProject.image}
-                          alt={expandedProject.title}
-                          className={styles.inlineSingleImg}
-                          referrerPolicy="no-referrer"
-                        />
-                        <span className={styles.inlineSingleZoomHint}>
-                          <Maximize2 size={13} aria-hidden />
-                          点击放大查看
-                        </span>
-                      </div>
-                    ) : null}
-                  </div>
-
-                  {!!expandedProject.architectureSteps?.length && (
-                    <div
-                      className={styles.archFlow}
-                      aria-label="系统核心架构链路"
-                    >
-                      {expandedProject.architectureSteps.map((step, idx) => (
-                        <span key={step} className={styles.archStepWrap}>
-                          <span className={styles.archStep}>{step}</span>
-                          {idx <
-                            (expandedProject.architectureSteps?.length ?? 0) -
-                              1 && (
-                            <span className={styles.archArrow} aria-hidden>
-                              →
-                            </span>
-                          )}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <EditorialCaseStudy project={expandedProject} />
-                </motion.article>
-              )}
-            </AnimatePresence>
+          <div className={styles.stickyStack}>
+            {secondaryProjects.map((project, idx) => (
+              <StickyProjectCard
+                key={project.id}
+                project={project}
+                index={idx}
+                total={secondaryProjects.length}
+                onZoom={setLightbox}
+              />
+            ))}
           </div>
         </div>
       </div>

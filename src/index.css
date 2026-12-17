@@ -1628,7 +1628,7 @@ img {
 /* —— 项目介绍 / 作品 Portfolio —— */
 .portfolio-section {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .portfolio-section-deco {

@@ -200,16 +200,16 @@ const milestones: CompassMilestone[] = [
       <>
         主导核心系统从 1.0 对话形态全面升级，于
         <strong className={styles.hitBold}> 2026 年中旬推出 Alpha Insight 2.0</strong>
-        专业多 Agent 投研终端；同时利用工作空闲时间独立探索并打造{" "}
-        <strong className={styles.hitBold}>Alaya</strong>{" "}
-        AI 知识引擎，攻克摘要递归污染难题。
+        专业多 Agent 投研终端；同时利用工作空闲时间，基于前沿{" "}
+        <strong className={styles.hitBold}>LLM Wiki</strong>{" "}
+        理念独立打磨 <strong className={styles.hitBold}>Alaya</strong> AI 知识引擎。
       </>
     ),
     outcomes: [
       "2026 年中旬交付 Alpha Insight 2.0：落地可视化 DAG 调度编排、69 步全链路执行轨迹观测、五层 AI 产业链全景与专业财务/财报终端。",
-      "工作之余独立设计四层非递归记忆与 MCP 协议工作台（Alaya），验证 AI-Native 长记忆与防幻觉最佳实践。",
+      "工作之余将 LLM Wiki 理念工程化落地（Alaya），实现原文与 AI 笔记隔离防幻觉、高风险双栏 Diff 复核与 MCP 跨工具调用。",
     ],
-    badges: ["2026 年中旬推出 2.0", "1.0 → 2.0 演进", "业余自研 Alaya"],
+    badges: ["2026 年中旬推出 2.0", "1.0 → 2.0 演进", "业余自研 LLM Wiki"],
   },
 ];
 
