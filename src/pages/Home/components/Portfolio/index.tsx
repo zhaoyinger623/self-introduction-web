@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   Layers,
   Maximize2,
   ShieldCheck,
@@ -32,7 +30,6 @@ import {
   type ProjectOutcome,
 } from "./outcomes.mock";
 import {
-  easeSilky,
   transitionSilky,
   viewportSection,
 } from "../../../../motion/config";
@@ -742,7 +739,6 @@ const Portfolio: React.FC = () => {
   // Alpha Insight 通栏旗舰展台：1.0 与 2.0 严格隔离切换
   const [alphaVersion, setAlphaVersion] = useState<AlphaVersion>("v2.0");
   const [alphaShotIdx, setAlphaShotIdx] = useState(0);
-  const [flagshipReviewOpen, setFlagshipReviewOpen] = useState(false);
 
   // 极简纯图片全屏灯箱（仅看高清图，非文字弹窗）
   const [lightbox, setLightbox] = useState<{
@@ -1050,43 +1046,10 @@ const Portfolio: React.FC = () => {
             </div>
           )}
 
-          {/* 原位展开的架构设计与完整复盘（告别居中弹窗） */}
-          <div className={styles.flagshipReviewBar}>
-            <button
-              type="button"
-              className={styles.flagshipReviewToggle}
-              aria-expanded={flagshipReviewOpen}
-              onClick={() => setFlagshipReviewOpen((prev) => !prev)}
-            >
-              <span>
-                {flagshipReviewOpen
-                  ? "收起「1.0 → 2.0 三次能力跃迁」"
-                  : "查看「1.0 → 2.0 三次能力跃迁」与角色职责"}
-              </span>
-              {flagshipReviewOpen ? (
-                <ChevronUp size={16} aria-hidden />
-              ) : (
-                <ChevronDown size={16} aria-hidden />
-              )}
-            </button>
+          {/* 直接呈现 1.0 → 2.0 架构演进与复盘 */}
+          <div className={styles.flagshipReviewBody}>
+            <EditorialCaseStudy project={flagshipProject} />
           </div>
-
-          <AnimatePresence initial={false}>
-            {flagshipReviewOpen && (
-              <motion.div
-                key="flagship-review"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.32, ease: easeSilky }}
-                className={styles.inlineReviewClip}
-              >
-                <div className={styles.flagshipReviewBody}>
-                  <EditorialCaseStudy project={flagshipProject} />
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </motion.article>
 
         {/* ========== 2. 其余 3 个代表作品：Apple 官网式吸顶叠卡（零点击 · 顺滑滚动） ========== */}
