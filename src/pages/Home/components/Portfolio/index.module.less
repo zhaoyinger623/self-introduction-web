@@ -1177,3 +1177,1096 @@ h4.modalCaseCardTitle {
     border-top: none;
   }
 }
+
+
+/* ==========================================================================
+   方案 C · 主页旗舰通栏直展（零弹窗 · 1.0/2.0 彻底隔离）+ 其余作品原位展开
+   ========================================================================== */
+
+.flagshipSpread {
+  margin-top: 2rem;
+  padding: 2.2rem 2.3rem;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse 45% 60% at 6% 4%, rgba(255, 222, 200, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 60% at 94% 6%, rgba(214, 202, 255, 0.3) 0%, transparent 72%),
+    #ffffff;
+  border: 1px solid rgba(99, 68, 245, 0.12);
+  box-shadow:
+    0 2px 12px rgba(24, 22, 43, 0.03),
+    0 22px 48px -28px rgba(99, 68, 245, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @media (max-width: 768px) {
+    padding: 1.35rem 1.15rem;
+    border-radius: 1.15rem;
+    gap: 1.15rem;
+  }
+}
+
+.flagshipHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.5rem;
+  align-items: end;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.flagshipHeadMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.flagshipEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #6344f5;
+}
+
+.flagshipTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #18162b;
+}
+
+.flagshipDesc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.72;
+  color: #534e69;
+  max-width: 44rem;
+}
+
+/* —— 无框极简大数字（零卡片、零胶囊） —— */
+.flagshipStats {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.85rem;
+  padding-bottom: 0.15rem;
+
+  @media (max-width: 640px) {
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+}
+
+.flagshipStatItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  strong {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #18162b;
+  }
+
+  span {
+    font-size: 0.72rem;
+    color: #8b869e;
+    white-space: nowrap;
+  }
+}
+
+/* —— 极简无框版本章节 Tab（与职业时间罗盘一致，彻底去盒去胶囊） —— */
+.versionTabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.6rem;
+  border-bottom: 1px solid rgba(24, 22, 43, 0.09);
+
+  @media (max-width: 640px) {
+    gap: 1.4rem;
+  }
+}
+
+.versionTab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.25rem 0 0.85rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: #8b869e;
+  transition: color 0.22s var(--ease-silky);
+
+  &:hover {
+    color: #18162b;
+  }
+}
+
+.versionTabActive {
+  color: #18162b;
+
+  .versionTabTitle {
+    color: #18162b;
+  }
+
+  .versionTabTime {
+    color: #534e69;
+  }
+}
+
+.versionTabMeta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.versionTabVer {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #a49eb9;
+  transition: color 0.22s ease;
+}
+
+.versionTabTime {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #9e98b5;
+}
+
+.versionTabTitle {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: #7c7694;
+  line-height: 1.25;
+  transition: color 0.22s ease;
+}
+
+.versionTabLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+/* —— 自适应色温展台（1.0 暖白画布 / 2.0 深邃专业暗色画布） —— */
+.flagshipStageShell {
+  border-radius: 1.15rem;
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: background-color 0.35s var(--ease-silky), border-color 0.35s var(--ease-silky);
+
+  @media (max-width: 640px) {
+    padding: 0.85rem;
+  }
+}
+
+.flagshipStageLight {
+  background: #f6f5fa;
+  border: 1px solid rgba(24, 22, 43, 0.08);
+  color: #18162b;
+
+  .stageVerLabel {
+    color: #b45d2a;
+  }
+
+  .stageShotTitle {
+    color: #18162b;
+  }
+
+  .stageCaption {
+    color: #534e69;
+  }
+
+  .stageIconBtn,
+  .stageZoomBtn {
+    background: #ffffff;
+    border-color: rgba(24, 22, 43, 0.12);
+    color: #3d3c39;
+
+    &:hover {
+      border-color: #b45d2a;
+      color: #b45d2a;
+    }
+  }
+
+  .stageViewport {
+    background: #ffffff;
+    border-color: rgba(24, 22, 43, 0.1);
+  }
+
+  .stageThumb {
+    background: #ffffff;
+    border-color: rgba(24, 22, 43, 0.08);
+
+    &:hover {
+      border-color: rgba(217, 119, 69, 0.45);
+    }
+  }
+
+  .stageThumbActive {
+    border-color: #d97745;
+    background: #fff9f5;
+    box-shadow: 0 0 0 2px rgba(217, 119, 69, 0.16);
+
+    .stageThumbLabel {
+      color: #b45d2a;
+      font-weight: 600;
+    }
+  }
+
+  .stageThumbImg {
+    background: #f3f2f7;
+  }
+
+  .stageThumbLabel {
+    color: #534e69;
+  }
+}
+
+.flagshipStageDark {
+  background: #0b0f17;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #f3f4f6;
+
+  .stageVerLabel {
+    color: #a794ff;
+  }
+
+  .stageShotTitle {
+    color: #f8fafc;
+  }
+
+  .stageCaption {
+    color: #a3adc2;
+  }
+
+  .stageIconBtn,
+  .stageZoomBtn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+
+    &:hover {
+      background: rgba(99, 68, 245, 0.22);
+      border-color: rgba(167, 148, 255, 0.5);
+      color: #ffffff;
+    }
+  }
+
+  .stageViewport {
+    background: #070a10;
+    border-color: rgba(255, 255, 255, 0.09);
+  }
+
+  .stageThumb {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      border-color: rgba(167, 148, 255, 0.45);
+      background: rgba(255, 255, 255, 0.07);
+    }
+  }
+
+  .stageThumbActive {
+    border-color: #8b73ff;
+    background: rgba(99, 68, 245, 0.18);
+    box-shadow: 0 0 0 2px rgba(139, 115, 255, 0.24);
+
+    .stageThumbLabel {
+      color: #ffffff;
+      font-weight: 600;
+    }
+  }
+
+  .stageThumbImg {
+    background: #070a10;
+  }
+
+  .stageThumbLabel {
+    color: #a3adc2;
+  }
+}
+
+.stageTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stageMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.stageCounter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.54rem;
+  border-radius: 999px;
+}
+
+.stageCounterLight {
+  color: #b45d2a;
+  background: rgba(230, 138, 92, 0.16);
+}
+
+.stageCounterDark {
+  color: #c7bcff;
+  background: rgba(99, 68, 245, 0.28);
+}
+
+.stageVerLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.stageShotTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stageControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stageIconBtn {
+  width: 1.95rem;
+  height: 1.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stageZoomBtn {
+  height: 1.95rem;
+  padding: 0 0.72rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.74rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stageViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
+  border-radius: 0.85rem;
+  border: 1px solid transparent;
+  overflow: hidden;
+  cursor: zoom-in;
+  line-height: 0;
+  transform: translateZ(0);
+
+  @media (max-width: 640px) {
+    aspect-ratio: 16 / 10.5;
+  }
+}
+
+.stageMainImg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  will-change: opacity;
+}
+
+.stageCaption {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.stageThumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 132px));
+  gap: 0.45rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stageThumb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.22rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.stageThumbImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0.32rem;
+  display: block;
+}
+
+.stageThumbLabel {
+  font-size: 0.65rem;
+  line-height: 1.25;
+  padding: 0 0.14rem 0.06rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* —— 旗舰原位展开复盘 —— */
+.flagshipReviewBar {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.25rem;
+}
+
+.flagshipReviewToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 68, 245, 0.22);
+  background: #f7f5ff;
+  color: #6344f5;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+
+  &:hover {
+    background: #6344f5;
+    color: #ffffff;
+  }
+}
+
+.inlineReviewClip {
+  overflow: hidden;
+}
+
+.flagshipReviewBody {
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(24, 22, 43, 0.08);
+}
+
+/* —— 杂志双栏案例复盘（无死板后台表格感） —— */
+.caseStudyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+  }
+}
+
+.caseStudyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.caseStudyMetaHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.caseStudyHeading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #18162b;
+  letter-spacing: -0.01em;
+}
+
+.caseStudyMetaChips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    color: #7c7694;
+    background: #f5f4f9;
+    padding: 0.14rem 0.52rem;
+    border-radius: 999px;
+  }
+}
+
+.caseStudyList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.caseStudyPoint {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.caseStudyIdx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6344f5;
+}
+
+.caseStudyText {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.72;
+  color: #3d3c39;
+}
+
+.caseStudyActions {
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(24, 22, 43, 0.08);
+}
+
+.caseStudySubHeading {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #7c7694;
+  text-transform: uppercase;
+}
+
+.caseStudyBullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #534e69;
+}
+
+.editorialSpecList {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.editorialSpecRow {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 0.72rem 0;
+  border-top: 1px solid rgba(24, 22, 43, 0.07);
+  align-items: baseline;
+
+  &:first-child {
+    border-top: none;
+    padding-top: 0.2rem;
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+.editorialSpecRowHighlight {
+  .editorialSpecTerm {
+    color: #6344f5;
+  }
+
+  .editorialSpecDesc {
+    color: #18162b;
+    font-weight: 500;
+  }
+}
+
+.editorialSpecTerm {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #8b869e;
+}
+
+.editorialSpecDesc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.66;
+  color: #3d3c39;
+}
+
+/* —— 其余 3 个代表作品：3 列网格 + 原位展开 —— */
+.secondarySection {
+  margin-top: 3.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.secondaryHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.secondaryEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #6344f5;
+}
+
+.secondaryHint {
+  font-size: 0.78rem;
+  color: #8b869e;
+}
+
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+
+  @media (max-width: 980px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.secondaryCard {
+  height: 100%;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.secondaryCardActive {
+  border-color: #6344f5 !important;
+  box-shadow: 0 0 0 2px rgba(99, 68, 245, 0.16), 0 16px 36px -20px rgba(99, 68, 245, 0.28) !important;
+}
+
+.inlineCasePanel {
+  margin-top: 1.5rem;
+  padding: 2rem 2.2rem;
+  border-radius: 1.35rem;
+  background: #ffffff;
+  border: 1px solid rgba(99, 68, 245, 0.18);
+  box-shadow:
+    0 4px 16px rgba(24, 22, 43, 0.04),
+    0 20px 44px -26px rgba(99, 68, 245, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+
+  @media (max-width: 768px) {
+    padding: 1.3rem 1.1rem;
+  }
+}
+
+.inlinePanelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.inlinePanelPhase {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6344f5;
+  margin-bottom: 0.3rem;
+}
+
+.inlinePanelTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.28;
+}
+
+.inlinePanelClose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 22, 43, 0.12);
+  background: #faf9fc;
+  color: #534e69;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #6344f5;
+    color: #6344f5;
+    background: #f6f3ff;
+  }
+}
+
+.inlinePanelVisual {
+  width: 100%;
+}
+
+.inlineGallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.inlineGalleryTabs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.inlineGalleryTab {
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 22, 43, 0.1);
+  background: #ffffff;
+  color: #534e69;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(99, 68, 245, 0.35);
+    color: #6344f5;
+  }
+}
+
+.inlineGalleryTabActive {
+  background: #f2eeff;
+  border-color: #6344f5;
+  color: #6344f5;
+  font-weight: 600;
+}
+
+.inlineGalleryZoom {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.36rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 22, 43, 0.1);
+  background: #ffffff;
+  color: #534e69;
+  font-size: 0.74rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #6344f5;
+    color: #6344f5;
+  }
+}
+
+.inlineSingleFrame {
+  position: relative;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(24, 22, 43, 0.08);
+  background: #faf9fc;
+  cursor: zoom-in;
+  line-height: 0;
+}
+
+.inlineSingleImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  background: #f8f7fb;
+}
+
+.inlineSingleZoomHint {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(24, 22, 43, 0.76);
+  color: #ffffff;
+  font-size: 0.72rem;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+}
+
+/* —— 极简纯图片灯箱（仅放大看高清截图细节） —— */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(11, 15, 23, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightboxInner {
+  width: min(94vw, 1360px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lightboxBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #ffffff;
+}
+
+.lightboxTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.lightboxLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lightboxCaption {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.lightboxClose {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.lightboxStage {
+  overflow: auto;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #070a10;
+  line-height: 0;
+}
+
+.lightboxImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ==========================================================================
+   精简高密度复盘块：3 列“认知反转 / 痛点→破局”杂志卡片（10 秒扫完）
+   ========================================================================== */
+.briefWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.briefHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.briefHeading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #18162b;
+  letter-spacing: -0.015em;
+}
+
+.briefSub {
+  font-size: 0.78rem;
+  color: #8b869e;
+}
+
+.briefGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
+
+.briefCard {
+  padding: 1.1rem 1.15rem;
+  border-radius: 1rem;
+  background: #faf9fd;
+  border: 1px solid rgba(99, 68, 245, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.briefCardTop {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.briefCardIdx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6344f5;
+  flex-shrink: 0;
+}
+
+.briefCardTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #18162b;
+  line-height: 1.38;
+}
+
+.briefContrast {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.briefRow {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
+}
+
+.briefDotMuted {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #9e98b5;
+}
+
+.briefDotAccent {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #6344f5;
+}
+
+.briefTextMuted {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #7c7694;
+}
+
+.briefTextAccent {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.58;
+  color: #242138;
+  font-weight: 500;
+}
+
+.briefFooter {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(24, 22, 43, 0.07);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #6344f5;
+  line-height: 1.55;
+}
