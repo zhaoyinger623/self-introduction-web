@@ -9,6 +9,7 @@ import {
 import { ArrowRight, Check, Copy, FileText, Menu, X } from "lucide-react";
 import styles from "./index.module.less";
 import { easeSilky, springSnappy } from "../../../../motion/config";
+import { Magnetic } from "../../../../motion/primitives";
 
 const PHONE = "13018269809";
 const WECHAT = "zhaoyingerya";
@@ -170,17 +171,19 @@ const Navbar: React.FC = () => {
           </a>
 
           <div className={styles.contactWrap} ref={modalRef}>
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.96 }}
-              transition={springSnappy}
-              className={styles.cta}
-              onClick={handleContactClick}
-            >
-              <span>联系我</span>
-              <ArrowRight className={styles.ctaArrow} strokeWidth={2} aria-hidden />
-            </motion.button>
+            <Magnetic strength={0.2}>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
+                transition={springSnappy}
+                className={styles.cta}
+                onClick={handleContactClick}
+              >
+                <span>联系我</span>
+                <ArrowRight className={styles.ctaArrow} strokeWidth={2} aria-hidden />
+              </motion.button>
+            </Magnetic>
 
             <AnimatePresence>
               {showContact && (

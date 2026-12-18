@@ -12,9 +12,12 @@ import componentsDoc from "../../../../assets/components-doc.png";
 import styles from "./index.module.less";
 import {
   easeSilky,
+  paperFanItem,
+  staggerContainer,
   transitionSilky,
   viewportSection,
 } from "../../../../motion/config";
+import { DrawHairline, TiltCard } from "../../../../motion/primitives";
 import {
   engineeringTrack,
   newsletterGallery,
@@ -113,43 +116,47 @@ const TeamLeadership: React.FC = () => {
               </div>
             </div>
 
-            <a
-              href={talkPdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.talkPdfCard}
-              aria-label="在新窗口打开《前端分享讲稿》完整 PDF"
-            >
-              <div className={styles.talkPdfSheet}>
-                <img
-                  src={simplicityTalk.pdfCover}
-                  alt="前端分享讲稿 PDF 首页预览"
-                  className={styles.talkPdfImg}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className={styles.talkPdfBadge}>
-                  <FileText size={13} strokeWidth={2} />
-                  <span>PDF</span>
-                </span>
-              </div>
-              <div className={styles.talkPdfFooter}>
-                <span className={styles.talkPdfMeta}>{simplicityTalk.pdfMeta}</span>
-                <span className={styles.talkPdfAction}>
-                  点击查看 PDF <ArrowUpRight size={15} strokeWidth={2} />
-                </span>
-              </div>
-            </a>
+            <TiltCard maxTilt={5} className={styles.talkPdfCardWrap}>
+              <a
+                href={talkPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.talkPdfCard}
+                aria-label="在新窗口打开《前端分享讲稿》完整 PDF"
+              >
+                <div className={styles.talkPdfSheet}>
+                  <img
+                    src={simplicityTalk.pdfCover}
+                    alt="前端分享讲稿 PDF 首页预览"
+                    className={styles.talkPdfImg}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className={styles.talkPdfBadge}>
+                    <FileText size={13} strokeWidth={2} />
+                    <span>PDF</span>
+                  </span>
+                </div>
+                <div className={styles.talkPdfFooter}>
+                  <span className={styles.talkPdfMeta}>{simplicityTalk.pdfMeta}</span>
+                  <span className={styles.talkPdfAction}>
+                    点击查看 PDF <ArrowUpRight size={15} strokeWidth={2} />
+                  </span>
+                </div>
+              </a>
+            </TiltCard>
           </div>
         </motion.div>
+
+        <DrawHairline className={styles.animatedDivider} />
 
         {/* ===== 模块 02：部门《前端月刊》PDF 实景展墙 ===== */}
         <motion.div
           className={styles.newsletterBlock}
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSection}
-          transition={{ ...transitionSilky, delay: 0.05 }}
+          transition={{ ...transitionSilky, delay: 0.04 }}
         >
           <div className={styles.pdfHeader}>
             <span className={styles.trackEyebrow}>{newsletterGallery.eyebrow}</span>
@@ -157,36 +164,47 @@ const TeamLeadership: React.FC = () => {
             <p className={styles.pdfSub}>{newsletterGallery.subtitle}</p>
           </div>
 
-          <div className={styles.pdfGrid}>
+          <motion.div
+            className={styles.pdfGrid}
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportSection}
+          >
             {newsletterGallery.pages.map((page, idx) => (
-              <button
-                key={page.id}
-                type="button"
-                className={styles.pdfCard}
-                onClick={() => setLightbox({ kind: "pdf", index: idx })}
-                aria-label={`放大查看 ${page.issue} ${page.title}`}
-              >
-                <div className={styles.pdfSheet}>
-                  <img
-                    src={page.src}
-                    alt={`${page.issue} - ${page.title}`}
-                    className={styles.pdfImg}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className={styles.pdfZoomHint} aria-hidden>
-                    <ZoomIn size={14} />
-                    <span>放大预览</span>
-                  </span>
-                </div>
-                <div className={styles.pdfMeta}>
-                  <span className={styles.pdfIssue}>{page.issue}</span>
-                  <strong className={styles.pdfPageTitle}>{page.title}</strong>
-                </div>
-              </button>
+              <motion.div key={page.id} variants={paperFanItem}>
+                <TiltCard maxTilt={4.5}>
+                  <button
+                    type="button"
+                    className={styles.pdfCard}
+                    onClick={() => setLightbox({ kind: "pdf", index: idx })}
+                    aria-label={`放大查看 ${page.issue} ${page.title}`}
+                  >
+                    <div className={styles.pdfSheet}>
+                      <img
+                        src={page.src}
+                        alt={`${page.issue} - ${page.title}`}
+                        className={styles.pdfImg}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className={styles.pdfZoomHint} aria-hidden>
+                        <ZoomIn size={14} />
+                        <span>放大预览</span>
+                      </span>
+                    </div>
+                    <div className={styles.pdfMeta}>
+                      <span className={styles.pdfIssue}>{page.issue}</span>
+                      <strong className={styles.pdfPageTitle}>{page.title}</strong>
+                    </div>
+                  </button>
+                </TiltCard>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
+
+        <DrawHairline className={styles.animatedDivider} />
 
         {/* ===== 模块 03：工程机制与梯队培养 ===== */}
         <motion.div

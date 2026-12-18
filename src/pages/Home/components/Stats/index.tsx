@@ -3,9 +3,11 @@ import { motion } from "framer-motion";
 import { Compass, Cpu, Layers, ShieldCheck, TrendingUp } from "lucide-react";
 import {
   fadeUpItem,
+  springSnappy,
   staggerContainerTight,
   viewportSection,
 } from "../../../../motion/config";
+import { CountUpValue } from "../../../../motion/primitives";
 import styles from "./index.module.less";
 
 type StatItem = {
@@ -112,6 +114,8 @@ const Stats: React.FC = () => {
               <motion.article
                 key={stat.label}
                 variants={fadeUpItem}
+                whileHover={{ y: -5 }}
+                transition={springSnappy}
                 className={`${styles.card} ${styles[`tone_${stat.tone}`]}`}
               >
                 <div className={styles.cardTop}>
@@ -120,7 +124,9 @@ const Stats: React.FC = () => {
                   </span>
                   <span className={styles.indexNum}>{stat.index}</span>
                 </div>
-                <div className={styles.value}>{stat.value}</div>
+                <div className={styles.value}>
+                  <CountUpValue value={stat.value} />
+                </div>
                 <div className={styles.label}>{stat.label}</div>
                 <div className={styles.desc}>{stat.desc}</div>
                 <p className={styles.detail}>{stat.detail}</p>

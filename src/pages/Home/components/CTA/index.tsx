@@ -15,6 +15,7 @@ import {
   transitionSilkySlow,
   viewportSection,
 } from "../../../../motion/config";
+import { Magnetic } from "../../../../motion/primitives";
 
 const PHONE = "13018269809";
 const WECHAT = "zhaoyingerya";
@@ -79,19 +80,21 @@ const CTA: React.FC = () => {
               </p>
 
               <div className={styles.actions}>
-                <motion.a
-                  href={getResumeUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={springSnappy}
-                  className={styles.resumeBtn}
-                >
-                  <FileText className={styles.btnIcon} strokeWidth={2} aria-hidden />
-                  <span>在线查看完整简历</span>
-                  <ArrowUpRight className={styles.btnIcon} strokeWidth={2} aria-hidden />
-                </motion.a>
+                <Magnetic strength={0.24}>
+                  <motion.a
+                    href={getResumeUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={springSnappy}
+                    className={styles.resumeBtn}
+                  >
+                    <FileText className={styles.btnIcon} strokeWidth={2} aria-hidden />
+                    <span>在线查看完整简历</span>
+                    <ArrowUpRight className={styles.btnIcon} strokeWidth={2} aria-hidden />
+                  </motion.a>
+                </Magnetic>
               </div>
 
               <div className={styles.contact} aria-label="联系方式">
