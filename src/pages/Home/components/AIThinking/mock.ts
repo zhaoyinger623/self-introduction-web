@@ -1,6 +1,8 @@
 export type AIPrinciple = {
   id: string;
   index: string;
+  keyword: string;
+  enLabel: string;
   title: string;
   subtitle: string;
   insight: string;
@@ -29,7 +31,9 @@ export const aiPrinciples: AIPrinciple[] = [
   {
     id: "ai-judgment",
     index: "01",
-    title: "判断力：划清“确定”与“自由”的边界",
+    keyword: "判断力",
+    enLabel: "JUDGMENT",
+    title: "划清“确定”与“自由”的边界",
     subtitle: "好的 AI 产品不是全自动黑盒，而是边界清晰的协作",
     insight:
       "大模型越来越强，一味追捧通用拆解反而容易做出同质化套壳。真正考验判断力的，是看清哪些核心主干必须用确定性流程守住底线，哪些节点留给 AI 自由发挥——既不跑偏，又能放大人的决策视野。",
@@ -39,7 +43,9 @@ export const aiPrinciples: AIPrinciple[] = [
   {
     id: "ai-taste",
     index: "02",
-    title: "品味：产品直觉与 UI/UX 审美缺一不可",
+    keyword: "品味",
+    enLabel: "TASTE & CRAFT",
+    title: "产品直觉与 UI/UX 审美缺一不可",
     subtitle: "模型决定能力下限，产品与审美品味决定用户愿不愿意留下",
     insight:
       "AI 生成的界面千篇一律，把功能全塞进聊天框更是偷懒的设计。真正的品味体现在两面：产品上敢做减法，该用全景图表一眼看懂的绝不让人读三千字；UI/UX 上有审美洁癖，从排版留白、信息层级到交互细节，都打磨得克制而顺手。",
@@ -49,7 +55,9 @@ export const aiPrinciples: AIPrinciple[] = [
   {
     id: "ai-evolution",
     index: "03",
-    title: "进化感：紧盯一线，把前沿趋势内化成手艺",
+    keyword: "进化感",
+    enLabel: "EVOLUTION",
+    title: "紧盯一线，把前沿趋势内化成手艺",
     subtitle: "不复述概念，而是第一时间上手试水、验证真伪",
     insight:
       "AI 领域半年就是一个时代，很多最佳实践刚出现时并没有标准答案。我习惯紧盯一线动态并立刻在真实项目里验证——从多角色辩论、质疑校准到 LLM Wiki 与 MCP，有用的迅速内化，过时的果断迭代。",

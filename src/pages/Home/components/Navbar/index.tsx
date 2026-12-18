@@ -6,7 +6,7 @@ import {
   useSpring,
   useMotionValueEvent,
 } from "framer-motion";
-import { ArrowRight, Check, Copy, FileText, Menu, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, Copy, FileText, Menu, X } from "lucide-react";
 import styles from "./index.module.less";
 import { easeSilky, springSnappy } from "../../../../motion/config";
 
@@ -20,9 +20,16 @@ const NAV_ITEMS = [
   { id: "experience", label: "成长履历" },
   { id: "portfolio", label: "代表作品" },
   { id: "ai-thinking", label: "AI 认知" },
-  { id: "first-90", label: "前 90 天" },
-  { id: "desk", label: "桌面" },
+  { id: "team", label: "团队建设" },
+  { id: "desk", label: "代码之外" },
 ] as const;
+
+const BrandLogoMark: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
+    <path d="M12 10 H26 L36 30 H22 Z" fill="#c4b5fd" />
+    <path d="M52 10 H38 L22 40 L29 54 L52 10 Z" fill="#6344f5" />
+  </svg>
+);
 
 const Navbar: React.FC = () => {
   const [showContact, setShowContact] = useState(false);
@@ -124,7 +131,7 @@ const Navbar: React.FC = () => {
     >
       <div className={styles.inner}>
         <a href="#" className={styles.brand}>
-          <Sparkles className={styles.brandSpark} strokeWidth={2.2} aria-hidden />
+          <BrandLogoMark className={styles.brandLogo} />
           <span className={styles.brandText}>yingyue</span>
           <span className={styles.brandCn}>赵莹玥</span>
         </a>

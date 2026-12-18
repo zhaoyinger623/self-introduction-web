@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { RotateCcw, Sparkles, Move, RefreshCw } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import styles from "./index.module.less";
 import { deskCards, deskIntro, type DeskCard } from "./mock";
 import {
@@ -136,28 +136,48 @@ function DeskIllustration({
           <circle cx="29" cy="33" r="2" fill={stroke} opacity="0.5" />
         </svg>
       );
-    case "hackathon":
+    case "hobby":
       return (
         <svg viewBox="0 0 88 52" className={styles.illusSvg} aria-hidden>
-          {/* 轻巧灯泡与知识节点 */}
+          {/* 舞蹈律动丝带 + 旅行纸飞机 */}
           <path
-            d="M44 8 C35 8, 30 14, 30 21 C30 26, 34 29, 36 33 L52 33 C54 29, 58 26, 58 21 C58 14, 53 8, 44 8 Z"
+            d="M10 38 C20 20, 32 42, 44 26 C52 16, 58 20, 64 16"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray="3 3"
+          />
+          <path
+            d="M62 12 L78 16 L66 24 L67 18 Z"
             fill="none"
             stroke={stroke}
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
-          <path
-            d="M38 38h12M40 42h8"
+          <circle
+            cx="24"
+            cy="22"
+            r="3.2"
+            fill="none"
             stroke={stroke}
-            strokeWidth="1.5"
-            strokeLinecap="round"
+            strokeWidth="1.4"
           />
           <path
-            d="M44 16v8M40 20h8"
-            stroke={accent}
-            strokeWidth="1.5"
+            d="M27.2 22 V11 L36 9 V19"
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.4"
             strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle
+            cx="33"
+            cy="20"
+            r="3"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1.4"
           />
         </svg>
       );
@@ -193,11 +213,8 @@ function DeskIllustration({
 
 const TactileDesk: React.FC = () => {
   const boardRef = useRef<HTMLDivElement>(null);
-  const [resetKey, setResetKey] = useState(0);
   const [zMap, setZMap] = useState<Record<string, number>>({});
   const [topZ, setTopZ] = useState(10);
-  const [flipped, setFlipped] = useState<Record<string, boolean>>({});
-  const dragMovedRef = useRef(false);
 
   const bringToFront = (id: string) => {
     setTopZ((prev) => {
@@ -205,19 +222,6 @@ const TactileDesk: React.FC = () => {
       setZMap((map) => ({ ...map, [id]: next }));
       return next;
     });
-  };
-
-  const toggleFlip = (id: string) => {
-    if (dragMovedRef.current) return;
-    bringToFront(id);
-    setFlipped((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const handleReset = () => {
-    setFlipped({});
-    setZMap({});
-    setTopZ(10);
-    setResetKey((k) => k + 1);
   };
 
   return (
@@ -237,21 +241,6 @@ const TactileDesk: React.FC = () => {
             </span>
             <h2 className={styles.title}>{deskIntro.title}</h2>
             <p className={styles.lead}>{deskIntro.lead}</p>
-          </div>
-
-          <div className={styles.toolbar}>
-            <span className={styles.hintChip}>
-              <Move className={styles.hintIcon} aria-hidden />
-              拖拽挪动 · 点击翻面
-            </span>
-            <button
-              type="button"
-              className={styles.resetBtn}
-              onClick={handleReset}
-            >
-              <RotateCcw className={styles.resetIcon} aria-hidden />
-              <span>整理桌面</span>
-            </button>
           </div>
         </motion.header>
 
@@ -295,66 +284,42 @@ const TactileDesk: React.FC = () => {
             </text>
           </svg>
 
-          <div key={resetKey} className={styles.cardsLayer}>
-            {deskCards.map((card, index) => {
-              const isFlipped = Boolean(flipped[card.id]);
-              return (
-                <motion.div
-                  key={card.id}
-                  drag
-                  dragConstraints={boardRef}
-                  dragElastic={0.14}
-                  dragMomentum
-                  onDragStart={() => {
-                    dragMovedRef.current = true;
-                    bringToFront(card.id);
-                  }}
-                  onDragEnd={() => {
-                    window.setTimeout(() => {
-                      dragMovedRef.current = false;
-                    }, 80);
-                  }}
-                  onPointerDown={() => bringToFront(card.id)}
-                  onClick={() => toggleFlip(card.id)}
-                  whileHover={{ scale: 1.025, rotate: 0 }}
-                  whileDrag={{ scale: 1.04, rotate: 0, cursor: "grabbing" }}
-                  initial={{ rotate: card.rotate }}
-                  animate={{ rotate: isFlipped ? 0 : card.rotate }}
-                  transition={springSnappy}
-                  style={{
-                    zIndex: zMap[card.id] ?? index + 1,
-                    ["--desk-x" as string]: `${card.initialX}px`,
-                    ["--desk-y" as string]: `${card.initialY}px`,
-                  }}
-                  className={`${styles.deskCard} ${styles[`variant_${card.variant}`]}`}
-                >
-                  <span className={styles.tape} aria-hidden />
-                  <div className={styles.cardHead}>
-                    <span className={styles.cardTag}>{card.tag}</span>
-                    <span className={styles.flipHint} aria-hidden>
-                      <RefreshCw className={styles.flipIcon} />
-                      {isFlipped ? "正面" : "翻面"}
-                    </span>
-                  </div>
+          <div className={styles.cardsLayer}>
+            {deskCards.map((card, index) => (
+              <motion.div
+                key={card.id}
+                drag
+                dragConstraints={boardRef}
+                dragElastic={0.14}
+                dragMomentum
+                onDragStart={() => bringToFront(card.id)}
+                onPointerDown={() => bringToFront(card.id)}
+                whileHover={{ scale: 1.025, rotate: 0 }}
+                whileDrag={{ scale: 1.04, rotate: 0, cursor: "grabbing" }}
+                initial={{ rotate: card.rotate }}
+                animate={{ rotate: card.rotate }}
+                transition={springSnappy}
+                style={{
+                  zIndex: zMap[card.id] ?? index + 1,
+                  ["--desk-x" as string]: `${card.initialX}px`,
+                  ["--desk-y" as string]: `${card.initialY}px`,
+                }}
+                className={`${styles.deskCard} ${styles[`variant_${card.variant}`]}`}
+              >
+                <span className={styles.tape} aria-hidden />
+                <div className={styles.cardHead}>
+                  <span className={styles.cardTag}>{card.tag}</span>
+                </div>
 
-                  {!isFlipped ? (
-                    <div className={styles.cardFace}>
-                      <div className={styles.illusWrap}>
-                        <DeskIllustration type={card.illustration} />
-                      </div>
-                      <h3 className={styles.cardTitle}>{card.title}</h3>
-                      <p className={styles.cardBody}>{card.frontBody}</p>
-                    </div>
-                  ) : (
-                    <div className={styles.cardFaceBack}>
-                      <span className={styles.backEyebrow}>BEHIND THE NOTE</span>
-                      <h3 className={styles.cardTitle}>{card.backTitle}</h3>
-                      <p className={styles.cardBody}>{card.backBody}</p>
-                    </div>
-                  )}
-                </motion.div>
-              );
-            })}
+                <div className={styles.cardFace}>
+                  <div className={styles.illusWrap}>
+                    <DeskIllustration type={card.illustration} />
+                  </div>
+                  <h3 className={styles.cardTitle}>{card.title}</h3>
+                  <p className={styles.cardBody}>{card.frontBody}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>

@@ -6,16 +6,16 @@ export type DeskCard = {
   backTitle: string;
   backBody: string;
   variant: "paper" | "pine" | "note" | "mono" | "polaroid";
-  illustration: "workflow" | "quote" | "radar" | "hackathon" | "coffee";
+  illustration: "workflow" | "quote" | "radar" | "hobby" | "coffee";
   initialX: number;
   initialY: number;
   rotate: number;
 };
 
 export const deskIntro = {
-  eyebrow: "Tactile Desk · 个人品味与工作台",
-  title: "把严谨留给系统，把灵气留给桌面",
-  lead: "简历只能看到结果，这里藏着我日常思考与工作的切面——你可以直接用鼠标拖拽、轻甩这些卡片，或点击任意卡片翻看背面。",
+  eyebrow: "ABOUT ME · 代码之外的我",
+  title: "简历之外：我的工作方式与生活切面",
+  lead: "从每日 AI 工作流、产品信条，到左脑编程与右脑热爱的平衡——这几张桌面便签记录着我日常的思考与偏爱，可直接拖拽挪动。",
 };
 
 export const deskCards: DeskCard[] = [
@@ -42,7 +42,7 @@ export const deskCards: DeskCard[] = [
       "「当代码生成趋于廉价，问题定义、上下文治理与审美判断，才是最稀缺的护城河。」",
     backTitle: "在项目里的体现",
     backBody:
-      "无论是 Alaya 的非递归记忆隔离，还是新版晋升系统获评“公司历史最佳”，核心都是先想透本质矛盾，再动手写第一行代码。",
+      "无论是 Alaya 的原文与 AI 笔记隔离，还是新版晋升系统获评“公司历史最佳”，核心都是先想透本质矛盾，再动手写第一行代码。",
     variant: "pine",
     illustration: "quote",
     initialX: 345,
@@ -52,12 +52,12 @@ export const deskCards: DeskCard[] = [
   {
     id: "frontier",
     tag: "CURRENTLY EXPLORING",
-    title: "最近在追的前沿方向",
+    title: "最近在追的 AI 前沿",
     frontBody:
-      "01. 非递归记忆与抗模型坍塌\n02. MCP 协议与 Agent 安全沙箱\n03. Generative UI 流式交互范式",
+      "01. LLM Wiki 与长期记忆演进\n02. Workflow × Agent 混合编排\n03. MCP 生态与下一代交互界面",
     backTitle: "保持敏锐的方式",
     backBody:
-      "不只看资讯摘要，而是遇到好范式就立刻搭一个最小原型跑通——Alaya 的 Historian 与 Red Team 就是这样从想法长成生产系统的。",
+      "不只刷资讯，遇到好范式就亲手搭原型验证——无论是 Alpha Insight 的 DAG 审查流，还是业余自研的 Alaya LLM Wiki，都是边试边内化出来的。",
     variant: "mono",
     illustration: "radar",
     initialX: 675,
@@ -65,16 +65,16 @@ export const deskCards: DeskCard[] = [
     rotate: -1.4,
   },
   {
-    id: "hackathon",
-    tag: "48H HACKATHON",
-    title: "如果给我 48 小时自由黑客松",
+    id: "hobby",
+    tag: "LEFT & RIGHT BRAIN",
+    title: "业余爱好：舞蹈与旅行",
     frontBody:
-      "做一个「会议录音 → 知识图谱 → 红队质疑」的个人轻量桌面工具，帮自己每天 10 分钟复盘盲区。",
-    backTitle: "为什么想做它？",
+      "编程发挥左脑的逻辑与秩序，舞蹈与旅行锻炼右脑的节奏与感知。在舞步里体会张力与律动，在旅途中收集不同城市的色彩与空间感。",
+    backTitle: "左脑写代码，右脑养审美",
     backBody:
-      "好工具不该只顺着你夸，而应该像一位克制而犀利的伙伴，在关键决策前帮你提前发现逻辑漏洞。",
+      "舞蹈让我对节拍、缓动与停顿格外敏锐；旅行让我跳出屏幕观察真实世界的光影与人群——这些感性积累，最终都会回流到产品与交互细节里。",
     variant: "note",
-    illustration: "hackathon",
+    illustration: "hobby",
     initialX: 145,
     initialY: 268,
     rotate: 2.1,

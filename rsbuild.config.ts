@@ -6,9 +6,10 @@ export default defineConfig({
   plugins: [pluginReact(), pluginLess()],
   html: {
     template: "./public/index.html",
-    title: "个人介绍页面",
+    favicon: "./public/logo-y.svg",
+    title: "赵莹玥 · AI 应用与前端产品工程师",
     meta: {
-      description: "基于React和Rsbuild构建的个人介绍页面",
+      description: "赵莹玥的个人作品集：AI Agent 产研落地、前端架构与 UI/UX 工程实践",
     },
   },
   server: {

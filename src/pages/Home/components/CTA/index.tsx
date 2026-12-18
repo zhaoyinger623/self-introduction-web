@@ -9,7 +9,6 @@ import {
   FileText,
   ArrowUpRight,
 } from "lucide-react";
-import illusCoffee from "../../../../assets/illus-coffee.jpg";
 import styles from "./index.module.less";
 import {
   springSnappy,
@@ -20,7 +19,15 @@ import {
 const PHONE = "13018269809";
 const WECHAT = "zhaoyingerya";
 const EMAIL = "374270864@qq.com";
-const RESUME_URL = `${process.env.PUBLIC_URL || "/self-introduction-web/"}resume.html`;
+const getResumeUrl = () => {
+  if (
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/self-introduction-web")
+  ) {
+    return "/self-introduction-web/resume.html";
+  }
+  return "/resume.html";
+};
 
 const CTA: React.FC = () => {
   const [copied, setCopied] = useState<"phone" | "wechat" | "email" | null>(
@@ -57,28 +64,23 @@ const CTA: React.FC = () => {
 
           <div className={styles.content}>
             <div className={styles.panel}>
-              <img
-                src={illusCoffee}
-                alt="两杯手冲咖啡的极简手绘插画"
-                className={styles.coffeeIllus}
-              />
               <span className={styles.eyebrow}>
                 Open to Opportunities · AI 应用 / 全栈 / 前端开发工程师
               </span>
               <h2 className={styles.title}>
-                期待加入重视 AI 落地与工程质量的团队
+                很高兴认识你，期待一起做出好产品
                 <span className={styles.titleSub}>
-                  Product vision meets AI &amp; full-stack engineering craft
+                  Let&apos;s build thoughtful, reliable products together
                 </span>
               </h2>
 
               <p className={styles.body}>
-                6 年研发与产研融合经验，具备多 Agent 投研系统、非递归 AI 知识引擎与企业级低代码平台 0→1 落地能力。欢迎通过邮箱、电话或微信直接联系约面，也可一键查阅完整简历。
+                6 年研发与产研融合经验，具备多 Agent 投研系统、LLM Wiki AI 知识引擎与企业级低代码平台 0→1 落地能力。欢迎通过邮箱、电话或微信直接联系交流，也可一键查阅完整简历。
               </p>
 
               <div className={styles.actions}>
                 <motion.a
-                  href={RESUME_URL}
+                  href={getResumeUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
